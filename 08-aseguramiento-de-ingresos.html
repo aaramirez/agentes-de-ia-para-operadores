@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aseguramiento de ingresos · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="aseguramiento-de-ingresos">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 17</span><h1>El aseguramiento de ingresos con agentes: cobrar lo legítimo, nada más</h1><p class="lede">Un operador puede perder dinero sin que nadie lo note: un servicio que se presta y no se factura, o una factura por un servicio que ya no existe. Este capítulo sigue a un agente que concilia contrato, red, inventario, promociones y factura, clasifica cada diferencia y propone correcciones que aprueba Finanzas, incluidas las que le devuelven dinero al cliente.</p><p class="descargas"><a href="08-aseguramiento-de-ingresos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Diego Fuentes, de la casa 221 de Las Acacias, tiene un plan Hogar 500. Su <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica, el equipo que recibe la fibra en la casa) está en línea en la posición 30 del puerto <code>0/5/3</code>, su contrato figura activo en el <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio: catálogo, pedidos y facturación) y navega todos los días. Lo único que no existe es una factura: su cuenta de facturación, <code>CF-48221</code>, se creó mal y el ciclo la salta. Lleva dos ciclos de servicio gratis, US$45 por mes que Fibra Ejemplo no cobra. Diego no se queja: ¿quién lo haría?</p><p>En la manzana de al lado, en la 203, vive Nora Vidal. Ella sí se quejaría, porque tiene motivos. Se dio de baja en octubre. La baja se cerró en el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente) y en la red, pero la facturación nunca se enteró y le siguió mandando facturas de Hogar 500, US$45 cada una. Nora ya pagó dos que no debía.</p><p>Los dos casos son el mismo problema visto desde lados opuestos: <b>lo que dicen los sistemas no coincide con lo que realmente pasa</b>, y alguien pierde, el operador o el cliente. Este capítulo trata del agente que los busca: <b><code>agente-ingresos</code></b>, el <b>aseguramiento de ingresos</b> (<i>Revenue Assurance</i>). Es el quinto agente del portafolio (capítulo 1), y se construye al final porque descansa en todo lo que el resto exige: datos limpios, estados documentados y una puerta de herramientas con permisos finos.</p></div></section>
+<section><h2>Qué cambia cuando un agente se suma al aseguramiento de ingresos</h2><div class="prose"><p>El <b>aseguramiento de ingresos</b> (<i>revenue assurance</i>) existe desde antes de la IA. Es la disciplina que comprueba que cada servicio entregado se cobre bien, y que lo cobrado corresponda a un servicio entregado. Los controles clásicos, las tres listas (la red, el BSS y la facturación), los siete cruces posibles y la diferencia entre fuga y fraude están en el curso <a href="https://aaramirez.github.io/bss/11-aseguramiento-de-ingresos.html" target="_blank" rel="noopener">«BSS»</a>, y aquí no se repiten. Si no los conoces, léelos primero: este capítulo supone que sabes qué es una <b>fuga de ingresos</b> (<i>revenue leakage</i>) y qué significa cruzar dos sistemas.</p><p>Entonces, ¿qué agrega un agente a un equipo que ya concilia? Cuatro cosas.</p><ul><li><b>Lee lo que los cruces no pueden leer.</b> Un cruce compara números y códigos. No entiende que la nota de un ticket dice «el vendedor prometió tres meses gratis», ni que el texto de una promoción de la web dice «válida hasta el 31». El modelo de lenguaje lee esas notas, esos textos de contrato y los motivos de los ajustes manuales, y los convierte en una causa de una lista fija.</li><li><b>Clasifica y ordena.</b> Una conciliación de cien mil cuentas produce cientos de diferencias. Sin ayuda, un analista pierde la semana separando las que importan de las que no. El agente las clasifica por causa, monto y confianza, y las ordena.</li><li><b>Explica.</b> Cada hallazgo llega como un caso con una historia: qué dicen los sistemas, qué evidencia hay, cuánto dinero está en juego y a quién le toca corregirlo. Un número solo no se corrige; un caso con dueño y plazo, sí.</li><li><b>Hace seguimiento.</b> Después de la corrección, comprueba que la diferencia desapareció en la factura siguiente y que el cliente no reclamó. Ese cierre es el que casi nunca se hace a mano.</li></ul><p>Lo que <b>no</b> cambia es quién hace los cálculos. La regla de oro del curso (capítulo 1) vale aquí con más fuerza que en ningún otro agente: <b>la IA interpreta, recomienda y coordina; las reglas y los sistemas de registro validan y ejecutan</b>. El cruce de las tres listas es una consulta determinista, repetible y auditable. Los importes salen de la facturación, nunca de la memoria del modelo. Un modelo de lenguaje que «calcula» una deuda y la afirma con seguridad es el peor error posible en este agente: un cargo inventado, enviado a un cliente.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el contador de una tienda que, al cerrar la caja, cuadra lo vendido contra lo cobrado. Un ayudante nuevo le trae la pila de diferencias ya ordenada: «estas tres son errores de digitación, esta es un descuento que el dueño autorizó de palabra, esta es una venta sin cobrar». El contador sigue siendo el único que decide qué se cobra y qué se perdona. Si el ayudante, además, pudiera editar el libro de caja, ya no habría quien vigilara al que vigila.</p></div></section>
+<section><h2>Las señales: dónde busca el agente</h2><div class="prose"><p>El plan del agente parte de cinco <b>señales</b> (<i>signals</i>), patrones de diferencia que casi siempre significan dinero:</p><div class="tbl"><table><thead><tr><th>Señal</th><th>Qué se ve</th><th>Quién pierde</th></tr></thead><tbody><tr><td><b>Servicio activo sin cargo</b></td><td>La red da servicio y el contrato está activo, pero la factura no trae el cargo</td><td>El operador</td></tr><tr><td><b>Tarifa equivocada</b></td><td>El plan que da la red (<code>PLAN-500</code>) no es el plan que cobra la facturación (Hogar 200)</td><td>El operador, o el cliente si es al revés</td></tr><tr><td><b>Promoción vencida</b></td><td>Un descuento de tres meses que sigue aplicado en el mes seis</td><td>El operador</td></tr><tr><td><b>Equipos sin conciliar</b></td><td>La ONT de una baja que nunca volvió y no se cobró el equipo, o una ONT en línea sin pareja en el inventario</td><td>El operador</td></tr><tr><td><b>Facturación suspendida por error</b></td><td>La cuenta quedó marcada «suspendida» o «en revisión» y el ciclo no la factura aunque el servicio siga</td><td>El operador</td></tr></tbody></table></div><p>A estas cinco se suma una sexta que el agente trata con cuidado especial: <b>facturado sin servicio</b>. Es el caso de Nora, y por eso el capítulo lo pone al lado del de Diego. Los controles de un operador tradicional suelen mirar solo hacia el lado que le hace perder dinero al operador. Un agente que solo busca fugas a favor del cliente y nunca devoluciones es un agente sesgado, y el regulador y los clientes lo notan.</p><p>Una promoción vencida muestra por qué el texto importa. Imagina que la promoción web de diciembre da el 25 % de descuento por tres meses y, al cargarla en el catálogo, se olvida la fecha de fin. Una clienta de Hogar 500 + Voz paga US$39 en lugar de US$52 durante meses y el operador pierde US$13 cada uno. Para el cruce, la factura es «correcta»: coincide con el catálogo. Solo alguien que lea el texto de la promoción y lo compare con su vigencia se da cuenta. Esa lectura es el trabajo del modelo de lenguaje; la comparación de fechas y el cálculo del monto son de las reglas.</p></div></section>
+<section><h2>El proceso: del corte a la clasificación por causa, monto y confianza</h2><div class="prose"><p>El agente sigue nueve pasos, de los que los cuatro primeros son casi todo el trabajo técnico. (La figura que sigue numera mensajes, ① a ⑩, y no coincide uno a uno con estos pasos.)</p><ol class="steps"><li><span><b>Corte conciliable</b> (<i>reconciliation cut</i>). Para que dos listas se puedan comparar, tienen que ser una foto del mismo instante. Cada noche, a una hora fija, se toma una copia de la red, del inventario de productos del BSS y de los cargos del ciclo. Sin un corte común, una alta que ocurrió a las 2:05 aparece en la red pero no en la factura, y la diferencia es solo un desfase de tiempo, no un hallazgo.</span></li><li><span><b>Comparación.</b> Una consulta determinista cruza las listas con sus llaves (la serie de la ONT, el servicio, la cuenta) y las <b>normaliza</b> (<i>normalize</i>): mayúsculas, espacios, ceros a la izquierda. Si una fila no cruza, intenta una segunda llave antes de dar la alarma. En la casa 231, la ONT instalada es la <code>EJMP0002E531</code> y la orden se cargó con la <code>EJMP0002E351</code>: sin segunda llave (el puerto), el cruce produce dos alarmas falsas y ningún dólar se perdió.</span></li><li><span><b>Anomalías</b> (<i>anomalies</i>). Las diferencias que quedan son la materia prima. Aquí actúa también un modelo estadístico (capítulo 12) que marca valores raros: una cuenta cuyo cargo bajó sin motivo, un plan que cambió sin orden.</span></li><li><span><b>Clasificación.</b> Para cada diferencia, el agente asigna tres cosas: una <b>causa</b> de un catálogo fijo (cuenta mal creada, promoción sin fecha de fin, baja que no llegó a facturación, suspensión errónea, dato de inventario, alta de prueba), un <b>monto</b> (mensual y acumulado, que sale de la facturación) y una <b>confianza</b> (<i>confidence</i>), qué tan seguro está de que es un hallazgo real y no un falso positivo.</span></li><li><span><b>Verificar la evidencia y el derecho a cobrar</b> (siguiente sección).</span></li><li><span><b>Someter a aprobación.</b> El agente abre un caso y propone el ajuste a quien tiene la autoridad.</span></li><li><span><b>Ejecutar el ajuste autorizado.</b> Lo hace la facturación, no el agente.</span></li><li><span><b>Comprobar en la factura siguiente</b> que el cambio aparece y es correcto.</span></li><li><span><b>Documentar la recuperación real</b>: cuánto se cobró de verdad, sin contar lo que solo se detectó.</span></li></ol></div><figure class="fig fig-flujo" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 640" role="img" aria-label="Flujo de una conciliación con el agente de ingresos: el almacén de datos toma el corte de las tres listas; el motor de conciliación cruza y devuelve las diferencias; el agente lee el contexto, clasifica por causa, monto y confianza y verifica el derecho a cobrar; abre el caso y propone el ajuste a Finanzas, que aprueba; Finanzas manda la orden de ajuste a la facturación; el agente lee la factura siguiente y la facturación confirma que el cargo quedó aplicado">
+  <defs>
+    <marker id="a82-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a82-fl-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="a82-fl-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker>
+  </defs>
+  <rect x="8" y="12" width="124" height="52" rx="10" class="caja"/><text x="70" y="35" text-anchor="middle" class="t t-b">Almacén</text><text x="70" y="52" text-anchor="middle" class="t t-s t-m">cortes de datos</text>
+  <rect x="163" y="12" width="124" height="52" rx="10" class="c-tra"/><text x="225" y="35" text-anchor="middle" class="t t-b">Motor</text><text x="225" y="52" text-anchor="middle" class="t t-s">el cruce (reglas)</text>
+  <rect x="318" y="12" width="124" height="52" rx="10" class="c-apl"/><text x="380" y="35" text-anchor="middle" class="t t-b">Agente</text><text x="380" y="52" text-anchor="middle" class="t t-s">de ingresos</text>
+  <rect x="473" y="12" width="124" height="52" rx="10" class="d-sis"/><text x="535" y="35" text-anchor="middle" class="t t-b">Finanzas</text><text x="535" y="52" text-anchor="middle" class="t t-s">personas</text>
+  <rect x="628" y="12" width="124" height="52" rx="10" class="d-oper"/><text x="690" y="35" text-anchor="middle" class="t t-b">Facturación</text><text x="690" y="52" text-anchor="middle" class="t t-s">el ajuste</text>
+  <line x1="70" y1="64" x2="70" y2="630" class="vida"/><line x1="225" y1="64" x2="225" y2="630" class="vida"/><line x1="380" y1="64" x2="380" y2="630" class="vida"/><line x1="535" y1="64" x2="535" y2="630" class="vida"/><line x1="690" y1="64" x2="690" y2="630" class="vida"/>
+
+  <line x1="70" y1="122" x2="222" y2="122" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#a82-fl-tra)"/>
+  <text x="82" y="98" class="t t-s">① corte de las tres</text><text x="82" y="112" class="t t-s">listas · 02:00</text>
+  <line x1="225" y1="172" x2="377" y2="172" class="ln s-tra" style="stroke-width:2.2" marker-end="url(#a82-fl-tra)"/>
+  <text x="237" y="164" class="t t-s">② las diferencias</text>
+
+  <line x1="380" y1="226" x2="73" y2="226" class="ln" style="stroke-width:2" marker-end="url(#a82-fl)"/>
+  <text x="92" y="202" class="t t-s">③ lee el contexto:</text><text x="92" y="216" class="t t-s">notas, promociones, uso</text>
+  <rect x="392" y="254" width="140" height="46" rx="8" class="c-apl"/><text x="462" y="273" text-anchor="middle" class="t t-s t-b">④ clasifica</text><text x="462" y="289" text-anchor="middle" class="t t-s">causa, monto, confianza</text>
+  <rect x="392" y="312" width="140" height="46" rx="8" class="c-apl"/><text x="462" y="331" text-anchor="middle" class="t t-s t-b">⑤ verifica</text><text x="462" y="347" text-anchor="middle" class="t t-s">el derecho a cobrar</text>
+
+  <line x1="380" y1="410" x2="532" y2="410" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a82-fl-apl)"/>
+  <text x="392" y="386" class="t t-s">⑥ abre el caso y</text><text x="392" y="400" class="t t-s">propone el ajuste</text>
+  <line x1="535" y1="460" x2="383" y2="460" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#a82-fl-apl)"/>
+  <text x="440" y="452" class="t t-s">⑦ aprueba</text>
+  <line x1="535" y1="516" x2="687" y2="516" class="ln" style="stroke-width:2.2" marker-end="url(#a82-fl)"/>
+  <text x="547" y="492" class="t t-s">⑧ orden de ajuste</text><text x="547" y="506" class="t t-s">aprobada</text>
+  <line x1="380" y1="572" x2="687" y2="572" class="ln s-apl" style="stroke-width:2" marker-end="url(#a82-fl-apl)"/>
+  <text x="392" y="548" class="t t-s">⑨ lee la factura</text><text x="392" y="562" class="t t-s">siguiente</text>
+  <line x1="690" y1="616" x2="383" y2="616" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#a82-fl-apl)"/>
+  <text x="548" y="608" class="t t-s">⑩ cargo aplicado</text>
+
+  <g class="t t-xs t-b">
+    <path d="M772 98v84" class="ln s-tra" style="stroke-width:3"/><text x="782" y="132" class="k-tra">CORTE Y CRUCE</text><text x="782" y="146" class="t-m">02:00 · reglas fijas</text>
+    <path d="M772 200v170" class="ln s-apl" style="stroke-width:3"/><text x="782" y="282" class="k-apl">CLASIFICACIÓN</text><text x="782" y="296" class="t-m">el modelo lee</text><text x="782" y="310" class="t-m">las reglas validan</text>
+    <path d="M772 384v88" class="ln s-apl" style="stroke-width:3"/><text x="782" y="424" class="k-apl">APROBACIÓN</text><text x="782" y="438" class="t-m">decide una persona</text>
+    <path d="M772 486v40" class="ln" style="stroke-width:3"/><text x="782" y="504" style="fill:var(--ink)">EJECUCIÓN</text><text x="782" y="518" class="t-m">la hace facturación</text>
+    <path d="M772 540v84" class="ln s-apl" style="stroke-width:3"/><text x="782" y="578" class="k-apl">CONFIRMACIÓN</text><text x="782" y="592" class="t-m">en la factura</text><text x="782" y="606" class="t-m">siguiente</text>
+  </g>
+</svg></div><figcaption><b>Una conciliación de punta a punta, mensaje por mensaje.</b> Cinco participantes: el almacén de datos, el motor de conciliación, el agente de ingresos, Finanzas y la facturación; el tiempo corre hacia abajo. En el corte y el cruce (① y ②), el almacén toma la foto de las tres listas y el motor las cruza con reglas fijas y devuelve las diferencias. En la clasificación (③ a ⑤), el agente lee el contexto de cada diferencia, la clasifica por causa, monto y confianza, y verifica el derecho a cobrar. En la aprobación (⑥ y ⑦), abre el caso y Finanzas decide. En la ejecución (⑧), Finanzas manda la orden de ajuste aprobada a la facturación, que es quien la aplica. En la confirmación (⑨ y ⑩), el agente lee la factura siguiente y comprueba que el cargo quedó aplicado. A la derecha, qué ocurre en cada fase. Los diez mensajes recorren los pasos 1 a 8 de la lista (uno o dos mensajes por paso); el paso 9, documentar la recuperación real, no es un mensaje.</figcaption></figure><div class="prose"><p>La confianza no es un adorno: es lo que permite decidir cuánto esfuerzo humano merece cada hallazgo. Un hallazgo del 95 % con US$45 al mes se revisa rápido. Uno del 55 % con US$2.000 se revisa con cuidado antes de decirle algo a nadie. Cómo se calibra esa confianza, para que 90 % signifique realmente que nueve de cada diez son ciertos, es tema del capítulo 12.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Conciliador</h3></div><p class="hint">Diez casas de Las Acacias, con lo que dicen de cada una el contrato, la red y la factura. Corre la conciliación y mira qué diferencias aparecen. Después enciende y apaga la normalización de llaves y la exclusión de excepciones conocidas, y mira cuáles de los hallazgos eran falsos. Abre cada hallazgo verdadero y mira la evidencia y la decisión que se propone.</p><style>
+[id="08-lab-1"] .a8a-lista{display:grid;gap:6px}
+[id="08-lab-1"] .a8a-fila{display:grid;grid-template-columns:minmax(90px,.7fr) 1fr 1fr 1fr minmax(110px,.9fr);gap:4px 10px;align-items:start;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 .8rem var(--f-display);cursor:pointer}
+[id="08-lab-1"] .a8a-fila>span{display:block;min-width:0}
+[id="08-lab-1"] .a8a-fila small{display:block;font:700 .66rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="08-lab-1"] .a8a-fila b{font:700 .85rem var(--f-display)}
+[id="08-lab-1"] .a8a-fila[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="08-lab-1"] .a8a-chip{display:inline-block;padding:2px 8px;border-radius:999px;font:700 .72rem var(--f-display);background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+[id="08-lab-1"] .a8a-chip.v{background:var(--warm-soft);color:var(--warm);border-color:var(--warm)}
+[id="08-lab-1"] .a8a-chip.f{background:var(--paper);color:var(--ink);border:1px dashed var(--muted)}
+[id="08-lab-1"] .a8a-chip.ok{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+[id="08-lab-1"] .a8a-ck{display:grid;gap:4px;margin-top:4px}
+[id="08-lab-1"] .a8a-ck div{padding:5px 10px;border-radius:6px;background:var(--paper);border-left:4px solid var(--good);font:500 .84rem var(--f-display)}
+[id="08-lab-1"] .a8a-ck div.n{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="08-lab-1"] .a8a-ck div.q{border-left-color:var(--muted)}
+@media (max-width:640px){[id="08-lab-1"] .a8a-fila{grid-template-columns:1fr 1fr}}
+</style>
+<div class="opciones">
+  <label><span><input type="checkbox" id="a8a-n"> Normalizar las llaves (mayúsculas, espacios y una segunda llave: el puerto)</span></label>
+  <label><span><input type="checkbox" id="a8a-x"> Excluir las excepciones conocidas (una mudanza en curso)</span></label>
+  <label>Mostrar
+    <select id="a8a-m"><option value="todas">Todas las casas</option><option value="hall">Solo las que tienen hallazgo</option></select></label>
+</div>
+<div class="btns"><button type="button" id="a8a-go" class="primary">Correr la conciliación</button></div>
+<div class="a8a-lista" id="a8a-lista" role="group" aria-label="Casas de la muestra"></div>
+<div class="readout texto" id="a8a-res" aria-live="polite"></div>
+<div id="a8a-det" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cruzar tres listas con una clave normalizada</h3></div><p>Vas a correr, con cinco servicios inventados de Las Acacias, el cruce que el agente usa antes de clasificar: la lista de la red, la de contratos activos y la de cargos. Verás qué hallazgos salen con una sola llave y cuáles con la llave normalizada y una segunda. Solo hace falta Python 3 (sin instalar nada más) y no toca ninguna red.</p><p>Guarda este programa como <code>conciliar.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln"># Lo que ve la red esa noche: serie de la ONT -&gt; puerto</span>
+<span class="ln">red = {</span>
+<span class="ln">    "EJMP0001A2B3": "0/5/3/1",    # Elena</span>
+<span class="ln">    "EJMP0002D221": "0/5/3/30",   # Diego Fuentes</span>
+<span class="ln">    "EJMP0002E531": "0/5/3/6",    # casa 231 (la serie real instalada)</span>
+<span class="ln">    "EJMP0002D103": "0/5/1/12",   # casa 103 (alta de prueba)</span>
+<span class="ln">}</span>
+<span class="ln"># Productos activos del BSS: servicio -&gt; (serie cargada, puerto, plan, precio)</span>
+<span class="ln">contratos = {</span>
+<span class="ln">    "SRV-48211-01": ("EJMP0001A2B3", "0/5/3/1", "Hogar 500", 45),</span>
+<span class="ln">    "SRV-48221-01": ("EJMP0002D221", "0/5/3/30", "Hogar 500", 45),</span>
+<span class="ln">    "SRV-48231-01": ("EJMP0002E351", "0/5/3/6", "Hogar 200", 30),   # serie mal cargada</span>
+<span class="ln">}</span>
+<span class="ln"># Cargos del último ciclo: servicio -&gt; (plan, monto)</span>
+<span class="ln">facturas = {</span>
+<span class="ln">    "SRV-48211-01": ("Hogar 500", 45),</span>
+<span class="ln">    "SRV-48203-01": ("Hogar 500", 45),   # Nora Vidal: baja cerrada</span>
+<span class="ln">    "SRV-48231-01": ("Hogar 200", 30),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">def norm(serie):</span>
+<span class="ln">    return serie.strip().upper()</span>
+<span class="ln"></span>
+<span class="ln">modo = sys.argv[1] if len(sys.argv) &gt; 1 else "completo"</span>
+<span class="ln">hallazgos = []</span>
+<span class="ln">vistas = set()</span>
+<span class="ln">for srv, (serie, puerto, plan, precio) in contratos.items():</span>
+<span class="ln">    clave = norm(serie) if modo == "completo" else serie</span>
+<span class="ln">    if clave in red:</span>
+<span class="ln">        vistas.add(clave)</span>
+<span class="ln">    elif modo == "completo" and puerto in red.values():</span>
+<span class="ln">        hallazgos.append(f"{srv}: la serie no coincide pero el puerto si; revisar el inventario (sin impacto en dinero)")</span>
+<span class="ln">        vistas.update(s for s, p in red.items() if p == puerto)</span>
+<span class="ln">    else:</span>
+<span class="ln">        hallazgos.append(f"{srv}: contrato sin ONT en la red")</span>
+<span class="ln">    if srv not in facturas:</span>
+<span class="ln">        hallazgos.append(f"{srv}: servicio activo SIN CARGO ({plan}, US${precio} al mes)")</span>
+<span class="ln">for serie in red:</span>
+<span class="ln">    if serie not in vistas:</span>
+<span class="ln">        hallazgos.append(f"{serie}: ONT en la red sin contrato")</span>
+<span class="ln">for srv, (plan, monto) in facturas.items():</span>
+<span class="ln">    if srv not in contratos:</span>
+<span class="ln">        hallazgos.append(f"{srv}: FACTURADO sin contrato activo ({plan}, US${monto}): posible devolucion")</span>
+<span class="ln">print("modo:", modo)</span>
+<span class="ln">for h in hallazgos:</span>
+<span class="ln">    print("-", h)</span>
+<span class="ln">print(len(hallazgos), "hallazgos")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 49 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python conciliar.py simple</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python conciliar.py completo</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 conciliar.py simple</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 conciliar.py completo</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre primero <code>simple</code> (una sola llave, la serie exacta) y cuenta los hallazgos.</span></li><li><span>Corre <code>completo</code> (llave normalizada y, si falla, el puerto) y compara.</span></li><li><span>Cambia en <code>contratos</code> la serie de Diego por <code>"ejmp0002d221"</code> (en minúsculas) y corre los dos modos otra vez.</span></li></ol><p><b>Qué observar:</b> con una sola llave salen cinco hallazgos, y dos de ellos son falsos: la casa 231 aparece como «contrato sin ONT» y «ONT sin contrato» por dos dígitos intercambiados. Con la segunda llave quedan cuatro, y el de la casa 231 es un dato de inventario, no dinero. Quedan dos hallazgos de dinero, el de Diego (navega sin cargo, US$45 al mes) y el de Nora (recibe una factura sin contrato, posible devolución), y dos de proceso: la casa 231, un dato de inventario, y la casa 103, una ONT sin contrato (<code>0/5/1/12</code>) que puede ser un alta de prueba que nadie retiró. En el paso 3, solo el modo <code>completo</code> reconoce la serie en minúsculas. Observa también lo que el programa <b>no</b> dice: cuánto se le debe cobrar a Diego, o si se le puede cobrar. Eso es la siguiente sección.</p></div></section>
+<section><h2>Verificar el derecho a cobrar: no toda diferencia es una deuda válida</h2><div class="prose"><p>Aquí está la frontera que más importa en este agente. Que dos listas no coincidan <b>no prueba que alguien le deba dinero a alguien</b>. Una diferencia es una pregunta; la deuda es una conclusión que necesita evidencia. El agente verifica, antes de proponer nada, cinco cosas:</p><div class="tbl"><table><thead><tr><th>Pregunta</th><th>Dónde se comprueba</th><th>Si la respuesta es «no»</th></tr></thead><tbody><tr><td>¿Había un contrato vigente en el período?</td><td>Contrato y fechas del BSS</td><td>No hay base para cobrar</td></tr><tr><td>¿El servicio se prestó de verdad?</td><td>Registros de uso del <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, el servidor que autentica al cliente y registra sus sesiones), estado de la ONT</td><td>No se cobra lo que no se entregó</td></tr><tr><td>¿El precio es el del catálogo y la promoción pactada?</td><td>Catálogo y términos de la oferta</td><td>El monto es otro, o hay un compromiso de venta</td></tr><tr><td>¿Se puede cobrar hacia atrás?</td><td>Contrato, normas de consumo y plazos locales</td><td>Solo se cobra hacia adelante</td></tr><tr><td>¿Nadie prometió otra cosa?</td><td>Notas del caso y de la venta</td><td>Hay una excepción documentada</td></tr></tbody></table></div><p>Mira el caso de Diego. El servicio se prestó (hay sesiones en el RADIUS) y hay contrato, así que el derecho a cobrar hacia adelante es claro: desde el ciclo próximo, Hogar 500 a US$45. Pero los dos ciclos pasados son otra cosa. Cobrarle hacia atrás un error del operador depende del contrato, de las normas locales del consumidor y de una decisión comercial: muchos operadores lo perdonan, otros lo cobran con aviso. <b>El agente no decide eso.</b> Lo que sí hace es preparar el caso para quien decide, con las dos opciones y sus montos: US$45 al mes hacia adelante y US$90 acumulados que Finanzas y el área legal deben resolver.</p><p>Otras diferencias ni siquiera son dinero. La casa 103 es una ONT en la red sin contrato ni factura: es un alta de prueba que el técnico dejó funcionando. No hay deuda. El hallazgo es un proceso de campo mal cerrado y su corrección es operar (retirar la ONT o cortar el servicio), no facturar. Un agente que marca todas las diferencias como «dinero perdido» infla el indicador y desgasta la confianza del equipo.</p><p>Y hay diferencias donde el agente <b>no sabe</b> si cobrar o no. En esos casos la respuesta correcta es «pedir evidencia», no inventar una conclusión: el caso se abre con la pregunta concreta («falta la nota de la venta donde se pactó la promoción») y se asigna a quien puede contestarla.</p></div></section>
+<section><h2>Los dos sentidos del error: Diego navega sin factura, Nora sigue facturada</h2><div class="prose"><p>El error de un sistema no tiene un lado favorito. Mira los dos casos del comienzo, uno al lado del otro.</p></div><figure class="fig fig-comparacion" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 400" role="img" aria-label="Los dos sentidos del error de facturación. A la izquierda, Diego Fuentes, casa 221: la red tiene servicio, el contrato está activo y la factura no trae el cargo; pierde el operador US$45 al mes y se propone corregir la cuenta para cobrar hacia adelante. A la derecha, Nora Vidal, casa 203: la red no tiene servicio, el contrato está terminado y la factura sigue saliendo; pierde la clienta US$30 por factura, dos hasta ahora, y se propone cerrar la cuenta y devolver US$90 con una nota de crédito">
+  <rect x="6" y="6" width="436" height="330" rx="12" class="caja"/>
+  <rect x="458" y="6" width="436" height="330" rx="12" class="caja"/>
+  <text x="224" y="38" text-anchor="middle" class="t t-b" style="font-size:15px">Diego Fuentes · casa 221</text>
+  <text x="224" y="58" text-anchor="middle" class="t t-s t-m">Hogar 500 · cuenta CF-48221</text>
+  <text x="676" y="38" text-anchor="middle" class="t t-b" style="font-size:15px">Nora Vidal · casa 203</text>
+  <text x="676" y="58" text-anchor="middle" class="t t-s t-m">Hogar 500 · cliente 48203</text>
+
+  
+  <rect x="16" y="82" width="132" height="64" rx="10" class="c-apl"/><text x="82" y="106" text-anchor="middle" class="t t-b">Red</text><text x="82" y="126" text-anchor="middle" class="t t-s">sí hay servicio</text>
+  <rect x="158" y="82" width="132" height="64" rx="10" class="c-apl"/><text x="224" y="106" text-anchor="middle" class="t t-b">Contrato</text><text x="224" y="126" text-anchor="middle" class="t t-s">activo en el BSS</text>
+  <rect x="300" y="82" width="132" height="64" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft);stroke-width:2.4"/><text x="366" y="106" text-anchor="middle" class="t t-b">Factura</text><text x="366" y="126" text-anchor="middle" class="t t-s">sin el cargo</text>
+  <text x="224" y="182" text-anchor="middle" class="t t-b k-warm" style="font-size:14px">Pierde el operador</text>
+  <text x="224" y="202" text-anchor="middle" class="t t-s">US$45 al mes · dos ciclos sin cobrar</text>
+  <line x1="40" y1="220" x2="408" y2="220" class="ln"/>
+  <text x="224" y="244" text-anchor="middle" class="t t-s t-b">Acción que propone el agente</text>
+  <text x="224" y="264" text-anchor="middle" class="t t-s">Corregir la cuenta para cobrar hacia adelante.</text>
+  <text x="224" y="282" text-anchor="middle" class="t t-s">Los ciclos pasados los decide Finanzas</text>
+  <text x="224" y="300" text-anchor="middle" class="t t-s">(opciones y montos en el caso).</text>
+
+  
+  <rect x="468" y="82" width="132" height="64" rx="10" class="caja" style="stroke-dasharray:5 4"/><text x="534" y="106" text-anchor="middle" class="t t-b">Red</text><text x="534" y="126" text-anchor="middle" class="t t-s t-m">sin ONT, sin servicio</text>
+  <rect x="610" y="82" width="132" height="64" rx="10" class="caja" style="stroke-dasharray:5 4"/><text x="676" y="106" text-anchor="middle" class="t t-b">Contrato</text><text x="676" y="126" text-anchor="middle" class="t t-s t-m">baja cerrada</text>
+  <rect x="752" y="82" width="132" height="64" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft);stroke-width:2.4"/><text x="818" y="106" text-anchor="middle" class="t t-b">Factura</text><text x="818" y="126" text-anchor="middle" class="t t-s">sigue saliendo</text>
+  <text x="676" y="182" text-anchor="middle" class="t t-b k-warm" style="font-size:14px">Pierde la clienta</text>
+  <text x="676" y="202" text-anchor="middle" class="t t-s">US$45 por factura · dos hasta ahora</text>
+  <line x1="492" y1="220" x2="860" y2="220" class="ln"/>
+  <text x="676" y="244" text-anchor="middle" class="t t-s t-b">Acción que propone el agente</text>
+  <text x="676" y="264" text-anchor="middle" class="t t-s">Cerrar la cuenta desde la fecha de baja y</text>
+  <text x="676" y="282" text-anchor="middle" class="t t-s">devolver US$90 con una nota de crédito,</text>
+  <text x="676" y="300" text-anchor="middle" class="t t-s">aunque Nora nunca haya reclamado.</text>
+
+  <rect x="6" y="352" width="888" height="42" rx="10" class="c-apl"/>
+  <text x="450" y="378" text-anchor="middle" class="t t-b">Los dos casos se atienden; las devoluciones van primero, y lo devuelto nunca se resta de lo recuperado.</text>
+</svg></div><figcaption><b>Los dos sentidos del error.</b> Dos paneles. A la izquierda, Diego Fuentes, casa 221: la red tiene servicio (sí), el BSS tiene el contrato activo (sí) y la factura no tiene el cargo (no). Pierde el operador: US$45 al mes, dos ciclos. La acción propuesta es corregir la cuenta de facturación para cobrar hacia adelante y dejar que Finanzas decida sobre los ciclos pasados. A la derecha, Nora Vidal, casa 203: la red no tiene servicio (no), el contrato está terminado (no) y la factura sigue saliendo (sí). Pierde la clienta: US$45 por cada factura de más, dos hasta ahora. La acción propuesta es cerrar la cuenta desde la fecha de baja y devolver US$90 con una nota de crédito. Debajo de los dos, una regla: los dos casos se atienden, y lo devuelto nunca se resta de lo recuperado.</figcaption></figure><div class="prose"><p><b>Diego</b> es el error que le cuesta dinero al operador. La corrección es cobrar bien desde ahora: arreglar la cuenta de facturación para que el ciclo la incluya. Es una fuga que se repite cada mes hasta que alguien la cierra.</p><p><b>Nora</b> es el error que le cuesta dinero a la clienta. Aquí la corrección va en el otro sentido: cerrar la cuenta de facturación con la fecha de la baja y devolver lo cobrado de más, con una <b>nota de crédito</b> (<i>credit note</i>, el documento que corrige una factura anterior sin borrarla). Cada mes devuelto es −US$45 de ingreso y −US$20,25 de contribución al 45 %, y dos meses son US$90. Y hay un matiz humano: la devolución debe hacerse <b>aunque Nora nunca reclame</b>. Un cobro indebido que se detecta y se calla es peor que uno que se corrige, y en muchos países es una infracción ante el regulador.</p><p>El agente trata los dos casos con la misma disciplina, pero no con la misma prioridad. Las <b>devoluciones van primero</b> en la cola de revisión. Son más urgentes por tres razones: cada día de espera puede traer otra factura indebida, la clienta puede enterarse y llamar, y el costo reputacional de un cobro indebido es mayor que el de un servicio gratis. Cuando Nora llame a Lucía, la pantalla de su copiloto ya debería decir: «cobro indebido detectado; devolución de US$90 propuesta, en revisión».</p><p>Y los dos casos tienen otra cosa en común: <b>ninguno se arregla desde el agente</b>. El agente descubre la diferencia y propone la corrección. La facturación, que es el dueño de esos registros, es la que la ejecuta.</p></div></section>
+<section><h2>Separar detectar, aprobar y contabilizar; nada de cargos retroactivos automáticos</h2><div class="prose"><p>Este es el principio de control más viejo de las finanzas: <b>segregación de funciones</b> (<i>segregation of duties</i>). La persona o el sistema que detecta un error no es el que lo aprueba, y este no es el que lo registra en los libros. Si una sola mano hace las tres cosas, nadie puede comprobar que lo hizo bien (o que no se aprovechó).</p></div><figure class="fig fig-esquema" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 450" role="img" aria-label="Tres manos, tres permisos. Detectar: el agente de ingresos lee, cruza, clasifica y propone, y no puede cambiar una factura. Aprobar: Finanzas, y legal cuando hace falta, revisa la evidencia y el derecho a cobrar y aprueba, rechaza o pide más datos. Contabilizar: la facturación aplica el ajuste y contabilidad lo registra. Dos flechas van de una mano a la siguiente con el caso con evidencia y la orden de ajuste aprobada; una flecha roja tachada del agente directo a la facturación marca lo prohibido">
+  <defs>
+    <marker id="a83-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a83-fl-mal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="10" y="14" width="220" height="54" rx="10" class="c-apl" style="stroke-width:2"/><text x="120" y="38" text-anchor="middle" class="t t-b" style="font-size:15px">1 · DETECTAR</text><text x="120" y="56" text-anchor="middle" class="t t-s">agente de ingresos</text>
+  <rect x="340" y="14" width="220" height="54" rx="10" class="d-sis" style="stroke-width:2"/><text x="450" y="38" text-anchor="middle" class="t t-b" style="font-size:15px">2 · APROBAR</text><text x="450" y="56" text-anchor="middle" class="t t-s">Finanzas (y legal si hace falta)</text>
+  <rect x="670" y="14" width="220" height="54" rx="10" class="d-oper" style="stroke-width:2"/><text x="780" y="38" text-anchor="middle" class="t t-b" style="font-size:15px">3 · CONTABILIZAR</text><text x="780" y="56" text-anchor="middle" class="t t-s">facturación y contabilidad</text>
+
+  <rect x="10" y="84" width="220" height="190" rx="10" class="caja"/>
+  <text x="120" y="110" text-anchor="middle" class="t t-s t-b">PUEDE</text>
+  <text x="120" y="132" text-anchor="middle" class="t t-s">leer contratos, servicios,</text><text x="120" y="148" text-anchor="middle" class="t t-s">facturas y promociones</text>
+  <text x="120" y="170" text-anchor="middle" class="t t-s">cruzar y clasificar</text>
+  <text x="120" y="192" text-anchor="middle" class="t t-s">abrir un caso de conciliación</text>
+  <text x="120" y="214" text-anchor="middle" class="t t-s">solicitar un ajuste (petición)</text>
+  <text x="120" y="236" text-anchor="middle" class="t t-s">verificar la factura siguiente</text>
+  <text x="120" y="262" text-anchor="middle" class="t t-s k-warm t-b">No cambia ninguna factura</text>
+  <rect x="340" y="84" width="220" height="190" rx="10" class="caja"/>
+  <text x="450" y="110" text-anchor="middle" class="t t-s t-b">PUEDE</text>
+  <text x="450" y="132" text-anchor="middle" class="t t-s">revisar la evidencia y el</text><text x="450" y="148" text-anchor="middle" class="t t-s">derecho a cobrar</text>
+  <text x="450" y="170" text-anchor="middle" class="t t-s">aprobar, rechazar o pedir datos</text>
+  <text x="450" y="192" text-anchor="middle" class="t t-s">decidir si se cobra hacia atrás</text>
+  <text x="450" y="214" text-anchor="middle" class="t t-s">fijar umbrales por monto</text>
+  <text x="450" y="262" text-anchor="middle" class="t t-s k-warm t-b">Decide el monto: quién aprueba</text>
+  <rect x="670" y="84" width="220" height="190" rx="10" class="caja"/>
+  <text x="780" y="110" text-anchor="middle" class="t t-s t-b">PUEDE</text>
+  <text x="780" y="132" text-anchor="middle" class="t t-s">aplicar el ajuste: un cargo</text><text x="780" y="148" text-anchor="middle" class="t t-s">hacia adelante o una</text><text x="780" y="164" text-anchor="middle" class="t t-s">nota de crédito</text>
+  <text x="780" y="192" text-anchor="middle" class="t t-s">registrar el asiento contable</text>
+  <text x="780" y="214" text-anchor="middle" class="t t-s">dejar el recibo del ajuste</text>
+  <text x="780" y="262" text-anchor="middle" class="t t-s k-warm t-b">Solo ejecuta lo aprobado</text>
+
+  <line x1="232" y1="150" x2="338" y2="150" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a83-fl)"/>
+  <text x="285" y="128" text-anchor="middle" class="t t-s">caso con</text><text x="285" y="142" text-anchor="middle" class="t t-s">evidencia</text>
+  <line x1="562" y1="150" x2="668" y2="150" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a83-fl)"/>
+  <text x="615" y="128" text-anchor="middle" class="t t-s">orden de ajuste</text><text x="615" y="142" text-anchor="middle" class="t t-s">aprobada</text>
+
+  
+  <path d="M120 276 V330 H780 V278" class="ln s-warm ln-d" style="stroke-width:2.4;fill:none" marker-end="url(#a83-fl-mal)"/>
+  <circle cx="450" cy="330" r="15" style="fill:var(--card);stroke:var(--warm);stroke-width:2.4"/><path d="M441 321l18 18M459 321l-18 18" class="ln s-warm" style="stroke-width:2.6"/>
+  <text x="450" y="368" text-anchor="middle" class="t t-b k-warm">Prohibido: el agente no ajusta facturas por su cuenta</text>
+  <text x="450" y="388" text-anchor="middle" class="t t-s">Quien detecta, quien aprueba y quien registra son tres manos distintas.</text>
+  <text x="450" y="408" text-anchor="middle" class="t t-s t-m">Ningún nivel de confianza del modelo reemplaza la aprobación humana.</text>
+</svg></div><figcaption><b>Tres manos, tres permisos.</b> Tres columnas de izquierda a derecha. Detectar: el agente de ingresos lee los sistemas, cruza, clasifica y propone; no puede cambiar una factura. Aprobar: Finanzas, y el área legal cuando hace falta, revisa la evidencia y el derecho a cobrar, y aprueba, rechaza o pide más datos; el monto decide quién aprueba. Contabilizar: la facturación aplica el ajuste (un cargo hacia adelante o una nota de crédito) y contabilidad lo registra. Entre las columnas, flechas que van de izquierda a derecha con el nombre de lo que viaja: el caso con su evidencia, y la orden de ajuste aprobada. Una flecha roja tachada, del agente directo a la facturación, marca lo que está prohibido.</figcaption></figure><div class="prose"><p>En términos de la puerta de herramientas (capítulo 10), el agente de ingresos tiene permisos de lectura sobre contratos, servicios activos, inventario, facturas y reglas de promociones. Puede <b>abrir un caso de conciliación</b> y <b>solicitar un ajuste</b>, pero «solicitar» es una escritura que no cambia ninguna factura: crea una petición con su evidencia en la bandeja de Finanzas. Ejecutar el ajuste está prohibido para el agente y exige la aprobación de una persona con autoridad (la matriz completa de permisos de los cinco agentes está en el capítulo 14). Después de la ejecución, el agente puede <b>verificar</b> (otra lectura) que la factura siguiente muestra el cambio.</p><p>La otra regla firme es: <b>nada de cargos retroactivos automáticos</b>. Un cargo hacia atrás afecta a un cliente que no tuvo oportunidad de saber que debía algo, depende de plazos y normas locales, y es la clase de error que termina en un reclamo, una queja ante el regulador y una mala nota en la prensa. Por eso, ningún nivel de confianza del modelo lo habilita: ni 99 %. Un cargo hacia adelante bien documentado puede ir por un camino de aprobación más corto que uno hacia atrás; pero la aprobación humana existe en los dos.</p><p>Hay una excepción aparente, que no lo es: la devolución a un cliente (como la de Nora) también pasa por aprobación. Es un camino más rápido, con umbrales más holgados por la baja de riesgo para el cliente, pero ninguna nota de crédito sale sin que alguien con autoridad la haya visto. Qué monto aprueba cada nivel lo fija Finanzas, no el agente.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira cómo guarda una factura una norma abierta de la industria</h3></div><p>Vas a abrir la definición pública de la <b>API</b> (<i>Application Programming Interface</i>, interfaz con que un sistema le pide algo a otro) de gestión de facturas de <b>TM Forum</b> (la asociación de la industria que publica estas interfaces abiertas) y a buscar los campos que usaría el agente para verificar un ajuste. Solo se lee: es un archivo de texto en GitHub, sin registro. Si la búsqueda con Ctrl+F no encuentra nada en la página de GitHub (a veces el visor carga el archivo por partes), usa el archivo «en bruto».</p><ol class="steps"><li><span>Abre <a href="https://github.com/tmforum-apis/TMF678_CustomerBill/blob/master/TMF678-CustomerBill-v4.0.0.swagger.json" target="_blank" rel="noopener">la definición TMF678 v4.0.0</a> o <a href="https://raw.githubusercontent.com/tmforum-apis/TMF678_CustomerBill/master/TMF678-CustomerBill-v4.0.0.swagger.json" target="_blank" rel="noopener">el archivo en bruto</a>.</span></li><li><span>Busca (Ctrl+F o Cmd+F) <code>"CustomerBill": {</code> y anota sus campos: fechas, importes, cuenta, período.</span></li><li><span>Busca <code>"AppliedCustomerBillingRate": {</code> y mira qué dice de cada cargo: producto, período cubierto, importe con y sin impuestos y si ya se facturó (<code>isBilled</code>).</span></li><li><span>Busca <code>"CustomerBill_Update": {</code> y mira qué campos permite cambiar.</span></li></ol><p><b>Qué observar:</b> una factura trae su cuenta, su período y sus importes, y cada cargo aplicado se relaciona con un producto y con el período que cubre: con eso el agente puede preguntar «¿el producto activo de Diego tiene un cargo en este período?». Fíjate en el paso 4: en esta definición, lo único que se puede cambiar de una factura es su estado. Una factura no se edita: se corrige con otro documento (una nota de crédito o un cargo nuevo). Por eso el agente propone ajustes, y por eso verificar significa leer la factura siguiente.</p></div></section>
+<section><h2>Indicadores honestos: lo que sí se mide y lo que no</h2><div class="prose"><p>El aseguramiento de ingresos es, por naturaleza, fácil de inflar. Cada diferencia detectada parece «dinero encontrado». Un tablero que suma lo detectado le dice a la gerencia lo que quiere oír, y ese es el tablero que hay que evitar. Los indicadores honestos del agente son:</p><ul><li><b>Ingreso recuperado y cobrado.</b> Lo que de verdad se ajustó, se facturó y entró en caja. No lo detectado, no lo aprobado: lo cobrado. Un hallazgo de US$45 al mes a favor del operador solo cuenta cuando la factura siguiente sale con ese cargo y el cliente la paga.</li><li><b>Falsos positivos.</b> De los hallazgos que llegaron a revisión, cuántos no eran reales. Un porcentaje alto desgasta al equipo de Finanzas, que acaba ignorando las alertas.</li><li><b>Ajustes revertidos.</b> Cuántos ajustes aplicados hubo que deshacer. Es la medida más directa de si el agente acierta: un ajuste revertido es un error que llegó hasta la factura.</li><li><b>Reclamos que se generan.</b> Cuántos clientes llaman por un ajuste que el agente propuso. Un agente que recupera US$100 y genera diez reclamos puede costar más de lo que cobra.</li><li><b>Costo de revisión.</b> Horas de personas por hallazgo aprobado.</li><li><b>Reincidencia.</b> Cuántas veces vuelve la misma causa. Si «promoción sin fecha de fin» aparece cada mes, el hallazgo no es la promoción: es el proceso del catálogo que las carga sin fecha (capítulo 2 explica por qué lo prevenido se cuenta aparte).</li><li><b>Devoluciones, en una línea aparte.</b> Lo devuelto a clientes <b>no se resta</b> de lo recuperado ni se esconde: se publica separado. Mezclarlos hace que un mes con muchas devoluciones parezca un mal mes del agente, cuando es un buen mes de control.</li></ul><p>Y una advertencia de aritmética, la del capítulo 2: un hallazgo de US$45 al mes <b>no son</b> US$540 al año. El cliente puede irse, la causa puede corregirse el mes que viene o el cargo puede no ser cobrable hacia atrás. Lo prevenido se estima con supuestos explícitos y se anota aparte de lo cobrado.</p></div><figure class="fig fig-comparacion" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 420" role="img" aria-label="De lo detectado a lo cobrado, en un mes de ejemplo: detectado US$2.400 al mes, verificado US$1.700, aprobado por Finanzas US$1.300, aplicado en la factura US$1.250 y cobrado US$1.050. Cada paso pierde algo: falsos positivos y diferencias sin derecho a cobrar, aprobaciones rechazadas, ajustes pendientes del ciclo y mora normal. Aparte, en otro color, US$420 devueltos a clientes, que no se resta de lo recuperado">
+  <text x="190" y="24" text-anchor="end" class="t t-xs t-b t-m">ESTADO DEL HALLAZGO</text>
+  <text x="200" y="24" class="t t-xs t-b t-m">US$ AL MES (EJEMPLO)</text>
+  <text x="700" y="24" class="t t-xs t-b t-m">POR QUÉ SE PIERDE</text>
+  <g class="t t-b">
+    <text x="190" y="62" text-anchor="end">Detectado</text>
+    <text x="190" y="118" text-anchor="end">Verificado</text>
+    <text x="190" y="174" text-anchor="end">Aprobado</text>
+    <text x="190" y="230" text-anchor="end">Aplicado</text>
+    <text x="190" y="286" text-anchor="end">Cobrado</text>
+  </g>
+  <rect x="200" y="42" width="480" height="30" rx="6" class="c-apl"/><text x="212" y="62" class="t t-b">2.400</text>
+  <rect x="200" y="98" width="340" height="30" rx="6" class="c-apl"/><text x="212" y="118" class="t t-b">1.700</text>
+  <rect x="200" y="154" width="260" height="30" rx="6" class="c-apl"/><text x="212" y="174" class="t t-b">1.300</text>
+  <rect x="200" y="210" width="250" height="30" rx="6" class="c-apl"/><text x="212" y="230" class="t t-b">1.250</text>
+  <rect x="200" y="266" width="210" height="30" rx="6" class="c-apl" style="stroke-width:2.4"/><text x="212" y="286" class="t t-b">1.050</text>
+  <g class="t t-s">
+    <text x="700" y="58">lo que marca la</text><text x="700" y="72">conciliación</text>
+    <text x="700" y="108">falsos positivos y</text><text x="700" y="122">diferencias sin derecho a cobrar</text>
+    <text x="700" y="164">Finanzas rechaza o</text><text x="700" y="178">pide más evidencia</text>
+    <text x="700" y="220">ajustes que esperan</text><text x="700" y="234">el próximo ciclo</text>
+    <text x="700" y="276">mora normal: el cliente</text><text x="700" y="290">todavía no paga</text>
+  </g>
+  <line x1="200" y1="326" x2="880" y2="326" class="ln ln-d"/>
+  <text x="190" y="372" text-anchor="end" class="t t-b">Devuelto</text>
+  <rect x="200" y="352" width="84" height="30" rx="6" class="c-fis" style="stroke-width:2"/><text x="212" y="372" class="t t-b">420</text>
+  <text x="700" y="362" class="t t-s">a clientes (como Nora):</text><text x="700" y="376" class="t t-s">se publica aparte, no se resta</text>
+  <text x="450" y="408" text-anchor="middle" class="t t-s t-m">Cifras del ejemplo del curso. El indicador honesto es la última barra de la pila: lo cobrado.</text>
+</svg></div><figcaption><b>De lo detectado a lo cobrado.</b> Cinco barras horizontales que se acortan de arriba hacia abajo, para un mes de ejemplo (cifras del curso, no de un operador real): detectado, US$2.400 al mes; verificado (sin falsos positivos ni diferencias que no son dinero), US$1.700; aprobado por Finanzas, US$1.300; aplicado en la factura, US$1.250; cobrado, US$1.050. A la derecha de cada tramo, por qué se pierde: falsos positivos y diferencias sin derecho a cobrar, aprobaciones que se rechazan, ajustes pendientes del ciclo y mora normal. Aparte, en otro color, una barra de US$420 devueltos a clientes, que no se resta de las anteriores.</figcaption></figure><div class="prose"><p>Una de las decisiones que más influyen en esos indicadores es el <b>umbral de alerta</b>: qué confianza mínima debe tener un hallazgo para que llegue a un revisor. Un umbral bajo deja pasar casi todo: se capturan más verdaderos y llegan más falsos. Uno alto protege el tiempo de Finanzas, pero deja escapar hallazgos reales. Lo vas a mover tú.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Umbral de confianza</h3></div><p class="hint">Sesenta hallazgos de una conciliación de ejemplo, con su confianza y su monto. Mueve el umbral de alerta y la capacidad de revisión de Finanzas. Mira cuántos hallazgos verdaderos y falsos llegan a la revisión, cuántos dólares al mes quedan sin recuperar por quedar bajo el umbral y cuántas semanas tardaría la revisión.</p><style>
+[id="08-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="08-lab-2"] svg .a8b-v{fill:var(--good)}
+[id="08-lab-2"] svg .a8b-f{fill:var(--warm)}
+[id="08-lab-2"] svg .a8b-no{opacity:.28}
+[id="08-lab-2"] svg .a8b-ej{stroke:var(--line);stroke-width:1}
+[id="08-lab-2"] svg .a8b-tx{fill:var(--muted);font-size:11px}
+[id="08-lab-2"] svg .a8b-um{stroke:var(--ink);stroke-width:2.4;stroke-dasharray:5 4}
+[id="08-lab-2"] svg .a8b-ut{fill:var(--ink);font:700 12px var(--f-display)}
+</style>
+<div class="ctls">
+  <label class="ctl">Umbral de alerta <output id="a8b-uv">60</output><input type="range" id="a8b-u" min="0" max="100" step="5" value="60" aria-label="Confianza mínima para que un hallazgo llegue a revisión"></label>
+  <label class="ctl">Capacidad de Finanzas <output id="a8b-cv">15 por semana</output><input type="range" id="a8b-c" min="5" max="40" step="5" value="15" aria-label="Hallazgos que Finanzas puede revisar por semana"></label>
+</div>
+<div class="lab-desliza"><svg id="a8b-svg" viewBox="0 0 620 250" role="img" aria-label="Histograma de la confianza de los hallazgos verdaderos y falsos, con el umbral de alerta marcado"></svg></div>
+<div class="legend"><span><i style="background:var(--good)"></i>hallazgo verdadero</span><span><i style="background:var(--warm)"></i>falso positivo</span><span>Lo que queda a la izquierda del umbral no llega a revisión.</span></div>
+<div class="readout texto" id="a8b-out" aria-live="polite"></div></div><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) de la región armó su tablero de conciliación sumando «ingreso detectado». En el primer trimestre el número parecía excelente. Cuando por fin separaron lo detectado de lo cobrado, descubrieron que casi la mitad de los hallazgos grandes eran errores de llave: dos sistemas guardaban la misma ONT con la serie en formatos distintos, y la «fuga» era un dato mal escrito. El equipo dedicaba sus horas a revisar alarmas falsas, mientras que las fugas reales, pequeñas pero repetidas, esperaban en la cola. Cambiaron tres cosas: normalizaron las llaves antes de cruzar, ordenaron la cola por confianza y monto, y empezaron a medir ingreso cobrado y ajustes revertidos en lugar de ingreso detectado. El número del tablero bajó a la mitad, y el dinero que de verdad entraba, subió.</p></div><div class="ml"><b>En la práctica</b><p>Antes de pensar en un agente de ingresos, revisa tres cosas con tu equipo. Una: ¿las tres listas (red, contratos y facturas) comparten una llave confiable? Si hoy se cruzan por dirección escrita a mano, el agente solo va a multiplicar las alarmas falsas. Dos: ¿existe, por escrito, quién aprueba cada tipo de ajuste y hasta qué monto? Sin eso, el agente tiene a quién proponer solo en teoría. Tres: ¿hay una regla clara sobre cobros hacia atrás, aprobada por Finanzas y el área legal? Si no la hay, el primer caso como el de Diego va a ser una discusión de dos semanas. El agente acelera lo que ya funciona; no inventa lo que falta.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué agrega un agente a un equipo de aseguramiento de ingresos que ya hace conciliaciones?</summary><p>Lee texto libre (notas, términos de promociones), clasifica y ordena las diferencias por causa, monto y confianza, las explica en un caso con evidencia y hace el seguimiento hasta la factura siguiente. El cruce y los importes siguen siendo deterministas.</p></details><details><summary>¿Por qué una diferencia entre dos listas no prueba que alguien deba dinero?</summary><p>Porque puede ser un error de llave, un desfase de tiempo, una excepción documentada o una alta de prueba. Para cobrar hace falta un contrato vigente, un servicio prestado, el precio correcto y la posibilidad legal de cobrar.</p></details><details><summary>Diego navega sin factura y Nora sigue facturada tras la baja. ¿Cuál se atiende primero y por qué?</summary><p>La de Nora: cada día puede traer otra factura indebida, puede reclamar y el costo reputacional y regulatorio de un cobro de más es mayor. Las devoluciones van primero en la cola.</p></details><details><summary>¿Quién aprueba, quién ejecuta y qué hace el agente con un ajuste?</summary><p>El agente detecta, clasifica y propone; Finanzas (y legal si hace falta) aprueba; la facturación ejecuta; contabilidad registra. El agente después verifica en la factura siguiente.</p></details><details><summary>¿Por qué no se permiten cargos retroactivos automáticos, ni con alta confianza?</summary><p>Afectan a un cliente que no tuvo cómo saber que debía algo, dependen de plazos y normas locales y producen reclamos. La confianza de un modelo no sustituye a la aprobación humana.</p></details><details><summary>¿Por qué las devoluciones no se restan del ingreso recuperado?</summary><p>Porque son dos resultados distintos: uno mide el dinero que entra y el otro, el control que corrige cobros indebidos. Mezclarlos hace que un mes con muchas devoluciones parezca un mal mes del agente.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué diferencia hay entre una nota de crédito y anular (reversar) una factura, y por qué una factura emitida casi nunca se borra?<small>Pista: busca «credit note vs invoice cancellation».</small></li><li>¿Cómo se calibra la confianza de un modelo, para que «90 %» signifique que nueve de cada diez son ciertos?<small>Pista: busca «calibración de probabilidades curva de calibración».</small></li><li>¿Qué es la precisión y la exhaustividad (<i>precision</i> y <i>recall</i>) de un clasificador y por qué suben y bajan en sentidos opuestos?<small>Pista: busca «precision recall tradeoff».</small></li><li>¿Qué plazo tiene en tu país un operador para cobrar un consumo que no facturó, y qué plazo tiene un cliente para reclamar un cobro de más?<small>Pista: busca el sitio del regulador de telecomunicaciones o de protección al consumidor de tu país.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://github.com/tmforum-apis/TMF678_CustomerBill" target="_blank" rel="noopener">TMF678, API de gestión de facturas (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://aaramirez.github.io/bss/11-aseguramiento-de-ingresos.html" target="_blank" rel="noopener">BSS, capítulo 11: aseguramiento de ingresos y controles clásicos <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bss/07-facturacion.html" target="_blank" rel="noopener">BSS, capítulo 7: facturación <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bss/09-pagos-y-conciliacion.html" target="_blank" rel="noopener">BSS, capítulo 9: pagos y conciliación <small>lectura</small></a><a class="vid" href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP: Top 10 para aplicaciones con modelos de lenguaje (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // checks: contrato vigente, servicio prestado, precio correcto, se puede cobrar hacia atrás, sin promesa de otra cosa (1 sí, 0 no, 2 no se sabe)
+  const C=[
+   {id:'a',casa:'14 · Elena',c:'Hogar 500 · activo',r:'ONT 0/5/3/1 · PLAN-500',f:'Hogar 500 · US$45',h:()=>[]},
+   {id:'b',casa:'214 · Carmen',c:'Hogar 500 + Voz · mudanza en curso (OS-88210)',r:'ONT 0/5/3/5 y recursos reservados en Los Pinos',f:'Un solo cargo',
+    h:o=>o.x?[]:[{t:'f',causa:'Dos servicios y un cobro',m:0,conf:60,s:'-',ck:[1,1,1,2,1],p:'No es un hallazgo: la orden de mudanza explica los dos juegos de recursos. Un motor que no conoce las órdenes abiertas da una falsa alarma.',q:'Nadie: se excluye mientras la orden siga abierta.'}]},
+   {id:'c',casa:'221 · Diego Fuentes',c:'Hogar 500 · activo',r:'ONT 0/5/3/30 en línea',f:'Sin cargo en 2 ciclos',
+    h:()=>[{t:'v',causa:'Cuenta de facturación mal creada (CF-48221)',m:45,conf:94,s:'op',ck:[1,1,1,2,1],p:'Corregir la cuenta para que el ciclo la incluya y cobrar hacia adelante (US$45 al mes). Preparar para Finanzas las dos opciones sobre los 2 ciclos pasados (US$90).',q:'Facturación corrige; Finanzas y legal deciden lo retroactivo.'}]},
+   {id:'d',casa:'203 · Nora Vidal',c:'Baja cerrada',r:'Sin ONT',f:'Hogar 500 · US$45, 2 facturas',
+    h:()=>[{t:'v',causa:'Baja que no llegó a la facturación',m:0,dev:90,conf:97,s:'cli',ck:[0,0,1,1,1],p:'Cerrar la cuenta desde la fecha de baja y devolver US$90 con una nota de crédito, aunque la clienta no haya reclamado.',q:'Finanzas aprueba (camino rápido); facturación emite la nota de crédito.'}]},
+   {id:'e',casa:'52 · Ana Torres',c:'Hogar 500 · activo (subió de plan con un CoA, <i>Change of Authorization</i>: cambio de plan sin cortar la sesión)',r:'ONT 0/5/0/26 · PLAN-500',f:'Hogar 200 · US$30',
+    h:()=>[{t:'v',causa:'Cambio de plan que no llegó a la facturación',m:15,conf:91,s:'op',ck:[1,1,1,2,1],p:'Actualizar el plan facturado a Hogar 500 (US$15 más al mes) desde el próximo ciclo.',q:'Gestión de pedidos corrige; Finanzas decide el ciclo ya facturado.'}]},
+   {id:'f',casa:'231',c:'ONT EJMP0002E351 (Hogar 200)',r:'ONT EJMP0002E531 en 0/5/3/6',f:'Hogar 200 · US$30',
+    h:o=>o.n?[{t:'v',causa:'Dato de inventario: serie cargada con dos dígitos cambiados',m:0,conf:88,s:'-',ck:[1,1,1,1,1],p:'No es dinero: el cliente paga lo que usa. Proponer la serie instalada para que el dueño del inventario la corrija.',q:'Inventario del OSS.'}]:
+      [{t:'f',causa:'Contrato sin ONT',m:30,conf:50,s:'-',ck:[1,2,2,2,2],p:'Falsa alarma: el contrato sí tiene ONT, con otra serie. Con una sola llave exacta el cruce no lo ve.',q:'Nadie: la normalización lo evita.'},
+       {t:'f',causa:'ONT sin contrato',m:30,conf:50,s:'-',ck:[0,1,2,2,2],p:'Falsa alarma, la misma casa vista desde la red.',q:'Nadie: la normalización lo evita.'}]},
+   {id:'g',casa:'273',c:'Hogar 500 + Voz · promoción web de 3 meses',r:'ONT en línea',f:'US$39 en el mes 6',
+    h:()=>[{t:'v',causa:'Promoción sin fecha de fin',m:13,conf:86,s:'op',ck:[1,1,0,2,2],p:'Terminar la promoción y facturar US$52 desde el próximo ciclo. Revisar si el vendedor prometió algo más.',q:'Catálogo (mercadeo) corrige la promoción; Finanzas decide lo pasado.'}]},
+   {id:'h',casa:'103',c:'Sin contrato',r:'ONT 0/5/1/12 en línea',f:'Sin factura',
+    h:()=>[{t:'v',causa:'Alta de prueba que nadie retiró',m:0,conf:82,s:'-',ck:[0,1,2,0,1],p:'No hay deuda: no hubo contrato. El hallazgo es de proceso: retirar la ONT o cortar el servicio. Es una orden de operaciones, no un cargo.',q:'Operaciones (OSS) y campo.'}]},
+   {id:'i',casa:'262',c:'Hogar 500 · activo',r:'ONT en línea',f:'Cuenta «suspendida» hace un ciclo, sin cargo',
+    h:()=>[{t:'v',causa:'Suspensión de facturación por error',m:45,conf:89,s:'op',ck:[1,1,1,2,1],p:'Reactivar la facturación de la cuenta desde el próximo ciclo. Preguntar a Finanzas por el ciclo omitido.',q:'Facturación corrige; Finanzas decide lo pasado.'}]},
+   {id:'j',casa:'310',c:'Hogar 1000 + IP fija · activo',r:'ONT en línea · IP fija',f:'Hogar 1000 + IP fija',h:()=>[]}
+  ];
+  const CK=['¿Contrato vigente en el período?','¿El servicio se prestó?','¿El precio es el del catálogo y lo pactado?','¿Se puede cobrar hacia atrás?','¿Nadie prometió otra cosa?'];
+  const SEN={op:'a favor del operador',cli:'a favor del cliente (devolución)','-':'sin dinero de por medio'};
+  let corrido=false,sel='c';
+  const fm=n=>n.toLocaleString('es');
+  function opts(){return {n:$('#a8a-n').checked,x:$('#a8a-x').checked};}
+  function lista(){
+    const o=opts(),solo=$('#a8a-m').value==='hall';
+    let todos=[],V=0,F=0,cobrar=0,dev=0;
+    const filas=C.map(r=>{const H=corrido?r.h(o):[];H.forEach(h=>{todos.push(h);if(h.t==='v'){V++;cobrar+=h.m;dev+=(h.dev||0);}else F++;});return {r,H};});
+    const vis=filas.filter(x=>!solo||x.H.length);
+    if(!vis.some(x=>x.r.id===sel)&&vis.length)sel=vis[0].r.id;
+    $('#a8a-lista').innerHTML=vis.map(({r,H})=>{
+      const chip=!corrido?'<span class="a8a-chip">sin correr</span>':H.length?H.map(h=>'<span class="a8a-chip '+(h.t==='v'?'v':'f')+'">'+(h.t==='v'?'Hallazgo':'Falsa alarma')+'</span>').join(' '):'<span class="a8a-chip ok">Cuadra</span>';
+      return '<button type="button" class="a8a-fila" data-id="'+r.id+'" aria-pressed="'+(r.id===sel)+'"><span><small>Casa</small><b>'+r.casa+'</b></span><span><small>Contrato (BSS)</small>'+r.c+'</span><span><small>Servicio (red)</small>'+r.r+'</span><span><small>Factura</small>'+r.f+'</span><span><small>Resultado</small>'+chip+'</span></button>';
+    }).join('');
+    $('#a8a-lista').querySelectorAll('.a8a-fila').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.id;lista();}));
+    $('#a8a-res').innerHTML=corrido?
+      '<span class="big">'+(V+F)+' alarma'+(V+F===1?'':'s')+': '+V+' hallazgo'+(V===1?'':'s')+' real'+(V===1?'':'es')+' y '+F+' falsa'+(F===1?'':'s')+'</span>'+
+      '<span>Dinero a favor del operador: US$'+fm(cobrar)+' al mes, cobrable hacia adelante. A devolver a clientes: US$'+fm(dev)+'. Los ciclos pasados no se cuentan: los decide Finanzas.</span>'+
+      (F?'<span class="warn">Cada falsa alarma es una hora de Finanzas gastada y un poco menos de confianza en el agente.</span>':'<span class="ok">Ninguna falsa alarma en esta muestra.</span>'):
+      '<span>Aprieta «Correr la conciliación». Verás qué casas marca el cruce de contrato, red y factura.</span>';
+    detalle(filas);
+  }
+  function detalle(filas){
+    const x=filas.find(f=>f.r.id===sel);
+    if(!x||!corrido){$('#a8a-det').innerHTML='';return;}
+    if(!x.H.length){$('#a8a-det').innerHTML='<div class="readout texto"><span class="ok">Casa '+x.r.casa+': cuadra</span><span>Contrato, servicio y factura dicen lo mismo. No hay nada que revisar.</span></div>';return;}
+    $('#a8a-det').innerHTML=x.H.map(h=>'<div class="readout texto"><span class="'+(h.t==='v'?'big':'warn')+'">'+(h.t==='v'?'Hallazgo':'Falsa alarma')+' · casa '+x.r.casa+': '+h.causa+'</span>'+
+      '<span>Confianza del agente: '+h.conf+' %'+(h.t==='v'?' · '+SEN[h.s]+(h.m?' · US$'+h.m+' al mes':'')+(h.dev?' · US$'+h.dev+' a devolver':''):'')+'</span>'+
+      '<span><b>Derecho a cobrar</b></span></div><div class="a8a-ck">'+h.ck.map((v,i)=>'<div class="'+(v===1?'':v===0?'n':'q')+'">'+(v===1?'Sí · ':v===0?'No · ':'No se sabe · ')+CK[i]+'</div>').join('')+'</div>'+
+      '<div class="readout texto"><span><b>Qué propone el agente:</b> '+h.p+'</span><span><b>Quién decide o corrige:</b> '+h.q+'</span></div>').join('');
+  }
+  $('#a8a-go').addEventListener('click',()=>{corrido=true;lista();});
+  ['#a8a-n','#a8a-x','#a8a-m'].forEach(s=>$(s).addEventListener('change',lista));
+  lista();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // generador con semilla fija: la muestra es siempre la misma
+  let s=20261217;const R=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const D=[];
+  for(let i=0;i<42;i++)D.push({v:1,c:Math.round(48+52*Math.pow(R(),0.55)),m:Math.round((10+110*Math.pow(R(),2.2))/5)*5});
+  for(let i=0;i<18;i++)D.push({v:0,c:Math.round(15+58*Math.pow(R(),1.15)),m:Math.round((10+90*Math.pow(R(),2))/5)*5});
+  D.forEach(d=>{d.c=Math.min(100,d.c);});
+  const TV=D.filter(d=>d.v).length;
+  const f0=n=>n.toLocaleString('es');
+  function dibujar(U){
+    const W=620,x0=40,bw=54,h0=200,B=10;
+    const bins=Array.from({length:B},()=>({v:0,f:0}));
+    D.forEach(d=>{const b=Math.min(B-1,Math.floor(d.c/10));bins[b][d.v?'v':'f']++;});
+    const mx=Math.max(...bins.map(b=>b.v+b.f),4),k=(h0-24)/mx;
+    let h='<line x1="'+x0+'" y1="'+h0+'" x2="'+(x0+B*bw)+'" y2="'+h0+'" class="a8b-ej"/>';
+    bins.forEach((b,i)=>{
+      const x=x0+i*bw+4,no=(i*10+10)<=U?' a8b-no':'';
+      const hv=b.v*k,hf=b.f*k;
+      h+='<rect x="'+x+'" y="'+(h0-hv)+'" width="'+(bw-8)+'" height="'+hv+'" class="a8b-v'+no+'"/>'+
+         '<rect x="'+x+'" y="'+(h0-hv-hf)+'" width="'+(bw-8)+'" height="'+hf+'" class="a8b-f'+no+'"/>';
+      if(b.v+b.f)h+='<text x="'+(x+(bw-8)/2)+'" y="'+(h0-hv-hf-4)+'" text-anchor="middle" class="a8b-tx">'+(b.v+b.f)+'</text>';
+      h+='<text x="'+(x0+i*bw+bw/2)+'" y="'+(h0+16)+'" text-anchor="middle" class="a8b-tx">'+(i*10)+'–'+(i*10+10)+'</text>';
+    });
+    const ux=x0+U/100*B*bw;
+    h+='<line x1="'+ux+'" y1="8" x2="'+ux+'" y2="'+h0+'" class="a8b-um"/><text x="'+Math.min(ux+6,W-90)+'" y="20" class="a8b-ut">umbral '+U+'</text>';
+    h+='<text x="'+(x0+B*bw/2)+'" y="'+(h0+38)+'" text-anchor="middle" class="a8b-tx">confianza del agente (%)</text>';
+    $('#a8b-svg').innerHTML=h;
+  }
+  function calc(){
+    const U=+$('#a8b-u').value,Cp=+$('#a8b-c').value;
+    $('#a8b-uv').textContent=U;$('#a8b-cv').textContent=Cp+' por semana';
+    dibujar(U);
+    const A=D.filter(d=>d.c>=U),V=A.filter(d=>d.v).length,F=A.length-V;
+    const prec=A.length?Math.round(V/A.length*100):0,rec=Math.round(V/TV*100);
+    const mrec=A.filter(d=>d.v).reduce((a,d)=>a+d.m,0),mper=D.filter(d=>d.v&&d.c<U).reduce((a,d)=>a+d.m,0);
+    const sem=Math.ceil(A.length/Cp),hrs=Math.round(A.length*20/60*10)/10,hF=Math.round(F*20/60*10)/10;
+    let msg='';
+    if(A.length===0)msg='Con este umbral no llega nada a revisión: Finanzas está tranquila y el dinero se sigue escapando.';
+    else if(prec<60)msg='Más de cuatro de cada diez alarmas son falsas. Cuando eso pasa, Finanzas aprende a ignorar las alertas, y entonces también se pierden las verdaderas.';
+    else if(rec<70)msg='Las alarmas son confiables, pero quedan sin revisar hallazgos verdaderos que valen dinero. Un umbral más bajo los captura a cambio de más revisión.';
+    else msg='Un equilibrio razonable: la mayoría de lo que llega es verdadero y casi todo lo verdadero llega. Con otra capacidad de revisión el equilibrio cambiaría.';
+    $('#a8b-out').innerHTML='<span class="big">Llegan '+A.length+' hallazgos a revisión: '+V+' verdaderos y '+F+' falsos</span>'+
+      '<span>Precisión '+prec+' % (de lo que llega, cuánto es cierto) · exhaustividad '+rec+' % (de los '+TV+' verdaderos, cuántos llegan).</span>'+
+      '<span>Dinero mensual que se puede recuperar en esta revisión: US$'+f0(mrec)+'. Dinero mensual que queda sin recuperar por estar bajo el umbral: US$'+f0(mper)+'.</span>'+
+      '<span>Revisión: '+sem+' semana'+(sem===1?'':'s')+' con '+Cp+' por semana, unas '+hrs+' horas de personas (20 minutos por hallazgo), de las cuales '+hF+' se van en falsos positivos.</span>'+
+      '<span class="'+(prec<60||A.length===0?'warn':'')+'">'+msg+'</span>';
+  }
+  ['#a8b-u','#a8b-c'].forEach(i=>$(i).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

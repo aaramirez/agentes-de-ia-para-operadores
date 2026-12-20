@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guardián de la retención · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="guardian-de-la-retencion">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 17</span><h1>El guardián de la retención: bajar el churn evitable sin regalar descuentos</h1><p class="lede">Un cliente llama para darse de baja y el agente tiene diez segundos para mostrarle a Lucía lo que importa: qué le pasó al cliente, qué evidencia hay, con cuánta confianza y qué se puede hacer. Este capítulo sigue al guardián de la retención del evento al seguimiento de 90 días, y muestra por qué la mayoría de las veces la mejor oferta es arreglar el problema, no bajar el precio.</p><p class="descargas"><a href="04-guardian-de-la-retencion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes, 9:00. Héctor Salinas, de la casa 118, llama a Contacto Uno: «Llevo desde las 8:40 sin Internet. Me voy a cambiar de operador». Lucía, la agente de la cola de Fibra Ejemplo, tiene en la pantalla, al lado de la ficha del cliente, un panel que no existía en el piloto anterior. Dice tres cosas. <b>Contexto:</b> corte masivo en las manzanas 7 y 8 desde las 8:40, caso <code>CS-20455</code> abierto, la <b>ONT</b> (<i>Optical Network Terminal</i>, el equipo de fibra que está en su casa) de Héctor sin señal, tres facturas pagadas a tiempo, ningún reclamo antes. <b>Diagnóstico:</b> falla de servicio, confianza alta, con las dos evidencias a la vista. <b>Propuesta:</b> disculparse, dar el tiempo estimado de reparación, verificar el servicio al día siguiente y compensar la interrupción. En la lista de lo que <i>no</i> propone está el descuento, con un motivo escrito: la causa no es el precio.</p><p>Lucía hace eso. Esa tarde la cuadrilla empalma el cable. Héctor sigue siendo cliente a los 30, a los 60 y a los 90 días.</p><p>Cuatro meses antes, Rosa Aguirre, de la casa 266, no llamó a nadie. Pagaba siempre a tiempo, no abrió ningún caso y en agosto se dio de baja por la oferta de un competidor. Su historia es la otra cara de la de Héctor: una baja que se podía ver con semanas de anticipación, sin ninguna llamada de por medio. El agente de este capítulo es el que hace las dos cosas: atiende a Héctor cuando llama y mira a Rosa antes de que se vaya.</p></div></section>
+<section><h2>La misión: menos bajas evitables, sin regalar descuentos</h2><div class="prose"><p>El <b>guardián de la retención</b> (<i>Retention Guardian</i>, el nombre que tiene en la ficha original; en el código se llama <code>agente-retencion</code>) es el agente que atiende la intención de baja de un cliente, encuentra la causa y propone la acción permitida que más margen protege. Su misión cabe en una línea: <b>menos bajas evitables, sin descuentos innecesarios y sin tapar problemas de calidad.</b></p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un buen mecánico. Un cliente llega diciendo «me voy a cambiar de taller». El mal mecánico le ofrece un descuento en la próxima revisión. El bueno pregunta qué pasó: si el auto volvió con el freno mal puesto, lo arregla y compensa el mal rato; si el cliente se va porque otro taller cobra menos, ahí sí se puede hablar de precio. El descuento sin arreglo no retiene: solo compra tiempo hasta la próxima falla, y deja al cliente aprendiendo que quejarse da descuentos.</p></div><div class="prose"><p>Los números del programa ponen la misión en dinero. Fibra Ejemplo tiene 100.000 clientes y un <b>churn</b> (<i>churn</i>, la tasa de clientes que se dan de baja) mensual del 1,5 %: unas 1.500 bajas al mes. Un tercio, unas 500, es <b>churn evitable</b> (<i>avoidable churn</i>): clientes que se van por un problema de servicio o de factura que tenía arreglo, no por una mudanza ni por un precio que nadie podía igualar. Ese tercio es la cancha del guardián. Si el programa baja el churn mensual 0,10 puntos, se evitan 100 bajas por cada cohorte mensual; si esos clientes se quedan seis meses más, son 100 × US$42 × 6 = US$25.200 de ingreso y, con el margen de contribución del 45 %, US$11.340 de contribución, antes del descuento y del costo del agente. (El capítulo 2 explica por qué esa cuenta no se multiplica por doce.)</p><p>La frase «sin tapar problemas de calidad» importa tanto como la de los descuentos. Si cada vez que un cliente se queja de cortes la empresa le baja el precio, el problema queda intacto, el cliente aprende el camino y los demás clientes con el mismo problema nunca llaman: solo se van. Por eso el guardián se mide por margen protegido y no por «clientes retenidos» a secas. El dueño de ese resultado es Ciro Bermúdez, el gerente comercial, y Lucía es la primera en usarlo, como <b>copiloto</b> (<i>copilot</i>): el agente prepara y propone; la persona decide y habla con el cliente.</p></div></section>
+<section><h2>Los disparadores: qué lo despierta</h2><div class="prose"><p>Un agente que solo actúa cuando el cliente ya llamó llega tarde. El guardián tiene seis <b>disparadores</b> (<i>triggers</i>), de los más tardíos a los más tempranos:</p><div class="tbl"><table><thead><tr><th>Disparador</th><th>Qué lo detecta</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Intención de cancelar</td><td>La palabra «baja» en una llamada o un chat; un cliente que abre «cómo cancelar» en la app</td><td>Héctor, lunes a las 9:00</td></tr><tr><td>Queja repetida</td><td>Dos o más casos del mismo tema en 90 días</td><td>Tres cortes cortos de la ONT en una semana</td></tr><tr><td>Caída de satisfacción</td><td>Un puntaje de satisfacción o una encuesta por debajo del umbral</td><td>Una encuesta de Contacto Uno con 2 de 5</td></tr><tr><td>Degradación del servicio</td><td>Calidad de Wi-Fi, potencia óptica o cortes que empeoran, medidos por el <b>NMS</b> (<i>Network Management System</i>, sistema de gestión de la red) y el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor que configura y mide los equipos de los clientes)</td><td>El Wi-Fi de Rosa, de 87 a 67</td></tr><tr><td>Fin de promoción</td><td>Una promoción que vence en 45 días o menos</td><td>El cliente de la casa 301, con el 25 % que se acaba</td></tr><tr><td>Puntaje de riesgo</td><td>El modelo de churn (capítulo 12) sube a un cliente al segmento «alto riesgo y alto valor» (capítulo 3)</td><td>Rosa, en julio</td></tr></tbody></table></div><p>Los tres primeros son <b>reactivos</b>: el cliente ya habló. Los tres últimos son <b>preventivos</b>: la señal viene de los datos y nadie ha llamado. En los preventivos el guardián no llama ni escribe por su cuenta: prepara una propuesta, y el motor de decisión del capítulo 3 dice si hay permiso, canal y momento. Un evento sin permiso de contacto no termina en un mensaje, sino en una tarea para una persona o en la nada.</p></div></section>
+<section><h2>El flujo en nueve pasos</h2><div class="prose"><p>El guardián sigue siempre el mismo camino, del evento al seguimiento. Que sea siempre el mismo es lo que lo hace auditable: cuando algo sale mal, se sabe en qué paso.</p></div><figure class="fig fig-flujo" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 850 690" role="img" aria-label="Flujo de nueve pasos del guardián de la retención, con cinco participantes: el cliente con Lucía, el agente de retención, el motor de decisión, la puerta de herramientas y los sistemas CRM, BSS y OSS. Paso 1, llega el evento de intención de baja. Paso 2, el agente lee el contexto de 30 y 90 días por la puerta. Paso 3, calcula riesgo y valor. Paso 4, diagnostica la causa con evidencia y confianza. Paso 5, pide las acciones permitidas al motor. Paso 6, el motor las ordena por margen y la técnica va primero. Paso 7, el agente propone y el cliente acepta. Paso 8, ejecuta por la puerta con idempotencia y verifica. Paso 9, mide la permanencia a 30, 60 y 90 días.">
+<defs><marker id="gr1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker></defs>
+<rect x="10" y="10" width="150" height="54" rx="10" class="caja"/><text x="85" y="32" text-anchor="middle" class="t t-b" style="font-size:12px">Cliente y Lucía</text><text x="85" y="50" text-anchor="middle" class="t t-m" style="font-size:12px">habla con el cliente</text>
+<line x1="85" y1="64" x2="85" y2="676" class="vida"/>
+<rect x="180" y="10" width="150" height="54" rx="10" class="c-apl"/><text x="255" y="32" text-anchor="middle" class="t t-b" style="font-size:12px">Agente de retención</text><text x="255" y="50" text-anchor="middle" class="t t-m" style="font-size:12px">interpreta y propone</text>
+<line x1="255" y1="64" x2="255" y2="676" class="vida"/>
+<rect x="350" y="10" width="150" height="54" rx="10" class="c-red"/><text x="425" y="32" text-anchor="middle" class="t t-b" style="font-size:12px">Motor de decisión</text><text x="425" y="50" text-anchor="middle" class="t t-m" style="font-size:12px">reglas y modelo</text>
+<line x1="425" y1="64" x2="425" y2="676" class="vida"/>
+<rect x="520" y="10" width="150" height="54" rx="10" class="c-tra"/><text x="595" y="32" text-anchor="middle" class="t t-b" style="font-size:12px">Puerta de herramientas</text><text x="595" y="50" text-anchor="middle" class="t t-m" style="font-size:12px">valida y deja recibo</text>
+<line x1="595" y1="64" x2="595" y2="676" class="vida"/>
+<rect x="690" y="10" width="150" height="54" rx="10" class="c-enl"/><text x="765" y="32" text-anchor="middle" class="t t-b" style="font-size:12px">CRM · BSS · OSS</text><text x="765" y="50" text-anchor="middle" class="t t-m" style="font-size:12px">sistemas de registro</text>
+<line x1="765" y1="64" x2="765" y2="676" class="vida"/>
+<line x1="87" y1="108" x2="253" y2="108" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#gr1-f)"/>
+<text x="93" y="99" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">①</tspan> Evento: quiere darse de baja</text>
+<line x1="257" y1="170" x2="763" y2="170" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#gr1-f)"/>
+<text x="263" y="161" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">②</tspan> Lee el contexto de 30 y 90 días</text>
+<rect x="250" y="218" width="10" height="28" rx="3" class="c-apl"/>
+<text x="269" y="237" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">③</tspan> Calcula el riesgo y el valor del cliente</text>
+<rect x="250" y="280" width="10" height="28" rx="3" class="c-apl"/>
+<text x="269" y="299" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">④</tspan> Diagnostica la causa, con evidencia y confianza</text>
+<line x1="257" y1="356" x2="423" y2="356" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#gr1-f)"/>
+<text x="263" y="347" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">⑤</tspan> Pide las acciones permitidas</text>
+<line x1="423" y1="418" x2="257" y2="418" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#gr1-f)"/>
+<text x="263" y="409" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">⑥</tspan> Ordena por margen; la técnica va primero</text>
+<line x1="253" y1="480" x2="87" y2="480" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#gr1-f)"/>
+<text x="93" y="471" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">⑦</tspan> Propone; el cliente acepta</text>
+<line x1="257" y1="542" x2="763" y2="542" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#gr1-f)"/>
+<text x="263" y="533" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">⑧</tspan> Ejecuta con idempotencia y verifica</text>
+<rect x="250" y="590" width="10" height="28" rx="3" class="c-apl"/>
+<text x="269" y="609" class="t" style="font-size:12px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round"><tspan class="t-b">⑨</tspan> Mide la permanencia a 30, 60 y 90 días</text>
+</svg></div><figcaption><b>Los nueve pasos del guardián.</b> Cinco participantes, de izquierda a derecha: el cliente con Lucía, el agente de retención, el motor de decisión, la puerta de herramientas y los sistemas de registro (el <b>CRM</b>, <i>Customer Relationship Management</i>, donde están los clientes y sus casos; el <b>BSS</b>, <i>Business Support Systems</i>, con precios, pedidos y facturas; y el <b>OSS</b>, <i>Operations Support Systems</i>, con el inventario de la red y las órdenes técnicas). El tiempo corre hacia abajo. ① El evento llega del cliente al agente. ② El agente lee el contexto de 30 y 90 días a través de la puerta, solo lectura. ③ Calcula el riesgo y el valor. ④ Diagnostica la causa con evidencia y confianza. ⑤ Pide al motor las acciones permitidas. ⑥ El motor las ordena por margen, con la técnica primero. ⑦ El agente propone al cliente por medio de Lucía y el cliente acepta. ⑧ El agente ejecuta por la puerta con una <b>clave de idempotencia</b> (<i>idempotency key</i>, una etiqueta que evita que repetir la orden la duplique) y verifica en el sistema de registro. ⑨ Mide la permanencia a 30, 60 y 90 días.</figcaption></figure><div class="prose"><ol class="steps"><li><span><b>Recibir el evento</b> e identificar al cliente, el canal, el consentimiento y la intención. Si la identidad no está validada, el flujo se detiene aquí: no se muestra nada.</span></li><li><span><b>Armar el contexto</b> de los últimos 30 y 90 días (la sección siguiente).</span></li><li><span><b>Calcular el riesgo</b> de baja y el valor económico del cliente. Es el dato que cualifica al cliente, no el que dice qué hacer.</span></li><li><span><b>Diagnosticar</b> el motivo más probable, con la evidencia y un nivel de confianza.</span></li><li><span><b>Pedir las acciones candidatas</b> al motor de decisión del capítulo 3: soporte, visita, reemplazo, crédito, ajuste de precio, mejora de plan.</span></li><li><span><b>Ordenar</b> lo permitido: el motor pone junto a cada acción lo que cuesta, el margen que protege y cuánto cambia la decisión del cliente, y deja fuera las que rompen un límite. Cuando la causa es técnica, la solución técnica va primero aunque otra acción parezca rendir más.</span></li><li><span><b>Proponer</b> al cliente o, si sale de lo ordinario, a la supervisora, y obtener su aceptación.</span></li><li><span><b>Ejecutar</b> la acción aprobada por la puerta de herramientas (capítulo 10), con clave de idempotencia y auditoría, y verificar el estado en el sistema de registro.</span></li><li><span><b>Seguir</b> a los 30, 60 y 90 días para medir permanencia y reincidencia.</span></li></ol><p>El último paso es el que separa una buena demostración de un resultado. Un guardián se juzga con estos indicadores, no con la cantidad de conversaciones: el <b>margen de contribución retenido incremental</b> (comparado con el grupo de control), la <b>permanencia</b> a 30, 60 y 90 días, el <b>costo por retención efectiva</b> (lo que gastan las visitas, los descuentos y el agente, dividido entre las bajas realmente evitadas), la reincidencia de incidencias, la razón entre descuento y margen protegido, y la satisfacción después de resolver. Con los números del piloto del capítulo 13, 1.600 clientes tratados tuvieron 144 bajas a 90 días y los 400 de control, 48 bajas en 400, un 12,0 % frente a 9,0 %: un efecto estimado de 3,0 puntos, unas 48 bajas evitadas. Ese resultado es prometedor, pero todavía no alcanza para darlo por demostrado: su <b>intervalo de confianza</b> (<i>confidence interval</i>, el rango donde probablemente está el efecto real) del 95 % va de −0,5 a 6,5 puntos y la decisión del comité es ampliar el piloto (capítulo 13). Si se tomara como cierto, con el cliente medio, de 6 meses a US$42, son US$12.096 de ingreso y US$5.443 de contribución. Si a esos 1.600 se les hubiera dado el 20 % de descuento por seis meses a todos, el costo habría sido de unos US$80.640: más de catorce veces lo protegido. El descuento a todos no es una estrategia de retención.</p></div></section>
+<section><h2>El contexto de 30 y 90 días</h2><div class="prose"><p>Para diagnosticar bien, el agente necesita ver al cliente como lo ve alguien que lo conoce. Reúne seis tipos de dato, de sistemas distintos:</p><ul><li><b>Tickets y casos</b> (<i>tickets</i>, las solicitudes que el cliente abre por un problema; CRM): cuántos, de qué tema, cuáles siguen abiertos. Un caso masivo abierto es la evidencia más fuerte de que la causa es la falla.</li><li><b>Cortes e incidencias</b> (NMS y OSS): fallas de la red en su manzana y de su equipo en las últimas semanas.</li><li><b>Calidad del Wi-Fi y de la ONT</b> (ACS): la medición del equipo en la casa, que muestra el deterioro antes de que el cliente lo reclame.</li><li><b>Facturas</b> (BSS): si hubo un cobro raro, un ajuste, un cambio de plan reciente.</li><li><b>Pagos</b> (BSS): si paga a tiempo o empezó a atrasarse. Es una señal débil de abandono: Rosa pagó siempre a tiempo y se fue igual, así que mirar solo los pagos no la habría señalado.</li><li><b>Ofertas anteriores</b> (CRM): qué se le ofreció y qué respondió. Un cliente al que ya se le dio un descuento hace dos meses no necesita otro.</li></ul></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 830 470" role="img" aria-label="Dos líneas de tiempo de 90 días. Arriba, Héctor Salinas: tres facturas pagadas a tiempo, ningún ticket anterior y, hoy a las 8:40, un corte masivo con el caso CS-20455 y la ONT sin señal; el golpe es de los últimos 30 días. Abajo, Rosa Aguirre antes de irse: ningún ticket, facturas al día, la calidad de su Wi-Fi baja de 87 a 67 y baja el consumo, y el 21 de agosto se da de baja; la señal es un deterioro lento que dura los 90 días.">
+<text x="14" y="28" class="t t-b">Héctor Salinas · una falla de golpe</text>
+<rect x="70.0" y="40" width="720.0" height="150" rx="6" class="c-red" style="fill-opacity:.35;stroke:none"/>
+<rect x="550.0" y="40" width="240.0" height="150" rx="6" class="c-apl" style="fill-opacity:.45;stroke:none"/>
+<line x1="70.0" y1="40" x2="70.0" y2="190" class="eje" style="stroke:var(--line);stroke-dasharray:2 4"/>
+<text x="70.0" y="208" text-anchor="middle" class="t t-m" style="font-size:12px">hace 90 días</text>
+<line x1="310.0" y1="40" x2="310.0" y2="190" class="eje" style="stroke:var(--line);stroke-dasharray:2 4"/>
+<text x="310.0" y="208" text-anchor="middle" class="t t-m" style="font-size:12px">60</text>
+<line x1="550.0" y1="40" x2="550.0" y2="190" class="eje" style="stroke:var(--line);stroke-dasharray:2 4"/>
+<text x="550.0" y="208" text-anchor="middle" class="t t-m" style="font-size:12px">30</text>
+<line x1="790.0" y1="40" x2="790.0" y2="190" class="eje" style="stroke:var(--line);stroke-dasharray:2 4"/>
+<text x="788.0" y="208" text-anchor="end" class="t t-m" style="font-size:12px">hoy</text>
+<text x="14" y="242" class="t t-b">Rosa Aguirre · un deterioro lento</text>
+<rect x="70.0" y="254" width="720.0" height="150" rx="6" class="c-red" style="fill-opacity:.35;stroke:none"/>
+<rect x="550.0" y="254" width="240.0" height="150" rx="6" class="c-apl" style="fill-opacity:.45;stroke:none"/>
+<line x1="70.0" y1="254" x2="70.0" y2="404" class="eje" style="stroke:var(--line);stroke-dasharray:2 4"/>
+<text x="70.0" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">hace 90 días</text>
+<line x1="310.0" y1="254" x2="310.0" y2="404" class="eje" style="stroke:var(--line);stroke-dasharray:2 4"/>
+<text x="310.0" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">60</text>
+<line x1="550.0" y1="254" x2="550.0" y2="404" class="eje" style="stroke:var(--line);stroke-dasharray:2 4"/>
+<text x="550.0" y="422" text-anchor="middle" class="t t-m" style="font-size:12px">30</text>
+<line x1="790.0" y1="254" x2="790.0" y2="404" class="eje" style="stroke:var(--line);stroke-dasharray:2 4"/>
+<text x="788.0" y="422" text-anchor="end" class="t t-m" style="font-size:12px">21 agosto</text>
+<circle cx="110.0" cy="144" r="7" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="350.0" cy="144" r="7" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="590.0" cy="144" r="7" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="106.0" y="172" class="t t-m" style="font-size:12px">factura pagada, tres veces</text>
+<text x="150.0" y="92" class="t t-m" style="font-size:12px">ningún ticket de servicio en 90 días</text>
+<line x1="786.0" y1="58" x2="786.0" y2="184" style="stroke:var(--warm);stroke-width:4"/>
+<text x="776.0" y="74" text-anchor="end" class="t t-b" style="fill:var(--warm);font-size:12px">hoy 8:40 · corte masivo, caso CS-20455</text>
+<text x="776.0" y="92" text-anchor="end" class="t t-m" style="font-size:12px">ONT sin señal · 13 clientes afectados</text>
+
+<polyline points="150,288 270,291 390,305 510,321 630,341 750,355" style="fill:none;stroke:var(--warm);stroke-width:3"/>
+<circle cx="150.0" cy="288" r="5" style="fill:var(--warm)"/>
+<circle cx="750.0" cy="355" r="5" style="fill:var(--warm)"/>
+<text x="160.0" y="280" class="t t-b" style="font-size:12px">calidad de Wi-Fi 87</text>
+<text x="740.0" y="375" text-anchor="end" class="t t-b" style="font-size:12px;fill:var(--warm)">67</text>
+<circle cx="110.0" cy="398" r="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="350.0" cy="398" r="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<circle cx="590.0" cy="398" r="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.5"/>
+<text x="210.0" y="402" class="t t-m" style="font-size:12px">facturas al día · ningún ticket · el consumo también cae</text>
+<text x="782.0" y="288" text-anchor="end" class="t t-b" style="font-size:12px">baja: oferta de la competencia</text>
+<rect x="14" y="448" width="16" height="12" class="c-apl" style="fill-opacity:.6"/><text x="36" y="459" class="t t-m" style="font-size:12px">ventana de 30 días: lo agudo</text><rect x="260" y="448" width="16" height="12" class="c-red" style="fill-opacity:.5"/><text x="282" y="459" class="t t-m" style="font-size:12px">ventana de 90 días: el patrón</text>
+</svg></div><figcaption><b>Dos clientes, dos formas de perderlos.</b> Dos líneas de tiempo de 90 días. Arriba, Héctor: tres facturas pagadas, ningún ticket y, hoy a las 8:40, un corte masivo con su caso y la ONT sin señal. La señal está toda en los últimos 30 días, la banda más oscura. Abajo, Rosa antes de irse: facturas al día, ningún ticket, pero la calidad de su Wi-Fi baja de 87 a 67 y su consumo cae, durante casi todos los 90 días; el 21 de agosto se da de baja. La señal de Rosa solo aparece con la ventana larga.</figcaption></figure><div class="prose"><p>¿Por qué dos ventanas? La de <b>30 días</b> captura lo agudo: el corte de hoy, el ticket abierto, la factura del mes. La de <b>90 días</b> captura el patrón: lo que cambió despacio. Héctor se entiende con los 30 días; Rosa, solo con los 90, y aun así hay que saber mirar: su señal es una curva que baja y un consumo que cae, sin ningún reclamo. Un agente que solo ve lo que el cliente dice habría esperado a que Rosa llamara. No llamó.</p><p>Dos reglas hacen que este contexto sea útil y no un volcado de datos personales. La primera: <b>solo lo necesario para la finalidad</b>: el agente de retención no necesita el historial completo ni datos que no usa. La segunda: <b>cada dato lleva su fecha y su fuente</b>, y lo viejo se marca como viejo. El capítulo 11 desarrolla cómo se ensambla el contexto; aquí basta recordar que el agente prefiere los datos estructurados (una medición del ACS) a los textos libres (lo que escribió alguien en un ticket), y que nunca mezcla cuentas.</p></div></section>
+<section><h2>Riesgo de baja no es efecto de la oferta</h2><div class="prose"><p>El puntaje de riesgo tiene una trampa que el negocio comete de buena fe: pensar que el cliente con <b>más</b> riesgo es el que <b>más</b> se salva. No es así. El riesgo responde a una pregunta (¿se va?) y el efecto de una acción responde a otra distinta (¿se queda <i>por haber hecho esto</i>?). Con tres tipos de cliente se ve rápido:</p><ul><li>el que ya firmó con otro operador tiene el riesgo más alto de todos y ninguna oferta lo detiene: el efecto es cero;</li><li>el que está tranquilo tiene riesgo bajo y se queda de todos modos: darle algo es regalar;</li><li>el que sí cambia por lo que se le haga, el «persuadible», puede tener un riesgo medio.</li></ul></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Cinco clientes con dos barras cada uno: el riesgo de darse de baja y el efecto de la mejor acción permitida, en puntos. Héctor: riesgo 70, efecto 30 con un crédito. Rosa: riesgo 45, efecto 40 con una visita. Casa 301: riesgo 55, efecto 3 porque el descuento no se puede dar. Un cliente que ya firmó con otro operador: riesgo 92, efecto 0. Un cliente tranquilo: riesgo 4, efecto 0. El cliente con más riesgo no es el que más se salva.">
+<rect x="212" y="12" width="14" height="14" class="d-inet"/><text x="232" y="24" class="t t-m" style="font-size:12px">riesgo de darse de baja (%)</text><rect x="440" y="12" width="14" height="14" class="c-apl"/><text x="460" y="24" class="t t-m" style="font-size:12px">efecto de la mejor acción permitida (puntos)</text>
+<text x="14" y="66" class="t t-b" style="font-size:12px">Héctor, tras la falla</text>
+<rect x="212" y="46" width="350" height="18" rx="3" class="d-inet"/><text x="566" y="60" class="t t-b" style="font-size:12px">70</text>
+<rect x="212" y="68" width="150" height="18" rx="3" class="c-apl"/><text x="366" y="82" class="t t-b" style="font-size:12px">30</text>
+<text x="212" y="102" class="t t-m" style="font-size:12px">crédito por la interrupción</text>
+<text x="14" y="130" class="t t-b" style="font-size:12px">Rosa, en julio</text>
+<rect x="212" y="110" width="225" height="18" rx="3" class="d-inet"/><text x="441" y="124" class="t t-b" style="font-size:12px">45</text>
+<rect x="212" y="132" width="200" height="18" rx="3" class="c-apl"/><text x="416" y="146" class="t t-b" style="font-size:12px">40</text>
+<text x="479" y="138" class="t t-m" style="font-size:12px">visita para medir el Wi-Fi</text>
+<text x="14" y="194" class="t t-b" style="font-size:12px">Casa 301, en promoción</text>
+<rect x="212" y="174" width="275" height="18" rx="3" class="d-inet"/><text x="491" y="188" class="t t-b" style="font-size:12px">55</text>
+<rect x="212" y="196" width="15" height="18" rx="3" class="c-apl"/><text x="231" y="210" class="t t-b" style="font-size:12px">3</text>
+<text x="529" y="202" class="t t-m" style="font-size:12px">el descuento no se puede dar</text>
+<text x="14" y="258" class="t t-b" style="font-size:12px">Cliente que ya firmó con otro</text>
+<rect x="212" y="238" width="460" height="18" rx="3" class="d-inet"/><text x="676" y="252" class="t t-b" style="font-size:12px">92</text>
+<rect x="212" y="260" width="2" height="18" rx="3" class="c-apl"/><text x="218" y="274" class="t t-b" style="font-size:12px">0</text>
+<text x="212" y="294" class="t t-m" style="font-size:12px">nada lo detiene</text>
+<text x="14" y="322" class="t t-b" style="font-size:12px">Cliente tranquilo</text>
+<rect x="212" y="302" width="20" height="18" rx="3" class="d-inet"/><text x="236" y="316" class="t t-b" style="font-size:12px">4</text>
+<rect x="212" y="324" width="2" height="18" rx="3" class="c-apl"/><text x="218" y="338" class="t t-b" style="font-size:12px">0</text>
+<text x="274" y="330" class="t t-m" style="font-size:12px">se queda de todos modos</text>
+<text x="14" y="368" class="t t-m" style="font-size:12px">Valores de ejemplo. En los 2.000 clientes del piloto, el efecto medio fue de 3,0 puntos (capítulo 13).</text>
+</svg></div><figcaption><b>El riesgo y el efecto no coinciden.</b> Cinco clientes con dos barras cada uno: el riesgo de darse de baja y el efecto de la mejor acción permitida, en puntos. Héctor tiene riesgo 70 y efecto 30 con un crédito; Rosa, riesgo 45 y efecto 40 con una visita; la casa 301, riesgo 55 y efecto 3, porque el descuento no se puede dar; un cliente que ya firmó con otro operador, riesgo 92 y efecto 0; un cliente tranquilo, riesgo 4 y efecto 0. El de más riesgo no es el que más se salva.</figcaption></figure><div class="prose"><p>Esa es la razón por la que el motor de decisión usa el <b>uplift</b> (<i>uplift</i>, el efecto incremental: la diferencia entre lo que pasa con la acción y lo que pasaría sin ella) y no el riesgo para elegir la acción (capítulo 3), y por la que el piloto de Fibra Ejemplo estimó un efecto promedio de 3,0 puntos (todavía sin demostrar) sobre 2.000 clientes de alto riesgo y alto valor, mucho menor que el riesgo promedio de esos clientes. El capítulo 12 explica los cuatro tipos de cliente con más detalle. Para el guardián la consecuencia práctica es una sola: el puntaje de riesgo decide <i>a quién se mira</i>; el diagnóstico y el motor deciden <i>qué se hace</i>.</p></div></section>
+<section><h2>Si la causa es técnica, la solución es técnica</h2><div class="prose"><p>La regla más importante del guardián es corta: <b>si la causa es técnica, la solución es técnica.</b> Visita, cambio de equipo o reparación primero; la compensación después, y el descuento solo si nada de lo anterior corresponde. Una oferta comercial no sustituye la corrección de una falla.</p></div><figure class="fig fig-arquitectura" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 830 520" role="img" aria-label="Árbol de decisión del guardián. De la causa más probable salen cinco ramas. Servicio (falla, Wi-Fi o ONT): reparar o visita técnica, cambio de equipo y crédito por la interrupción. Factura: corregir en el BSS y explicar el cargo. Precio: oferta dentro del tope, solo si el efecto la justifica. Fin de promoción: tarifa escalonada de la política. Excepción (identidad no validada, cliente vulnerable, reclamo formal, datos contradictorios): escalar a una persona. Abajo, el orden de preferencia: resolver, corregir, ofrecer lo que atiende la necesidad y, al final, el descuento.">
+<defs><marker id="gr4-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker></defs>
+<rect x="215" y="10" width="400" height="48" rx="10" class="caja"/><text x="415" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">Cliente en riesgo, con identidad validada</text><text x="415" y="48" text-anchor="middle" class="t t-m" style="font-size:12px">¿cuál es la causa más probable?</text>
+<line x1="415" y1="58" x2="91.0" y2="104" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="16" y="106" width="150" height="62" rx="10" class="c-red"/><text x="91.0" y="130" text-anchor="middle" class="t t-b">Servicio</text>
+<text x="91.0" y="150" text-anchor="middle" class="t t-m" style="font-size:12px">falla, Wi-Fi u ONT</text>
+<line x1="91.0" y1="170" x2="91.0" y2="194" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="16" y="196" width="150" height="46" rx="8" class="caja"/>
+<text x="91.0" y="215" text-anchor="middle" class="t" style="font-size:12px">Reparar o visita</text><text x="91.0" y="231" text-anchor="middle" class="t" style="font-size:12px">técnica</text>
+<line x1="91.0" y1="244" x2="91.0" y2="258" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="16" y="260" width="150" height="46" rx="8" class="caja"/>
+<text x="91.0" y="288" text-anchor="middle" class="t" style="font-size:12px">Cambio de equipo</text>
+<line x1="91.0" y1="308" x2="91.0" y2="322" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="16" y="324" width="150" height="46" rx="8" class="caja"/>
+<text x="91.0" y="343" text-anchor="middle" class="t" style="font-size:12px">Crédito por la</text><text x="91.0" y="359" text-anchor="middle" class="t" style="font-size:12px">interrupción</text>
+<line x1="415" y1="58" x2="253.0" y2="104" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="178" y="106" width="150" height="62" rx="10" class="c-red"/><text x="253.0" y="130" text-anchor="middle" class="t t-b">Factura</text>
+<text x="253.0" y="150" text-anchor="middle" class="t t-m" style="font-size:12px">cobro equivocado</text>
+<line x1="253.0" y1="170" x2="253.0" y2="194" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="178" y="196" width="150" height="46" rx="8" class="caja"/>
+<text x="253.0" y="224" text-anchor="middle" class="t" style="font-size:12px">Corregir en el BSS</text>
+<line x1="253.0" y1="244" x2="253.0" y2="258" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="178" y="260" width="150" height="46" rx="8" class="caja"/>
+<text x="253.0" y="279" text-anchor="middle" class="t" style="font-size:12px">Explicar el cargo al</text><text x="253.0" y="295" text-anchor="middle" class="t" style="font-size:12px">cliente</text>
+<line x1="415" y1="58" x2="415.0" y2="104" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="340" y="106" width="150" height="62" rx="10" class="c-apl"/><text x="415.0" y="130" text-anchor="middle" class="t t-b">Precio</text>
+<text x="415.0" y="150" text-anchor="middle" class="t t-m" style="font-size:12px">oferta de la competencia</text>
+<line x1="415.0" y1="170" x2="415.0" y2="194" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="340" y="196" width="150" height="46" rx="8" class="caja"/>
+<text x="415.0" y="215" text-anchor="middle" class="t" style="font-size:12px">Oferta dentro del</text><text x="415.0" y="231" text-anchor="middle" class="t" style="font-size:12px">tope</text>
+<line x1="415.0" y1="244" x2="415.0" y2="258" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="340" y="260" width="150" height="46" rx="8" class="caja"/>
+<text x="415.0" y="279" text-anchor="middle" class="t" style="font-size:12px">solo si el efecto la</text><text x="415.0" y="295" text-anchor="middle" class="t" style="font-size:12px">justifica</text>
+<line x1="415" y1="58" x2="577.0" y2="104" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="502" y="106" width="150" height="62" rx="10" class="c-apl"/><text x="577.0" y="130" text-anchor="middle" class="t t-b">Fin de promoción</text>
+<text x="577.0" y="150" text-anchor="middle" class="t t-m" style="font-size:12px">sube la tarifa</text>
+<line x1="577.0" y1="170" x2="577.0" y2="194" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="502" y="196" width="150" height="46" rx="8" class="caja"/>
+<text x="577.0" y="215" text-anchor="middle" class="t" style="font-size:12px">Tarifa escalonada de</text><text x="577.0" y="231" text-anchor="middle" class="t" style="font-size:12px">la política</text>
+<line x1="415" y1="58" x2="739.0" y2="104" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="664" y="106" width="150" height="62" rx="10" class="c-fis"/><text x="739.0" y="130" text-anchor="middle" class="t t-b">Excepción</text>
+<text x="739.0" y="148" text-anchor="middle" class="t t-m" style="font-size:12px">identidad, vulnerable,</text><text x="739.0" y="162" text-anchor="middle" class="t t-m" style="font-size:12px">reclamo, datos</text>
+<line x1="739.0" y1="170" x2="739.0" y2="194" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="664" y="196" width="150" height="46" rx="8" class="caja"/>
+<text x="739.0" y="224" text-anchor="middle" class="t" style="font-size:12px">Escalar a una persona</text>
+<line x1="739.0" y1="244" x2="739.0" y2="258" class="ln" marker-end="url(#gr4-f)"/>
+<rect x="664" y="260" width="150" height="46" rx="8" class="caja"/>
+<text x="739.0" y="288" text-anchor="middle" class="t" style="font-size:12px">sin oferta comercial</text>
+<rect x="16" y="408" width="798" height="92" rx="10" class="caja"/><text x="30" y="432" class="t t-b" style="font-size:12px">ORDEN DE PREFERENCIA</text>
+<circle cx="42" cy="466" r="12" class="c-red"/><text x="42" y="471" text-anchor="middle" class="t t-b" style="font-size:12px">1</text>
+<text x="60" y="471" class="t" style="font-size:12px">Resolver la causa</text>
+<line x1="206" y1="466" x2="222" y2="466" class="ln" marker-end="url(#gr4-f)"/>
+<circle cx="238" cy="466" r="12" class="c-red"/><text x="238" y="471" text-anchor="middle" class="t t-b" style="font-size:12px">2</text>
+<text x="256" y="471" class="t" style="font-size:12px">Corregir lo que está mal</text>
+<line x1="402" y1="466" x2="418" y2="466" class="ln" marker-end="url(#gr4-f)"/>
+<circle cx="434" cy="466" r="12" class="c-red"/><text x="434" y="471" text-anchor="middle" class="t t-b" style="font-size:12px">3</text>
+<text x="452" y="471" class="t" style="font-size:12px">Ofrecer lo que atiende la necesidad</text>
+<line x1="598" y1="466" x2="614" y2="466" class="ln" marker-end="url(#gr4-f)"/>
+<circle cx="630" cy="466" r="12" class="c-apl"/><text x="630" y="471" text-anchor="middle" class="t t-b" style="font-size:12px">4</text>
+<text x="648" y="471" class="t" style="font-size:12px">El descuento, al final</text>
+</svg></div><figcaption><b>De la causa a la acción.</b> Un árbol con la causa más probable en la raíz y cinco ramas. Servicio (falla, Wi-Fi u ONT): reparar o visita técnica, cambio de equipo y crédito por la interrupción. Factura: corregir en el BSS y explicar el cargo. Precio (oferta de la competencia): oferta dentro del tope, solo si el efecto la justifica. Fin de promoción: tarifa escalonada de la política. Excepción (identidad, cliente vulnerable, reclamo, datos contradictorios): escalar a una persona, sin oferta comercial. Abajo, el orden de preferencia: resolver, corregir, ofrecer lo que atiende la necesidad y, al final, el descuento.</figcaption></figure><div class="prose"><p>En el caso de Héctor, el lunes a las 9:00 la causa es una falla masiva abierta. El agente no puede arreglar el cable: la cuadrilla lo hace. Lo que sí puede es disculparse, informar el tiempo estimado que le entrega el sistema de campo (no inventa una hora) y dejar programada una verificación para después de que el servicio vuelva. Y, una vez restablecido, el crédito proporcional al tiempo sin servicio, que calcula el BSS. El jueves, si Héctor vuelve a llamar porque «se corta cada rato», el panorama cambia: la red de la manzana está sana y la ONT tiene cortes repetidos. La causa pasa a ser una falla recurrente en su casa y la acción es una <b>visita técnica con un turno confirmado por la agenda de campo</b>, no por el agente. Si se confirma que el equipo está defectuoso, viene el cambio de equipo. Tampoco entonces aparece el descuento.</p><p>Dos precisiones. Si el diagnóstico apunta a un error del OSS (por ejemplo, una orden mal cargada), la derivación es a soporte, que corrige el dato; ninguna oferta lo arregla. Y el descuento sí tiene su lugar: cuando la causa es un precio que la competencia supera y el efecto esperado lo justifica, dentro del tope del capítulo 3. El laboratorio muestra cómo cambia la acción recomendada según la causa.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Descuento o visita técnica</h3></div><p class="hint">Elige por qué quiere irse el cliente y mueve el costo de la visita, el descuento y cuántos lo aceptan. Las barras muestran el margen incremental de cada acción por cada 100 clientes con esa causa. Prueba con una falla repetida y con una oferta de la competencia, y mira cuándo gana cada acción.</p><style>
+[id="04-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="04-lab-2"] svg .tx{fill:var(--muted);font-size:12px}
+[id="04-lab-2"] svg .tn{fill:var(--ink);font-size:12px;font-weight:600}
+[id="04-lab-2"] svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="04-lab-2"] svg .cero{stroke:var(--muted);stroke-width:1.5}
+[id="04-lab-2"] svg .bpos{fill:var(--good)}
+[id="04-lab-2"] svg .bneg{fill:var(--warm)}
+[id="04-lab-2"] svg .bsel{stroke:var(--ink);stroke-width:2.5}
+</style>
+<div class="opciones">
+  <label>Por qué quiere irse el cliente
+    <select id="gcb-causa" aria-label="Causa de la insatisfacción">
+      <option value="0">Falla repetida del servicio (3 o más cortes en 30 días)</option>
+      <option value="1">Wi-Fi débil o equipo defectuoso</option>
+      <option value="2">Factura equivocada</option>
+      <option value="3">Una oferta más barata de la competencia</option>
+      <option value="4">Se acabó su promoción</option>
+      <option value="5">Se muda a una zona sin red</option>
+    </select></label>
+  <label>Plan
+    <select id="gcb-plan" aria-label="Plan del cliente">
+      <option value="30">Hogar 200 · US$30</option>
+      <option value="45" selected>Hogar 500 · US$45</option>
+      <option value="65">Hogar 1000 · US$65</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Costo de una visita <output id="gcb-vv">US$25</output><input type="range" id="gcb-v" min="10" max="60" step="5" value="25" aria-label="Costo de una visita técnica en dólares"></label>
+  <label class="ctl">Descuento ofrecido <output id="gcb-dv">20 %</output><input type="range" id="gcb-d" min="0" max="40" step="5" value="20" aria-label="Descuento de retención en porcentaje"></label>
+  <label class="ctl">Aceptan el descuento <output id="gcb-av">40 de cada 100</output><input type="range" id="gcb-a" min="10" max="100" step="5" value="40" aria-label="Clientes que aceptan el descuento, de cada 100"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="gcb-svg" viewBox="0 0 620 290" role="img" aria-label="Margen incremental por cada 100 clientes con la causa elegida, para seis acciones: visita técnica, cambio de equipo, corregir la factura, descuento, crédito y no hacer nada"></svg></div>
+<div class="readout texto" id="gcb-out" aria-live="polite"></div>
+<p class="hint">Cuentas por cada 100 clientes con esa causa que quieren irse. Los porcentajes de clientes que se salvan con cada acción son supuestos del laboratorio (los del programa los mide el experimento del capítulo 13). Una acción cuesta a todos los que la reciben; el descuento, solo a los que lo aceptan. Cada cliente salvado deja seis meses de contribución, con margen del 45 %.</p></div><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta la casa) de la región ofrecía un descuento fijo a cualquier cliente que llamaba a cancelar. Durante un trimestre, su churn bajó y la gerencia celebró. Al revisar por causa, descubrió que la mayoría de los que aceptaban el descuento se había quejado de cortes en sus últimas semanas, y que una parte importante volvía a llamar a los pocos meses por el mismo problema. El descuento compraba tiempo, no lo resolvía: cada mes de descuento era margen perdido y el defecto seguía ahí. El operador cambió el orden: primero, una visita o la reparación; después, la compensación; el descuento solo cuando la causa era el precio. Las llamadas repetidas bajaron y el costo mensual de descuentos cayó de forma notable.</p></div></section>
+<section><h2>Herramientas mínimas y lo que el agente nunca hace sin autorización</h2><div class="prose"><p>El guardián no toca los sistemas: llama a herramientas que pasan por la puerta de herramientas del capítulo 10. Necesita pocas, y cada una tiene un nivel de autonomía (los niveles completos están en el capítulo 14).</p></div><figure class="fig fig-arquitectura" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 460" role="img" aria-label="Las herramientas del guardián de la retención por nivel de autonomía. Lee, sin cambiar nada: get_customer_profile, get_subscriptions, get_billing_summary, get_service_quality, get_recent_incidents y get_tickets. Recomienda: get_eligible_retention_actions, que pide las acciones permitidas al motor. Ejecuta con aprobación: submit_approved_offer. Ejecuta solo, dentro de un límite estrecho: create_retention_case y schedule_followup. Nunca sin autorización: cancelar el contrato, ofrecer un descuento fuera de política, condonar una deuda y cambiar datos de identidad.">
+<rect x="10" y="10" width="740" height="134" rx="10" class="c-enl" style="fill-opacity:.45"/>
+<text x="24" y="38" class="t t-b">Lee</text><text x="24" y="58" class="t t-m" style="font-size:12px">solo consulta</text>
+<rect x="250" y="18" width="240" height="32" rx="6" class="caja"/><text x="370" y="39" text-anchor="middle" class="t t-mono" style="font-size:12px">get_customer_profile</text>
+<rect x="500" y="18" width="240" height="32" rx="6" class="caja"/><text x="620" y="39" text-anchor="middle" class="t t-mono" style="font-size:12px">get_subscriptions</text>
+<rect x="250" y="58" width="240" height="32" rx="6" class="caja"/><text x="370" y="79" text-anchor="middle" class="t t-mono" style="font-size:12px">get_billing_summary</text>
+<rect x="500" y="58" width="240" height="32" rx="6" class="caja"/><text x="620" y="79" text-anchor="middle" class="t t-mono" style="font-size:12px">get_service_quality</text>
+<rect x="250" y="98" width="240" height="32" rx="6" class="caja"/><text x="370" y="119" text-anchor="middle" class="t t-mono" style="font-size:12px">get_recent_incidents</text>
+<rect x="500" y="98" width="240" height="32" rx="6" class="caja"/><text x="620" y="119" text-anchor="middle" class="t t-mono" style="font-size:12px">get_tickets</text>
+<rect x="10" y="152" width="740" height="60" rx="10" class="c-red" style="fill-opacity:.45"/>
+<text x="24" y="180" class="t t-b">Recomienda</text><text x="24" y="200" class="t t-m" style="font-size:12px">pide al motor</text>
+<rect x="250" y="160" width="240" height="32" rx="6" class="caja"/><text x="370" y="181" text-anchor="middle" class="t t-mono" style="font-size:12px">get_eligible_retention_actions</text>
+<rect x="10" y="220" width="740" height="60" rx="10" class="c-apl" style="fill-opacity:.45"/>
+<text x="24" y="248" class="t t-b">Ejecuta con aprobación</text><text x="24" y="268" class="t t-m" style="font-size:12px">el cliente acepta y la política valida</text>
+<rect x="250" y="228" width="240" height="32" rx="6" class="caja"/><text x="370" y="249" text-anchor="middle" class="t t-mono" style="font-size:12px">submit_approved_offer</text>
+<rect x="10" y="288" width="740" height="60" rx="10" class="c-tra" style="fill-opacity:.45"/>
+<text x="24" y="316" class="t t-b">Ejecuta solo, acotado</text><text x="24" y="336" class="t t-m" style="font-size:12px">registrar y dar seguimiento</text>
+<rect x="250" y="296" width="240" height="32" rx="6" class="caja"/><text x="370" y="317" text-anchor="middle" class="t t-mono" style="font-size:12px">create_retention_case</text>
+<rect x="500" y="296" width="240" height="32" rx="6" class="caja"/><text x="620" y="317" text-anchor="middle" class="t t-mono" style="font-size:12px">schedule_followup</text>
+<rect x="10" y="356" width="740" height="94" rx="10" class="c-fis" style="fill-opacity:.45"/>
+<text x="24" y="384" class="t t-b">Nunca sin autorización</text><text x="24" y="404" class="t t-m" style="font-size:12px">ni con el cliente de acuerdo</text>
+<rect x="250" y="364" width="240" height="32" rx="6" class="caja"/><text x="370" y="385" text-anchor="middle" class="t" style="font-size:12px">cancelar el contrato</text>
+<rect x="500" y="364" width="240" height="32" rx="6" class="caja"/><text x="620" y="385" text-anchor="middle" class="t" style="font-size:12px">descuento fuera de política</text>
+<rect x="250" y="404" width="240" height="32" rx="6" class="caja"/><text x="370" y="425" text-anchor="middle" class="t" style="font-size:12px">condonar una deuda</text>
+<rect x="500" y="404" width="240" height="32" rx="6" class="caja"/><text x="620" y="425" text-anchor="middle" class="t" style="font-size:12px">cambiar datos de identidad</text>
+</svg></div><figcaption><b>Las herramientas del guardián y sus límites.</b> Cinco franjas de arriba abajo. Lee: <code>get_customer_profile</code>, <code>get_subscriptions</code>, <code>get_billing_summary</code>, <code>get_service_quality</code>, <code>get_recent_incidents</code> y <code>get_tickets</code>, que no cambian nada. Recomienda: <code>get_eligible_retention_actions</code>, que le pide al motor las acciones permitidas. Ejecuta con aprobación: <code>submit_approved_offer</code>, cuando el cliente acepta y la política valida. Ejecuta solo, dentro de un límite estrecho: <code>create_retention_case</code> y <code>schedule_followup</code>. Y la franja final, nunca sin autorización: cancelar el contrato, ofrecer un descuento fuera de política, condonar una deuda y cambiar datos de identidad.</figcaption></figure><div class="prose"><p>Seis son de lectura: el perfil del cliente, sus suscripciones, el resumen de facturación, la calidad del servicio, los incidentes recientes y los tickets. Una pide al motor las acciones permitidas, y con ella el agente solo recomienda. Una ejecuta con aprobación: aplicar una oferta que el cliente aceptó (<code>submit_approved_offer</code>). Dos ejecutan solas pero con un alcance mínimo: abrir el caso de retención y programar el seguimiento. Todas las que escriben llevan una clave de idempotencia, una referencia de aprobación, la versión de la política y un recibo.</p><p>Y hay cuatro cosas que el agente <b>nunca hace sin autorización</b>, ni siquiera si el cliente está de acuerdo y el modelo está seguro: <b>cancelar un contrato, ofrecer un descuento fuera de la política, condonar una deuda y cambiar datos de identidad.</b> No es desconfianza hacia la IA: es la regla de oro del capítulo 1. Una excepción a la política, como un descuento mayor al 20 % para un cliente de mucho valor, la decide una persona con nombre, Mónica, la supervisora de Contacto Uno; la deja registrada, y el agente solo prepara su caso con la evidencia.</p></div></section>
+<section><h2>Los casos difíciles</h2><div class="prose"><p>Los casos excepcionales mandan sobre cualquier diagnóstico: antes de calcular nada, el guardián revisa si está ante uno de estos cuatro.</p><ul><li><b>Identidad no validada.</b> Alguien llama diciendo ser el titular, pero no pasa la validación. El agente no muestra ningún dato, no diagnostica y no ejecuta nada: pide que se valide por los pasos de seguridad. Si quien llama es un impostor, no se lleva ni un dato.</li><li><b>Cliente vulnerable.</b> Una persona que depende del servicio para su salud, o cuyas circunstancias piden un trato especial. El agente se aparta: transfiere a atención prioritaria y deja constancia para que no se le suspenda sin que lo revise una persona. Ahí no hay retención que valga: lo primero es la continuidad del servicio.</li><li><b>Reclamo formal.</b> Si el cliente anuncia un reclamo ante el regulador, o ya lo tiene registrado, una oferta comercial no sustituye la respuesta. El agente transfiere al canal de reclamos con el contexto armado, para que el cliente no tenga que repetir su historia.</li><li><b>Datos contradictorios.</b> El CRM dice una cosa, el BSS otra y el OSS una tercera. El agente marca la incertidumbre y escala: diagnosticar con datos que no coinciden sería inventar. Es el caso de Nora Vidal, la clienta dada de baja en la red a la que se sigue facturando: lo que corresponde es conciliar y devolver lo cobrado de más (el aseguramiento de ingresos, capítulo 8), no ofrecerle un descuento.</li></ul><p>Un quinto «caso difícil» no es de datos sino de confianza: cuando las evidencias están empatadas. El cliente de la casa 301 dice que otro operador le ofrece menos, pero además su promoción del 25 % vence en 30 días: dos causas posibles con el mismo peso, y el descuento de retención del 20 % dejaría su contribución en cero. El agente no elige: dice «baja confianza» y escala a Mónica con las dos explicaciones. Reconocer que no sabe es parte de hacer bien el trabajo.</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Copiloto de Lucía</h3></div><p class="hint">Elige una situación y mira lo que el guardián le muestra a Lucía: el contexto de 30 y 90 días, el diagnóstico con su evidencia y su confianza, y las acciones que propone y las que descarta, con su motivo. Después apaga la validación de identidad y mira qué le queda al agente. Por último, deja que Lucía acepte, ajuste o escale la propuesta.</p><style>
+[id="04-lab-1"] .gca-chk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font:500 .88rem var(--f-display);color:var(--ink)}
+[id="04-lab-1"] .gca-chk label{display:flex;align-items:center;gap:6px}
+[id="04-lab-1"] .gca-frase{margin:0;padding:10px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);font:500 .92rem/1.45 var(--f-body);color:var(--ink)}
+[id="04-lab-1"] .gca-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+[id="04-lab-1"] .gca-p{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:6px;align-content:start;min-width:0}
+[id="04-lab-1"] .gca-p h4{margin:0;font:700 .72rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+[id="04-lab-1"] .gca-p ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font:500 .84rem/1.35 var(--f-body)}
+[id="04-lab-1"] .gca-p li{display:grid;gap:2px;padding:6px 8px;border-radius:6px;background:var(--paper);border-left:3px solid var(--c-red)}
+[id="04-lab-1"] .gca-p li.v90{border-left-color:var(--c-fis)}
+[id="04-lab-1"] .gca-p li.conflicto{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="04-lab-1"] .gca-p li small{color:var(--muted);font:500 .74rem var(--f-display)}
+[id="04-lab-1"] .gca-p li.ok-a{border-left-color:var(--good);background:var(--good-soft)}
+[id="04-lab-1"] .gca-p li.no-a{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="04-lab-1"] .gca-tag{display:inline-block;padding:2px 8px;border-radius:999px;font:700 .74rem var(--f-display);background:var(--paper);border:1px solid var(--line)}
+[id="04-lab-1"] .gca-tag.alta{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+[id="04-lab-1"] .gca-tag.media{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+[id="04-lab-1"] .gca-tag.baja{background:var(--warm-soft);color:var(--warm);border-color:var(--warm)}
+[id="04-lab-1"] .gca-oculto{font:italic 500 .86rem var(--f-body);color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Qué pasa en la llamada
+    <select id="gca-esc" aria-label="Situación del cliente">
+      <option value="hl">Héctor Salinas, lunes 9:00: sin Internet y quiere darse de baja</option>
+      <option value="hj">Héctor Salinas, jueves: «se corta cada rato»</option>
+      <option value="rj">Rosa Aguirre, en julio: aviso preventivo, nadie llamó</option>
+      <option value="c3">Casa 301: pide la baja por precio en plena promoción</option>
+      <option value="rf">Un cliente anuncia un reclamo formal</option>
+      <option value="vu">Un cliente que depende del servicio por la salud de su familia</option>
+      <option value="nv">Nora Vidal: dada de baja en la red y facturada igual</option>
+    </select></label>
+</div>
+<div class="gca-chk">
+  <label><input type="checkbox" id="gca-id" checked> Lucía validó la identidad</label>
+  <span id="gca-canal"></span>
+</div>
+<p class="gca-frase" id="gca-frase"></p>
+<div class="gca-grid">
+  <div class="gca-p"><h4>Contexto que arma el agente</h4><ul id="gca-ctx"></ul></div>
+  <div class="gca-p"><h4>Diagnóstico</h4><div id="gca-diag"></div></div>
+  <div class="gca-p"><h4>Acciones que propone</h4><ul id="gca-acc"></ul><h4>Acciones que descarta</h4><ul id="gca-des"></ul></div>
+</div>
+<div class="btns">
+  <button type="button" id="gca-ok" class="primary">Lucía acepta la propuesta</button>
+  <button type="button" id="gca-ed">Lucía la ajusta</button>
+  <button type="button" id="gca-es">Lucía escala el caso</button>
+</div>
+<div class="readout texto" id="gca-out" aria-live="polite"></div>
+<p class="hint">El borde azul marca lo de los últimos 30 días; el naranja, lo que solo se ve en 90 días; el rojo, un dato que contradice a otro. Los casos son de ejemplo del programa.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un guardián pequeño: diagnóstico con confianza y casos excepcionales</h3></div><p>Vas a correr un programa que, para ocho situaciones inventadas, diagnostica la causa más probable con su evidencia y su confianza, propone acciones y se detiene ante los casos excepcionales. Solo usa la biblioteca estándar de Python (3.9 o más reciente). Usa la carpeta <code>agentes</code> del capítulo anterior, o créala:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>New-Item -ItemType Directory -Force $HOME\agentes</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\agentes</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/agentes</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/agentes</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>guardian.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El guardián de la retención de Fibra Ejemplo, en pequeño: diagnostica la causa con evidencia y confianza.</span>
+<span class="ln"></span>
+<span class="ln">Los datos son inventados. El programa no ofrece nada: propone, y deja claro cuándo debe escalar.</span>
+<span class="ln">"""</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")   # que Windows imprima bien las tildes</span>
+<span class="ln"></span>
+<span class="ln"># Lo que el contexto de 30 y 90 días le entrega al agente (valores simulados)</span>
+<span class="ln">CASOS = {</span>
+<span class="ln">    "hector_lunes": dict(</span>
+<span class="ln">        nombre="Héctor Salinas, lunes 9:00", identidad=True,</span>
+<span class="ln">        senales=dict(caso_masivo_abierto=True, ont_sin_senal=True, cortes_30d=1, tickets_servicio_90d=0,</span>
+<span class="ln">                     caida_calidad_wifi=0, factura_disputada=False, menciona_competencia=False,</span>
+<span class="ln">                     promo_vence_en_dias=None)),</span>
+<span class="ln">    "hector_jueves": dict(</span>
+<span class="ln">        nombre="Héctor Salinas, jueves (vuelve a llamar)", identidad=True,</span>
+<span class="ln">        senales=dict(caso_masivo_abierto=False, ont_sin_senal=False, cortes_30d=3, tickets_servicio_90d=2,</span>
+<span class="ln">                     caida_calidad_wifi=0, factura_disputada=False, menciona_competencia=False,</span>
+<span class="ln">                     promo_vence_en_dias=None)),</span>
+<span class="ln">    "rosa_julio": dict(</span>
+<span class="ln">        nombre="Rosa Aguirre, julio (aviso preventivo)", identidad=True,</span>
+<span class="ln">        senales=dict(caso_masivo_abierto=False, ont_sin_senal=False, cortes_30d=0, tickets_servicio_90d=0,</span>
+<span class="ln">                     caida_calidad_wifi=20, factura_disputada=False, menciona_competencia=False,</span>
+<span class="ln">                     promo_vence_en_dias=None)),</span>
+<span class="ln">    "casa301": dict(</span>
+<span class="ln">        nombre="Casa 301, promoción web", identidad=True,</span>
+<span class="ln">        senales=dict(caso_masivo_abierto=False, ont_sin_senal=False, cortes_30d=0, tickets_servicio_90d=0,</span>
+<span class="ln">                     caida_calidad_wifi=0, factura_disputada=False, menciona_competencia=True,</span>
+<span class="ln">                     promo_vence_en_dias=30)),</span>
+<span class="ln">    "no_validado": dict(nombre="Llamada que no supera la validación", identidad=False, senales={}),</span>
+<span class="ln">    "reclamo": dict(nombre="Cliente con reclamo formal", identidad=True, reclamo_formal=True, senales={}),</span>
+<span class="ln">    "vulnerable": dict(nombre="Cliente vulnerable", identidad=True, vulnerable=True, senales={}),</span>
+<span class="ln">    "contradictorio": dict(nombre="Datos contradictorios (CRM, BSS y OSS no coinciden)", identidad=True,</span>
+<span class="ln">                           datos_contradictorios=True, senales={}),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">ACCIONES = {</span>
+<span class="ln">    "servicio_abierto": ["disculparse e informar el tiempo estimado", "verificar el servicio 24 h después de restablecer",</span>
+<span class="ln">                         "crédito por la interrupción (lo calcula el BSS)"],</span>
+<span class="ln">    "servicio_recurrente": ["visita técnica con turno confirmado por la agenda", "crédito por la interrupción"],</span>
+<span class="ln">    "wifi": ["visita para medir el Wi-Fi"],</span>
+<span class="ln">    "factura": ["corregir la factura (propuesta al BSS)"],</span>
+<span class="ln">    "precio": ["oferta dentro del tope (motor de decisión, pasos 3 y 5)"],</span>
+<span class="ln">    "fin_promocion": ["tarifa escalonada de la política"],</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def evidencias(s):</span>
+<span class="ln">    """Cada causa suma un punto por cada señal que la apoya."""</span>
+<span class="ln">    return {</span>
+<span class="ln">        "servicio": [("caso masivo abierto", s.get("caso_masivo_abierto", False)),</span>
+<span class="ln">                     ("ONT sin señal", s.get("ont_sin_senal", False)),</span>
+<span class="ln">                     ("2 o más cortes en 30 días", s.get("cortes_30d", 0) &gt;= 2),</span>
+<span class="ln">                     ("2 o más tickets de servicio en 90 días", s.get("tickets_servicio_90d", 0) &gt;= 2)],</span>
+<span class="ln">        "wifi": [("calidad de Wi-Fi bajó 15 puntos o más", s.get("caida_calidad_wifi", 0) &gt;= 15)],</span>
+<span class="ln">        "factura": [("factura en disputa", s.get("factura_disputada", False))],</span>
+<span class="ln">        "precio": [("menciona una oferta de la competencia", s.get("menciona_competencia", False))],</span>
+<span class="ln">        "fin_promocion": [("la promoción vence en 45 días o menos",</span>
+<span class="ln">                           s.get("promo_vence_en_dias") is not None and s.get("promo_vence_en_dias") &lt;= 45)],</span>
+<span class="ln">    }</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def diagnosticar(caso):</span>
+<span class="ln">    s = caso["senales"]</span>
+<span class="ln">    ev = evidencias(s)</span>
+<span class="ln">    puntos = {c: sum(1 for _, ok in lista if ok) for c, lista in ev.items()}</span>
+<span class="ln">    orden = sorted(puntos, key=lambda c: puntos[c], reverse=True)</span>
+<span class="ln">    mejor, segundo = orden[0], orden[1]</span>
+<span class="ln">    if puntos[mejor] &gt;= 2 and puntos[mejor] - puntos[segundo] &gt;= 2:</span>
+<span class="ln">        confianza = "alta"</span>
+<span class="ln">    elif puntos[mejor] &gt;= 1 and puntos[mejor] &gt; puntos[segundo]:</span>
+<span class="ln">        confianza = "media"</span>
+<span class="ln">    else:</span>
+<span class="ln">        confianza = "baja"</span>
+<span class="ln">    if puntos[mejor] == 0:</span>
+<span class="ln">        mejor = None                                        # ninguna señal apoya ninguna causa</span>
+<span class="ln">    elif confianza == "baja":</span>
+<span class="ln">        mejor = " / ".join(c for c in orden if puntos[c] == puntos[mejor])   # causas empatadas</span>
+<span class="ln">    lider = [c for c in orden if puntos[c] == puntos[orden[0]]] if puntos[orden[0]] else []</span>
+<span class="ln">    return mejor, confianza, [n for c in lider for n, ok in ev[c] if ok], puntos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def proponer(caso):</span>
+<span class="ln">    # 1) Los casos excepcionales mandan sobre cualquier diagnóstico</span>
+<span class="ln">    if not caso["identidad"]:</span>
+<span class="ln">        return dict(causa=None, confianza=None, evidencia=[], acciones=["pedir la validación de identidad"],</span>
+<span class="ln">                    nota="no se muestra ningún dato del cliente y no se ejecuta nada")</span>
+<span class="ln">    if caso.get("reclamo_formal"):</span>
+<span class="ln">        return dict(causa=None, confianza=None, evidencia=[], acciones=["transferir al canal de reclamos"],</span>
+<span class="ln">                    nota="una oferta comercial no sustituye la respuesta a un reclamo")</span>
+<span class="ln">    if caso.get("vulnerable"):</span>
+<span class="ln">        return dict(causa=None, confianza=None, evidencia=[], acciones=["transferir al canal de atención prioritaria"],</span>
+<span class="ln">                    nota="sin oferta comercial hasta que lo atienda una persona")</span>
+<span class="ln">    if caso.get("datos_contradictorios"):</span>
+<span class="ln">        return dict(causa=None, confianza="baja", evidencia=[], acciones=["marcar la incertidumbre y escalar"],</span>
+<span class="ln">                    nota="los sistemas no coinciden: primero se concilian")</span>
+<span class="ln">    # 2) Diagnóstico con evidencia y confianza</span>
+<span class="ln">    causa, confianza, evidencia, puntos = diagnosticar(caso)</span>
+<span class="ln">    if confianza == "baja":</span>
+<span class="ln">        return dict(causa=causa, confianza=confianza, evidencia=evidencia, puntos=puntos,</span>
+<span class="ln">                    acciones=["escalar a la supervisora: no hay una causa clara"],</span>
+<span class="ln">                    nota=("con causas empatadas el agente no inventa" if causa</span>
+<span class="ln">                          else "ninguna señal apoya una causa: el agente no inventa"))</span>
+<span class="ln">    s = caso["senales"]</span>
+<span class="ln">    clave = causa</span>
+<span class="ln">    if causa == "servicio":</span>
+<span class="ln">        clave = "servicio_abierto" if s.get("caso_masivo_abierto") else "servicio_recurrente"</span>
+<span class="ln">    elif causa == "fin_promocion":</span>
+<span class="ln">        clave = "fin_promocion"</span>
+<span class="ln">    return dict(causa=causa, confianza=confianza, evidencia=evidencia, puntos=puntos, acciones=ACCIONES[clave],</span>
+<span class="ln">                nota="el descuento no figura: la causa tiene arreglo" if causa in ("servicio", "wifi", "factura") else "")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def piloto():</span>
+<span class="ln">    """Lo que vale el piloto del capítulo 13, antes del costo del agente y de los descuentos."""</span>
+<span class="ln">    tratados, bajas_t, control, bajas_c = 1600, 144, 400, 48</span>
+<span class="ln">    uplift = bajas_c / control - bajas_t / tratados</span>
+<span class="ln">    evitadas = round(uplift * tratados)</span>
+<span class="ln">    arpu, margen, meses = 42, 0.45, 6</span>
+<span class="ln">    return uplift, evitadas, evitadas * arpu * meses, evitadas * arpu * meses * margen, tratados * arpu * 0.20 * meses</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    claves = [a for a in sys.argv[1:] if not a.startswith("--")] or list(CASOS)</span>
+<span class="ln">    for k in claves:</span>
+<span class="ln">        caso = CASOS[k]</span>
+<span class="ln">        r = proponer(caso)</span>
+<span class="ln">        print("=" * 66)</span>
+<span class="ln">        print(caso["nombre"])</span>
+<span class="ln">        print("  causa más probable:", r["causa"] or "-", "| confianza:", r["confianza"] or "-")</span>
+<span class="ln">        for e in r["evidencia"]:</span>
+<span class="ln">            print("   evidencia:", e)</span>
+<span class="ln">        if "puntos" in r:</span>
+<span class="ln">            print("   puntos por causa:", r["puntos"])</span>
+<span class="ln">        for a in r["acciones"]:</span>
+<span class="ln">            print("   propone:", a)</span>
+<span class="ln">        if r["nota"]:</span>
+<span class="ln">            print("   nota:", r["nota"])</span>
+<span class="ln">    uplift, evitadas, ingreso, contribucion, descuento_a_todos = piloto()</span>
+<span class="ln">    print("=" * 66)</span>
+<span class="ln">    print(f"Piloto: uplift estimado {uplift * 100:.1f} puntos, {evitadas} bajas que se habrían evitado (todavía sin demostrar)")</span>
+<span class="ln">    miles = lambda x: f"{x:,.0f}".replace(",", ".")      # 12.096 en lugar de 12,096</span>
+<span class="ln">    print(f"  ingreso protegido en 6 meses: US$ {miles(ingreso)}; contribución: US$ {miles(contribucion)}")</span>
+<span class="ln">    print(f"  si los 1.600 tratados recibieran 20 % por 6 meses: costaría US$ {miles(descuento_a_todos)}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 145 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python guardian.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 guardian.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia un dato a la vez y vuelve a correr el caso (<code>python guardian.py hector_lunes</code>, y así). En <code>hector_lunes</code>, pon <code>ont_sin_senal=False</code>. En <code>rosa_julio</code>, pon <code>caida_calidad_wifi=5</code>. En <code>casa301</code>, pon <code>promo_vence_en_dias=None</code>. En <code>no_validado</code>, pon <code>identidad=True</code>.</span></li></ol><p><b>Qué observar:</b> con los datos originales, Héctor del lunes tiene una falla de servicio con dos evidencias y confianza alta, y el programa no menciona el descuento; el de jueves pasa a una visita técnica por la recurrencia. Rosa, con una sola señal (el Wi-Fi), queda en confianza media y la acción es medir, no ofrecer. La casa 301 tiene dos causas empatadas, confianza baja y escala. Las tres llamadas excepcionales no pasan por el diagnóstico: identidad sin validar, reclamo y vulnerable se detienen antes. Con tus cambios: sin la ONT sin señal, la confianza de Héctor baja de alta a media (una evidencia en lugar de dos); sin la caída del Wi-Fi, Rosa no tiene ninguna señal y el agente se declara incapaz de diagnosticar; sin la fecha de promoción, la casa 301 queda con una sola causa, el precio, y propone la oferta dentro del tope (el motor del capítulo 3 todavía la descartaría por el tope: 25 % + 20 % = 45 %); y con la identidad validada pero sin señales, el programa escala porque no hay causa. Al final, el programa recalcula el piloto: 3,0 puntos estimados, 48 bajas que se habrían evitado, US$5.443 de contribución si el efecto fuera real, y lo que habría costado dar el descuento a todos los tratados, unos US$80.640.</p></div><div class="ml"><b>En la práctica</b><p>Lucía empieza con el guardián en <b>modo sombra</b> (<i>shadow mode</i>): durante las primeras semanas el agente prepara su propuesta en cada llamada, pero Lucía no la ve; solo se compara después con lo que ella hizo. Cuando coinciden en la mayoría de los casos y las diferencias tienen explicación, el panel se enciende como copiloto: Lucía lo ve y decide. Cada vez que Lucía corrige al agente (cambia el orden, escala algo que él no escaló), esa corrección es el dato de aprendizaje más valioso del programa. La evaluación completa, con sus puertas de salida, está en el capítulo 15.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué se evita con el guardián: todas las bajas o las bajas evitables? ¿Cuántas son por mes en Fibra Ejemplo?</summary><p>Las evitables, las que se deben a un problema de servicio o de factura con arreglo: un tercio de las 1.500 bajas mensuales, unas 500.</p></details><details><summary>Héctor llama a las 9:00 con una falla masiva abierta. ¿Por qué el agente no propone un descuento?</summary><p>Porque la causa es el servicio, no el precio: lo que corresponde es disculparse, informar el tiempo de reparación, verificar después y compensar la interrupción. Un descuento taparía el problema.</p></details><details><summary>¿Qué muestra la ventana de 90 días que la de 30 no muestra? Da un ejemplo.</summary><p>El patrón de lo que cambió despacio. En Rosa, la calidad de su Wi-Fi bajó de 87 a 67 y su consumo cayó durante casi tres meses, sin ningún reclamo.</p></details><details><summary>¿Por qué el cliente con más riesgo no siempre es el que más se salva?</summary><p>Porque el riesgo mide si se va y el efecto mide si se queda por lo que se hace. El que ya firmó con otro operador tiene el riesgo más alto y el efecto cero.</p></details><details><summary>¿Cuáles son las cuatro cosas que el guardián nunca hace sin autorización?</summary><p>Cancelar un contrato, ofrecer un descuento fuera de la política, condonar una deuda y cambiar datos de identidad.</p></details><details><summary>Con 1.600 tratados y 400 de control, 144 y 48 bajas a 90 días. ¿Cuántas bajas habría evitado el guardián, y está demostrado?</summary><p>El control tiene 12,0 % y los tratados 9,0 %: 3,0 puntos sobre 1.600 son unas 48 bajas evitadas. Todavía no está demostrado: el intervalo de confianza va de −0,5 a 6,5 puntos y hay que ampliar el piloto (capítulo 13).</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué diferencia hay entre el churn voluntario y el involuntario, y cuál de los dos puede evitar un agente como este?<small>Pista: busca «voluntary vs involuntary churn telecom».</small></li><li>¿Qué es la resolución en el primer contacto (<i>first contact resolution</i>) y cómo se relaciona con la reincidencia que mide el guardián?<small>Pista: busca «first contact resolution telecom».</small></li><li>¿Qué es un cliente vulnerable para un regulador de telecomunicaciones y qué obligaciones adicionales tiene el operador con él en tu país?<small>Pista: busca «clientes vulnerables telecomunicaciones regulador» con el nombre de tu país.</small></li><li>¿Cómo se valida la identidad de una persona que llama a un centro de atención sin pedirle datos que cualquiera podría conocer?<small>Pista: busca «autenticación basada en conocimiento KBA contact center».</small></li><li>¿Qué es el puntaje de satisfacción CSAT, en qué se diferencia del NPS y cuál sirve mejor para medir la reacción a una resolución?<small>Pista: busca «CSAT vs NPS».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/sistemas-crm/09-servicio-al-cliente.html" target="_blank" rel="noopener">Servicio al cliente, capítulo 9 de Sistemas CRM <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-crm/19-predecir-y-recomendar.html" target="_blank" rel="noopener">Predecir y recomendar, capítulo 19 de Sistemas CRM: el riesgo de abandono y la siguiente mejor acción <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-crm/18-conocer-al-cliente.html" target="_blank" rel="noopener">Conocer al cliente, capítulo 18 de Sistemas CRM: el uso como señal de abandono <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/call-center/02-la-llamada-de-punta-a-punta.html" target="_blank" rel="noopener">La llamada de punta a punta, capítulo 2 de Call center <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">Repartir el churn, capítulo 13 de Árboles de valor <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/gestion-de-servicio-en-campo/02-tipos-de-orden.html" target="_blank" rel="noopener">Tipos de orden, capítulo 2 de Gestión de servicio en campo: la visita técnica <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Customer_attrition" target="_blank" rel="noopener">Pérdida de clientes (<i>customer attrition</i>, Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const M=0.45, T=6, TOPE=20;
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).replace(/^-?\d+/,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
+  const us=x=>(x<0?'−':'')+'US$ '+f(Math.abs(x),0);
+  const AC=['Reparar o visita técnica','Cambio de equipo','Corregir la factura','Descuento de retención','Crédito por interrupción','No hacer nada'];
+  // clientes salvados por cada 100 con esa causa (visita, equipo, factura, descuento, crédito)
+  const SALVA=[[50,20,0,12,18],[35,45,0,10,5],[0,0,60,15,10],[0,0,0,25,3],[0,0,0,30,0],[0,0,0,2,0]];
+  function calc(){
+    const c=+$('#gcb-causa').value, p=+$('#gcb-plan').value, cv=+$('#gcb-v').value, d=+$('#gcb-d').value/100, A=+$('#gcb-a').value;
+    $('#gcb-vv').textContent='US$'+f(cv);$('#gcb-dv').textContent=f(d*100)+' %';$('#gcb-av').textContent=f(A)+' de cada 100';
+    const val=p*M*T;                       // lo que deja un cliente salvado en 6 meses
+    const s=SALVA[c];
+    const costo=[100*cv,100*(cv+20),100*3,A*p*d*T,100*2,0];
+    const ben=[s[0],s[1],s[2],Math.min(s[3],A),s[4],0].map(x=>x*val);
+    const mar=ben.map((b,i)=>b-costo[i]);
+    let best=0;mar.forEach((m,i)=>{if(m>mar[best])best=i;});
+    const mp=Math.max(1,...mar.map(m=>Math.max(m,0))), mn=Math.max(0,...mar.map(m=>Math.max(-m,0))), k=290/(mp+mn), x0=215+mn*k;
+    let h='<text x="10" y="18" class="tx">margen incremental por cada 100 clientes con esta causa (US$)</text>';
+    h+='<line x1="'+x0+'" y1="28" x2="'+x0+'" y2="'+(28+6*38)+'" class="cero"/>';
+    mar.forEach((m,i)=>{const y=34+i*38,w=Math.abs(m)*k;
+      h+='<text x="10" y="'+(y+18)+'" class="tn">'+AC[i]+'</text>';
+      h+='<rect x="'+(m>=0?x0:x0-w)+'" y="'+y+'" width="'+Math.max(w,1)+'" height="26" rx="3" class="'+(m>=0?'bpos':'bneg')+(i===best?' bsel':'')+'"/>';
+      h+='<text x="'+(m>=0?x0+w+6:x0+6)+'" y="'+(y+18)+'" class="tv">'+us(m)+'</text>';});
+    $('#gcb-svg').innerHTML=h;
+    const todos=mar[3];   // "dar el descuento a todos" = la acción 3
+    let o='<span class="'+(mar[best]>0?'big':'warn')+'">'+(mar[best]>0?'El agente recomienda: '+AC[best]+' ('+us(mar[best])+' por cada 100)':'Ninguna acción deja margen: el agente no ofrece nada y deriva el caso')+'</span>';
+    if(best!==3&&mar[3]<mar[best])o+='<span>Dar el descuento a todos dejaría '+us(mar[3])+': '+us(mar[best]-mar[3])+' menos que '+AC[best].toLowerCase()+'.</span>';
+    if(best===3)o+='<span>El descuento es la mejor opción solo porque la causa es el precio y no más de '+f(A)+' de cada 100 lo aceptan. El que lo recibe sin necesitarlo sale caro: cada punto de aceptación de más resta US$ '+f(p*d*T,0)+'.</span>';
+    if(s[3]>0&&mar[3]>0)o+='<span>Razón entre lo que cuesta el descuento y el margen que protege: '+f(costo[3]/Math.max(ben[3],1),2)+'.</span>';
+    if(d*100>TOPE)o+='<span class="warn">El descuento pasa el tope de la política (20 %): el motor no lo dejaría salir.</span>';
+    if(c===5)o+='<span>Sin cobertura en la nueva dirección no hay acción que lo retenga: lo honesto es la lista de espera y la baja ordenada.</span>';
+    $('#gcb-out').innerHTML=o;
+  }
+  ['#gcb-causa','#gcb-plan','#gcb-v','#gcb-d','#gcb-a'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const ES={
+    hl:{canal:'Llamada entrante',frase:'«Llevo desde las 8:40 sin Internet. Me voy a cambiar de operador».',
+      ctx:[[30,'NMS','Corte masivo en las manzanas 7 y 8 desde las 8:40 (13 clientes)','hace 20 min'],[30,'CRM','Caso CS-20455 abierto, masivo','hace 20 min'],[30,'NMS','ONT de la casa 118 sin señal','hace 1 min'],[90,'BSS','Tres facturas pagadas a tiempo','hoy'],[90,'CRM','Ningún ticket de servicio anterior','hoy'],[90,'CRM','Ninguna oferta de retención anterior','hoy']],
+      diag:{causa:'Falla de servicio masiva y abierta',ev:['Caso masivo abierto en su manzana','ONT sin señal'],conf:'alta',nota:'Dos señales de sistemas distintos (CRM y NMS) coinciden y nada apoya el precio ni la factura.'},
+      acc:['Disculparse e informar el tiempo estimado de reparación','Programar una verificación 24 h después de restablecer','Crédito por la interrupción (lo calcula el BSS al restablecer)'],
+      des:[['Descuento de retención','la causa no es el precio (paso 2 del motor)'],['Visita a la casa','la cuadrilla ya trabaja en la calle'],['Subir de plan o vender TV','hay una falla abierta']],
+      hum:'Lucía dice la disculpa y el tiempo estimado; el agente no promete una hora que el sistema de campo no haya confirmado.'},
+    hj:{canal:'Llamada entrante',frase:'«Desde el lunes se corta cada rato. Ya les avisé una vez».',
+      ctx:[[30,'NMS','3 cortes cortos de la ONT desde la reparación','hace 6 h'],[30,'CRM','Caso CS-20455 cerrado el lunes; caso nuevo abierto hoy','hoy'],[30,'OSS','Sin falla de red en su manzana desde el lunes','hace 5 min'],[90,'BSS','Facturas al día','hoy']],
+      diag:{causa:'Falla de servicio recurrente en la casa (ONT o conector)',ev:['3 cortes en 30 días','2 casos de servicio en 90 días'],conf:'alta',nota:'La red de la manzana está sana: el problema está en el último tramo.'},
+      acc:['Visita técnica con turno confirmado por la agenda','Crédito por la interrupción'],
+      des:[['Descuento de retención','la causa tiene arreglo: se arregla primero'],['Cambio de equipo','solo si la visita lo confirma']],
+      hum:'El turno sale de la agenda de campo, no del agente. Si el cliente pide otra fecha, es la agenda la que contesta.'},
+    rj:{canal:'Aviso preventivo: nadie llamó',frase:'(El cliente no dijo nada: el puntaje de riesgo subió y el agente prepara un contacto.)',
+      ctx:[[90,'ACS','Calidad del Wi-Fi bajó de 87 a 67','de abril a julio'],[90,'OSS','Consumo en descenso de abril a julio','semanal'],[90,'BSS','Facturas al día','hoy'],[90,'CRM','Ningún ticket en 90 días','hoy'],[30,'CRM','Permisos: correo, WhatsApp y SMS; sin permiso de llamada','hoy']],
+      diag:{causa:'Wi-Fi degradado (probable)',ev:['La calidad del Wi-Fi bajó 15 puntos o más'],conf:'media',nota:'Una sola señal y ninguna queja. Hay que medir, no suponer.'},
+      acc:['Mensaje por WhatsApp, que sí tiene permiso, para ofrecer medir el Wi-Fi','Visita para medir el Wi-Fi'],
+      des:[['Llamada','no tiene permiso de llamada, aunque la prefiera'],['Descuento','todavía no hay prueba de que el problema sea el precio']],
+      hum:'Lo que pasó de verdad: Rosa se fue el 21 de agosto por la oferta de la competencia. Nadie vio a tiempo la caída de su Wi-Fi.'},
+    c3:{canal:'Llamada entrante',frase:'«Otro operador me ofrece menos por lo mismo».',
+      ctx:[[30,'BSS','Promoción web del 25 % por tres meses, vence en 30 días','hoy'],[30,'BSS','Descuento vigente: 25 %','hoy'],[30,'CRM','Menciona la oferta de la competencia','ahora'],[90,'CRM','Sin incidencias ni tickets','hoy']],
+      diag:{causa:'Dos causas empatadas: precio y fin de la promoción',ev:['Menciona una oferta de la competencia','La promoción vence en 30 días'],conf:'baja',nota:'Con las causas empatadas el agente no elige una: lo dice.'},
+      acc:['Escalar a Mónica: una excepción de precio no la decide el agente'],
+      des:[['Descuento de retención del 20 %','25 % + 20 % = 45 %: la contribución quedaría en cero (paso 3)'],['Visita técnica','no hay problema de servicio']],
+      hum:'Mónica, la supervisora, puede aprobar una excepción dentro de lo que la política permita; queda en el registro.'},
+    rf:{canal:'Llamada entrante',frase:'«Voy a presentar un reclamo ante el regulador por un cobro que no reconozco».',
+      ctx:[[30,'CRM','Reclamo formal registrado hoy','ahora'],[30,'BSS','Factura de noviembre con un cargo que el cliente no reconoce','hoy']],
+      diag:{causa:'No se diagnostica: hay un reclamo formal',ev:[],conf:'',nota:'Un reclamo formal tiene su propio canal y sus plazos.'},
+      acc:['Transferir al canal de reclamos formales','Dejar el caso con todo el contexto, para que no repita su historia'],
+      des:[['Cualquier oferta comercial','una oferta no sustituye la respuesta a un reclamo']],
+      hum:'El agente no intenta «salvar» al cliente antes de que el reclamo tenga respuesta.'},
+    vu:{canal:'Llamada entrante',frase:'«Mi esposo está enfermo y usamos Internet para su teleasistencia médica. Por favor, no me corten».',
+      ctx:[[30,'CRM','Marca de atención prioritaria en la ficha (teleasistencia)','hoy'],[90,'BSS','Facturas al día','hoy']],
+      diag:{causa:'No se diagnostica: cliente vulnerable',ev:[],conf:'',nota:'Lo primero es la continuidad del servicio, no la retención.'},
+      acc:['Transferir a atención prioritaria','Dejar constancia para que no se suspenda sin que lo revise una persona'],
+      des:[['Ofertas y descuentos','la prioridad es la continuidad del servicio']],
+      hum:'En estos casos la persona que atiende decide; el agente solo prepara el contexto y se aparta.'},
+    nv:{canal:'Llamada entrante',frase:'«Me siguen cobrando y yo ya no tengo servicio. Quiero que me dejen de cobrar o me voy».',
+      ctx:[[30,'CRM','Cuenta 48203 marcada como activa','hace 3 días'],[30,'BSS','Se sigue facturando cada mes','hoy','x'],[30,'OSS','Servicio dado de baja en la red hace dos meses','hoy','x']],
+      diag:{causa:'No hay causa confiable: las fuentes no coinciden',ev:['CRM activa, BSS factura, OSS dice que no hay servicio'],conf:'baja',nota:'Es una diferencia entre sistemas, no un problema comercial.'},
+      acc:['Marcar la incertidumbre en el caso','Escalar a conciliación: el aseguramiento de ingresos (capítulo 8) revisa si se cobró de más y propone devolver'],
+      des:[['Cualquier oferta','con datos contradictorios no se propone nada'],['Un diagnóstico automático','sería inventar']],
+      hum:'Primero se concilia y se corrige lo cobrado de más; después, si hace falta, se conversa de retención.'}
+  };
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  function pintar(){
+    const e=ES[$('#gca-esc').value], id=$('#gca-id').checked;
+    $('#gca-canal').textContent='Canal: '+e.canal;
+    $('#gca-frase').textContent=e.frase;
+    if(!id){
+      $('#gca-ctx').innerHTML='<li><span class="gca-oculto">Oculto: sin identidad validada el agente no muestra ni consulta datos del cliente.</span></li>';
+      $('#gca-diag').innerHTML='<span class="gca-oculto">No hay diagnóstico: no se sabe todavía con quién se habla.</span>';
+      $('#gca-acc').innerHTML='<li class="ok-a">Pedir la validación de identidad por los pasos de seguridad</li>';
+      $('#gca-des').innerHTML='<li class="no-a"><b>Todo lo demás</b><small>sin identidad no se expone ni se ejecuta nada</small></li>';
+      $('#gca-out').innerHTML='<span class="warn">Con la identidad sin validar, el agente solo puede pedir que se valide. Si un impostor llamara, no se llevaría ni un dato.</span>';
+      return;
+    }
+    $('#gca-ctx').innerHTML=e.ctx.map(c=>'<li class="'+(c[4]?'conflicto':(c[0]===90?'v90':''))+'"><span>'+esc(c[2])+'</span><small>'+esc(c[1])+' · '+esc(c[3])+(c[4]?' · contradice a otra fuente':'')+'</small></li>').join('');
+    const d=e.diag;
+    $('#gca-diag').innerHTML='<p style="margin:0"><b>'+esc(d.causa)+'</b></p>'+(d.conf?'<p style="margin:6px 0 0">Confianza: <span class="gca-tag '+d.conf+'">'+d.conf+'</span></p>':'')+
+      (d.ev.length?'<p style="margin:6px 0 0;font:.82rem var(--f-display);color:var(--muted)">Evidencia:</p><ul style="margin:2px 0 0;padding-left:1.1rem;font:500 .84rem/1.35 var(--f-body)">'+d.ev.map(x=>'<li style="display:list-item;background:none;border:0;padding:0">'+esc(x)+'</li>').join('')+'</ul>':'')+
+      '<p style="margin:8px 0 0;font:.84rem/1.4 var(--f-body)">'+esc(d.nota)+'</p>';
+    $('#gca-acc').innerHTML=e.acc.map((a,i)=>'<li class="ok-a"><b>'+(i+1)+'.</b> '+esc(a)+'</li>').join('');
+    $('#gca-des').innerHTML=e.des.map(a=>'<li class="no-a"><b>'+esc(a[0])+'</b><small>'+esc(a[1])+'</small></li>').join('');
+    $('#gca-out').innerHTML='<span>'+esc(e.hum)+'</span>';
+  }
+  function decide(txt){const e=ES[$('#gca-esc').value];
+    if(!$('#gca-id').checked){$('#gca-out').innerHTML='<span>Sin identidad validada no hay propuesta que aceptar: primero se valida.</span>';return;}
+    $('#gca-out').innerHTML='<span class="big">'+txt+'</span><span>'+esc(e.hum)+'</span><span>Queda en el registro: versión de la política, evidencia mostrada y la decisión de Lucía. Nada se ejecuta en los sistemas hasta que el cliente confirme y la puerta de herramientas valide.</span>';}
+  $('#gca-esc').addEventListener('change',pintar);
+  $('#gca-id').addEventListener('change',pintar);
+  $('#gca-ok').addEventListener('click',()=>decide('Lucía acepta: la propuesta pasa al cliente.'));
+  $('#gca-ed').addEventListener('click',()=>decide('Lucía ajusta: cambia el orden o el texto, y el agente lo registra como corrección.'));
+  $('#gca-es').addEventListener('click',()=>decide('Lucía escala el caso a Mónica con el contexto armado.'));
+  pintar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siguiente mejor oferta · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="siguiente-mejor-oferta">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 17</span><h1>La siguiente mejor oferta: más margen por cliente sin vender de más</h1><p class="lede">Ofrecerle a cada cliente lo que de verdad necesita, en el momento en que lo necesita, y comprobar contra quienes no recibieron la oferta que el ingreso extra fue del agente y no de la suerte. Este capítulo recorre al agente que lo hace y los límites que lo vuelven seguro.</p><p class="descargas"><a href="06-siguiente-mejor-oferta.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>El jueves 12 de noviembre, a las 10:00, Fibra Ejemplo lanzó la campaña «Sube a 500» para el segmento de Hogar 200: 92 cuentas. A 74 se les mandó un WhatsApp con la oferta de pasar de 200 a 500 megas por US$ 15 más al mes, sin costo de cambio y el mismo día. Las otras 18, sorteadas, quedaron como grupo de control y no recibieron nada. Elena Paredes, la primera clienta de Las Acacias, estaba entre las 74. Contestó «sí» el domingo 15 a las 20:30 y su plan pasó a 500.</p><p>Al final de la campaña, 10 de las 74 habían subido; en el control, 1 de 18. La campaña parecía una buena noticia, y sin embargo dejó tres preguntas incómodas. Primera: 22 de esas 92 cuentas tenían un motivo para no recibir la oferta ese día (13 en mora, 8 cuentas nuevas y 2 con un caso de servicio abierto; una cuenta cae en dos reglas). Segunda: el grupo que de verdad usaba mucho Internet y tenía el plan chico eran unos 12 clientes; Elena, con unos 700 GB al mes, tenía un uso medio. Tercera: 10 de 74 contra 1 de 18 parece una diferencia grande, pero ¿cuánto de esa diferencia era de la campaña y cuánto, casualidad?</p><p>La <b>siguiente mejor oferta</b> (<i>Next Best Offer</i>, NBO; en el sistema, <code>agente-oferta</code>) es el agente que contesta esas tres preguntas. Elige para cada cliente lo que de verdad le sirve, se abstiene cuando no hay nada que ofrecer y se juzga por el margen que causa. Este capítulo describe cómo lo hace.</p></div></section>
+<section><h2>Qué es la siguiente mejor oferta y en qué se diferencia de una campaña masiva</h2><div class="prose"><p>Una <b>campaña masiva</b> (<i>mass campaign</i>) decide primero qué vender y después busca a quién mandárselo. La NBO invierte el orden: mira al cliente, descubre qué necesita y recién entonces busca en el catálogo qué le sirve. A veces la respuesta es una oferta; muchas veces, ninguna.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una zapatería. Una campaña masiva es repartir el mismo volante por todo el barrio: «zapatos deportivos, 20 % de descuento». Algunos entran, la mayoría tira el volante y a unos pocos los molesta. La NBO es el vendedor que mira tus zapatos cuando entras: si los tienes gastados, te muestra un modelo parecido; si acabas de comprar unos, no te ofrece nada y te pregunta cómo te van. El vendedor atento vende menos pares por visita y más por cliente, porque nadie sale con unos zapatos que no necesitaba.</p></div><div class="prose"><p>La diferencia se ve en cuatro cosas: a quién se le habla, qué se le ofrece, cuándo y cómo se mide.</p></div><figure class="fig fig-comparacion" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 390" role="img" aria-label="Comparación entre una campaña masiva y la siguiente mejor oferta en cuatro filas: a quién se dirige, qué se ofrece, cuándo y cómo se mide. La campaña masiva Sube a 500 mandó la misma oferta a 92 cuentas de Hogar 200 el mismo día y se midió por respuestas; la siguiente mejor oferta mira las señales de cada cliente, ofrece lo que resuelve su necesidad o nada, en el momento en que aparece la señal, y se mide por margen causal contra un grupo de control.">
+  <defs><marker id="a61-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="a61-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-apl"/></marker><marker id="a61-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-sis"/></marker><marker id="a61-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-enl"/></marker></defs>
+  <text x="20" y="30" class="t"></text>
+  <rect x="184" y="14" width="270" height="34" rx="8" class="c-fis"/>
+  <text x="319.0" y="35.5" class="t t-b k-fis" text-anchor="middle">CAMPAÑA MASIVA</text>
+  <rect x="468" y="14" width="272" height="34" rx="8" class="c-apl"/>
+  <text x="604.0" y="35.5" class="t t-b k-apl" text-anchor="middle">SIGUIENTE MEJOR OFERTA</text>
+  <text x="20" y="94" class="t t-b">A quién</text>
+  <rect x="184" y="58" width="270" height="56" rx="8" class="caja"/>
+  <text x="319.0" y="83.0" class="t t-s" text-anchor="middle">Un segmento fijo: las 92 cuentas</text>
+  <text x="319.0" y="98.0" class="t t-s" text-anchor="middle">de Hogar 200</text>
+  <rect x="468" y="58" width="272" height="56" rx="8" class="caja"/>
+  <text x="604.0" y="83.0" class="t t-s" text-anchor="middle">Cada cliente según sus señales:</text>
+  <text x="604.0" y="98.0" class="t t-s" text-anchor="middle">unos 12 de gran consumo</text>
+  <text x="20" y="160" class="t t-b">Qué se ofrece</text>
+  <rect x="184" y="124" width="270" height="56" rx="8" class="caja"/>
+  <text x="319.0" y="149.0" class="t t-s" text-anchor="middle">La misma oferta para todos:</text>
+  <text x="319.0" y="164.0" class="t t-s" text-anchor="middle">«Sube a 500»</text>
+  <rect x="468" y="124" width="272" height="56" rx="8" class="caja"/>
+  <text x="604.0" y="149.0" class="t t-s" text-anchor="middle">La que resuelve su necesidad,</text>
+  <text x="604.0" y="164.0" class="t t-s" text-anchor="middle">o ninguna</text>
+  <text x="20" y="226" class="t t-b">Cuándo</text>
+  <rect x="184" y="190" width="270" height="56" rx="8" class="caja"/>
+  <text x="319.0" y="215.0" class="t t-s" text-anchor="middle">El día de la campaña: jueves 12</text>
+  <text x="319.0" y="230.0" class="t t-s" text-anchor="middle">de noviembre, a las 10:00</text>
+  <rect x="468" y="190" width="272" height="56" rx="8" class="caja"/>
+  <text x="604.0" y="215.0" class="t t-s" text-anchor="middle">Cuando aparece la señal y la</text>
+  <text x="604.0" y="230.0" class="t t-s" text-anchor="middle">política de contacto lo permite</text>
+  <text x="20" y="292" class="t t-b">Cómo se mide</text>
+  <rect x="184" y="256" width="270" height="56" rx="8" class="caja"/>
+  <text x="319.0" y="281.0" class="t t-s" text-anchor="middle">Quién contestó «sí»: 10 de 74</text>
+  <text x="319.0" y="296.0" class="t t-s" text-anchor="middle">tratados y 1 de 18 de control</text>
+  <rect x="468" y="256" width="272" height="56" rx="8" class="caja"/>
+  <text x="604.0" y="281.0" class="t t-s" text-anchor="middle">Margen causal contra un grupo</text>
+  <text x="604.0" y="296.0" class="t t-s" text-anchor="middle">de control, descontadas reversas</text>
+  <text x="380" y="344" class="t t-s t-m" text-anchor="middle">En noviembre, 22 de las 92 cuentas tenían un motivo para no recibir la oferta: mora, cuenta nueva o un caso abierto.</text>
+</svg></div><figcaption><b>Campaña masiva frente a siguiente mejor oferta.</b> Cuatro filas (a quién, qué se ofrece, cuándo y cómo se mide) y dos columnas. A la izquierda, en naranja, la campaña «Sube a 500» de noviembre: un segmento fijo de 92 cuentas de Hogar 200, la misma oferta, el mismo día y una medición por quién contestó «sí» (10 de 74 tratados y 1 de 18 de control). A la derecha, en rosa, la NBO: cada cliente según sus señales, la oferta que resuelve su necesidad o ninguna, en el momento en que aparece la señal, y una medición por margen causal contra un grupo de control. Al pie, el dato que desató la discusión: 22 de las 92 cuentas tenían un motivo para no recibir la oferta.</figcaption></figure><div class="prose"><p>Una campaña no es mala por ser masiva: las de televisión y de recuperación de este año también se midieron contra un grupo de control. Lo que la NBO agrega es <b>continuidad y contexto</b>: el <b>CRM</b> (<i>Customer Relationship Management</i>, el sistema que guarda a cada cliente y su historia) sabe que en abril hubo un reclamo de factura, el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor que gestiona a distancia el equipo de la casa) sabe que el Wi-Fi del segundo piso no llega y el <b>BSS</b> (<i>Business Support Systems</i>, sistemas de catálogo, pedidos y facturación) sabe que la promoción termina en diciembre, y el agente junta todo eso antes de hablar. La versión sencilla de la idea, con reglas y <b>propensión</b> (<i>propensity</i>, la probabilidad estimada de que un cliente acepte una oferta), ya aparece en el <a href="https://aaramirez.github.io/sistemas-crm/19-predecir-y-recomendar.html" target="_blank" rel="noopener">capítulo 19 de «Sistemas CRM»</a>; aquí se le agregan los límites, la verificación y la medición causal.</p></div></section>
+<section><h2>Las señales: de qué se entera el agente</h2><div class="prose"><p>El agente no adivina qué quiere un cliente: reacciona a <b>señales</b> (<i>signals</i>), hechos que los sistemas ya registran. Cada señal viene de un sistema distinto y apunta a una necesidad distinta.</p><div class="tbl"><table><thead><tr><th>Señal</th><th>De dónde sale</th><th>Qué suele indicar</th><th>Trampa</th></tr></thead><tbody><tr><td>Capacidad que no alcanza</td><td>Registros de uso de la sesión y consumo en el BSS</td><td>El plan se queda corto en las horas de más uso</td><td>Confundirla con un Wi-Fi lento</td></tr><tr><td>Wi-Fi insuficiente</td><td>El ACS, que gestiona a distancia el equipo de la casa</td><td>Señal débil en un cuarto, muchas reconexiones</td><td>Un canal congestionado no es falta de cobertura</td></tr><tr><td>Consumo sostenido</td><td>Uso mensual de los últimos meses</td><td>Más de 1.000 GB al mes durante tres meses: el segmento de «gran consumo»</td><td>Un mes alto por una visita familiar no es sostenido</td></tr><tr><td>Mudanza</td><td>Una orden de traslado en el CRM o el <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte de operaciones: la red y sus órdenes)</td><td>Casa nueva: otra cobertura, otra caja, quizá otra necesidad</td><td>La factibilidad cambia con el domicilio</td></tr><tr><td>Renovación</td><td>El BSS: fin de promoción o de permanencia</td><td>El cliente decide si sigue</td><td>Ofrecer un descuento que baja el <b>ARPU</b> (<i>Average Revenue Per User</i>, ingreso medio por usuario) sin necesidad</td></tr><tr><td>Llamadas entrantes</td><td>El CRM y la telefonía de Contacto Uno</td><td>La persona ya está hablando: puede pedir algo</td><td>Vender justo cuando llama por una falla</td></tr></tbody></table></div><p>Carmen Díaz, por ejemplo, se muda en diciembre a Los Pinos: eso es una señal, porque el domicilio nuevo cambia la caja, el puerto y quizá la distribución del Wi-Fi. Una señal no es una orden de vender: es una razón para que el agente <b>pregunte</b> qué necesita este cliente hoy. Sin señal, el agente no tiene nada que decir.</p></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 392" role="img" aria-label="Seis señales que ve el agente de siguiente mejor oferta, la necesidad que indica cada una y la oferta posible: consumo sostenido lleva a subir a Hogar 500; Wi-Fi insuficiente, a Wi-Fi en malla; una llamada con una petición, a lo que pidió si es elegible; una mudanza, a revisar plan y Wi-Fi en la casa nueva; una renovación, a un plan ajustado al uso; y una falla abierta o mora, a ninguna oferta.">
+  <defs><marker id="a62-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="a62-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-apl"/></marker><marker id="a62-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-sis"/></marker><marker id="a62-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-enl"/></marker></defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">SEÑAL Y DE DÓNDE SALE</text>
+  <text x="310" y="24" class="t t-xs t-b t-m">NECESIDAD</text>
+  <text x="550" y="24" class="t t-xs t-b t-m">OFERTA POSIBLE</text>
+  <rect x="20" y="36" width="250" height="46" rx="8" class="caja"/>
+  <text x="32" y="56" class="t t-b">Consumo sostenido</text>
+  <text x="32" y="72" class="t t-s t-m">más de 1.000 GB al mes, 3 meses</text>
+  <rect x="310" y="36" width="200" height="46" rx="8" class="caja"/>
+  <text x="410.0" y="56.0" class="t t-s" text-anchor="middle">El plan se</text>
+  <text x="410.0" y="71.0" class="t t-s" text-anchor="middle">queda corto</text>
+  <rect x="550" y="36" width="190" height="46" rx="8" class="c-apl"/>
+  <text x="645.0" y="55.5" class="t t-b" text-anchor="middle">Subir a</text>
+  <text x="645.0" y="71.5" class="t t-b" text-anchor="middle">Hogar 500</text>
+  <line x1="270" y1="59" x2="308" y2="59" class="ln" marker-end="url(#a62-m)"/>
+  <line x1="510" y1="59" x2="548" y2="59" class="ln" marker-end="url(#a62-m)"/>
+  <rect x="20" y="90" width="250" height="46" rx="8" class="caja"/>
+  <text x="32" y="110" class="t t-b">Wi-Fi insuficiente</text>
+  <text x="32" y="126" class="t t-s t-m">diagnóstico del ACS: señal débil</text>
+  <rect x="310" y="90" width="200" height="46" rx="8" class="caja"/>
+  <text x="410.0" y="110.0" class="t t-s" text-anchor="middle">Falta cobertura</text>
+  <text x="410.0" y="125.0" class="t t-s" text-anchor="middle">Wi-Fi en la casa</text>
+  <rect x="550" y="90" width="190" height="46" rx="8" class="c-apl"/>
+  <text x="645.0" y="109.5" class="t t-b" text-anchor="middle">Wi-Fi</text>
+  <text x="645.0" y="125.5" class="t t-b" text-anchor="middle">en malla</text>
+  <line x1="270" y1="113" x2="308" y2="113" class="ln" marker-end="url(#a62-m)"/>
+  <line x1="510" y1="113" x2="548" y2="113" class="ln" marker-end="url(#a62-m)"/>
+  <rect x="20" y="144" width="250" height="46" rx="8" class="caja"/>
+  <text x="32" y="164" class="t t-b">Llamada entrante</text>
+  <text x="32" y="180" class="t t-s t-m">pregunta por TV o IP fija</text>
+  <rect x="310" y="144" width="200" height="46" rx="8" class="caja"/>
+  <text x="410.0" y="164.0" class="t t-s" text-anchor="middle">Pidió algo</text>
+  <text x="410.0" y="179.0" class="t t-s" text-anchor="middle">concreto</text>
+  <rect x="550" y="144" width="190" height="46" rx="8" class="c-apl"/>
+  <text x="645.0" y="163.5" class="t t-b" text-anchor="middle">Lo que pidió,</text>
+  <text x="645.0" y="179.5" class="t t-b" text-anchor="middle">si es elegible</text>
+  <line x1="270" y1="167" x2="308" y2="167" class="ln" marker-end="url(#a62-m)"/>
+  <line x1="510" y1="167" x2="548" y2="167" class="ln" marker-end="url(#a62-m)"/>
+  <rect x="20" y="198" width="250" height="46" rx="8" class="caja"/>
+  <text x="32" y="218" class="t t-b">Mudanza</text>
+  <text x="32" y="234" class="t t-s t-m">orden de traslado</text>
+  <rect x="310" y="198" width="200" height="46" rx="8" class="caja"/>
+  <text x="410.0" y="218.0" class="t t-s" text-anchor="middle">Casa nueva:</text>
+  <text x="410.0" y="233.0" class="t t-s" text-anchor="middle">hay que reconfigurar</text>
+  <rect x="550" y="198" width="190" height="46" rx="8" class="c-apl"/>
+  <text x="645.0" y="217.5" class="t t-b" text-anchor="middle">Revisar plan y</text>
+  <text x="645.0" y="233.5" class="t t-b" text-anchor="middle">Wi-Fi allí</text>
+  <line x1="270" y1="221" x2="308" y2="221" class="ln" marker-end="url(#a62-m)"/>
+  <line x1="510" y1="221" x2="548" y2="221" class="ln" marker-end="url(#a62-m)"/>
+  <rect x="20" y="252" width="250" height="46" rx="8" class="caja"/>
+  <text x="32" y="272" class="t t-b">Renovación</text>
+  <text x="32" y="288" class="t t-s t-m">fin de promoción o permanencia</text>
+  <rect x="310" y="252" width="200" height="46" rx="8" class="caja"/>
+  <text x="410.0" y="272.0" class="t t-s" text-anchor="middle">Decide si</text>
+  <text x="410.0" y="287.0" class="t t-s" text-anchor="middle">sigue</text>
+  <rect x="550" y="252" width="190" height="46" rx="8" class="c-apl"/>
+  <text x="645.0" y="271.5" class="t t-b" text-anchor="middle">Plan ajustado</text>
+  <text x="645.0" y="287.5" class="t t-b" text-anchor="middle">a su uso</text>
+  <line x1="270" y1="275" x2="308" y2="275" class="ln" marker-end="url(#a62-m)"/>
+  <line x1="510" y1="275" x2="548" y2="275" class="ln" marker-end="url(#a62-m)"/>
+  <rect x="20" y="306" width="250" height="46" rx="8" class="caja"/>
+  <text x="32" y="326" class="t t-b">Falla abierta o mora</text>
+  <text x="32" y="342" class="t t-s t-m">caso abierto, factura vencida</text>
+  <rect x="310" y="306" width="200" height="46" rx="8" class="caja"/>
+  <text x="410.0" y="326.0" class="t t-s" text-anchor="middle">No es el</text>
+  <text x="410.0" y="341.0" class="t t-s" text-anchor="middle">momento</text>
+  <rect x="550" y="306" width="190" height="46" rx="8" class="c-fis"/>
+  <text x="645.0" y="325.5" class="t t-b" text-anchor="middle">Ninguna</text>
+  <text x="645.0" y="341.5" class="t t-b" text-anchor="middle">oferta</text>
+  <line x1="270" y1="329" x2="308" y2="329" class="ln" marker-end="url(#a62-m)"/>
+  <line x1="510" y1="329" x2="548" y2="329" class="ln" marker-end="url(#a62-m)"/>
+  <text x="380" y="374" class="t t-s t-m" text-anchor="middle">Sin señal no hay oferta: el agente espera a que el cliente muestre una necesidad.</text>
+</svg></div><figcaption><b>De la señal a la oferta.</b> Seis filas; cada una va de izquierda a derecha: la señal con el sistema de donde sale, la necesidad que indica y la oferta posible. El consumo sostenido lleva a subir a Hogar 500; el Wi-Fi insuficiente, a Wi-Fi en malla; una llamada con una petición concreta, a lo que pidió si es elegible; una mudanza, a revisar plan y Wi-Fi en la casa nueva; una renovación, a un plan ajustado al uso. La última fila, en naranja, es la excepción: con una falla abierta o una mora no es el momento y no hay oferta.</figcaption></figure></section>
+<section><h2>El proceso: siete pasos de la señal a la verificación</h2><div class="prose"><p>Cuando aparece una señal, el agente recorre siempre el mismo camino. La figura lo muestra con la herramienta de cada paso (el capítulo 10 explica cómo se diseñan esas herramientas) y con lo que pasa si el paso falla.</p></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 462" role="img" aria-label="Proceso de siete pasos de la siguiente mejor oferta, con la herramienta de cada paso y qué pasa si falla: contexto del cliente, necesidad, catálogo y elegibilidad, margen incremental, frecuencia de contacto, propuesta y verificación posterior. Si no hay datos frescos, necesidad, margen o permiso, el agente no propone nada.">
+  <defs><marker id="a63-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="a63-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-apl"/></marker><marker id="a63-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-sis"/></marker><marker id="a63-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-enl"/></marker></defs>
+  <text x="54" y="24" class="t t-xs t-b t-m">PASO Y HERRAMIENTA</text>
+  <text x="344" y="24" class="t t-xs t-b t-m">LA PREGUNTA</text>
+  <text x="550" y="24" class="t t-xs t-b t-m">SI NO SE CUMPLE</text>
+  <rect x="20" y="46" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="63" class="t t-b k-apl" text-anchor="middle">1</text>
+  <rect x="54" y="36" width="280" height="46" rx="8" class="c-apl"/>
+  <text x="66" y="55" class="t t-b">Contexto del cliente</text>
+  <text x="66" y="72" class="t t-s t-mono t-m">get_usage_summary</text>
+  <rect x="344" y="36" width="196" height="46" rx="8" class="caja"/>
+  <text x="442.0" y="63.5" class="t t-s" text-anchor="middle">¿Qué tiene hoy y qué consume?</text>
+  <rect x="550" y="36" width="190" height="46" rx="8" class="caja"/>
+  <text x="645.0" y="63.5" class="t t-s" text-anchor="middle">datos viejos: no propone</text>
+  <line x1="194" y1="82" x2="194" y2="92" class="ln s-apl" marker-end="url(#a63-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="102" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="119" class="t t-b k-apl" text-anchor="middle">2</text>
+  <rect x="54" y="92" width="280" height="46" rx="8" class="c-apl"/>
+  <text x="66" y="111" class="t t-b">Necesidad</text>
+  <text x="66" y="128" class="t t-s t-mono t-m">get_wifi_diagnostics</text>
+  <rect x="344" y="92" width="196" height="46" rx="8" class="caja"/>
+  <text x="442.0" y="112.5" class="t t-s" text-anchor="middle">¿Qué problema o deseo hay</text>
+  <text x="442.0" y="126.5" class="t t-s" text-anchor="middle">detrás de la señal?</text>
+  <rect x="550" y="92" width="190" height="46" rx="8" class="caja"/>
+  <text x="645.0" y="119.5" class="t t-s" text-anchor="middle">sin necesidad: ninguna oferta</text>
+  <line x1="194" y1="138" x2="194" y2="148" class="ln s-apl" marker-end="url(#a63-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="158" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="175" class="t t-b k-apl" text-anchor="middle">3</text>
+  <rect x="54" y="148" width="280" height="46" rx="8" class="c-apl"/>
+  <text x="66" y="167" class="t t-b">Catálogo y elegibilidad</text>
+  <text x="66" y="184" class="t t-s t-mono t-m">get_eligible_offers</text>
+  <rect x="344" y="148" width="196" height="46" rx="8" class="caja"/>
+  <text x="442.0" y="168.5" class="t t-s" text-anchor="middle">¿Qué puede recibir este</text>
+  <text x="442.0" y="182.5" class="t t-s" text-anchor="middle">cliente, hoy y aquí?</text>
+  <rect x="550" y="148" width="190" height="46" rx="8" class="caja"/>
+  <text x="645.0" y="168.5" class="t t-s" text-anchor="middle">mora, falla, red o equipo que</text>
+  <text x="645.0" y="182.5" class="t t-s" text-anchor="middle">no aguantan: se descarta</text>
+  <line x1="194" y1="194" x2="194" y2="204" class="ln s-apl" marker-end="url(#a63-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="214" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="231" class="t t-b k-apl" text-anchor="middle">4</text>
+  <rect x="54" y="204" width="280" height="46" rx="8" class="c-apl"/>
+  <text x="66" y="223" class="t t-b">Margen incremental</text>
+  <text x="66" y="240" class="t t-s t-mono t-m">calculate_incremental_margin</text>
+  <rect x="344" y="204" width="196" height="46" rx="8" class="caja"/>
+  <text x="442.0" y="224.5" class="t t-s" text-anchor="middle">¿Deja margen después</text>
+  <text x="442.0" y="238.5" class="t t-s" text-anchor="middle">del descuento?</text>
+  <rect x="550" y="204" width="190" height="46" rx="8" class="caja"/>
+  <text x="645.0" y="231.5" class="t t-s" text-anchor="middle">margen ≤ 0: se descarta</text>
+  <line x1="194" y1="250" x2="194" y2="260" class="ln s-apl" marker-end="url(#a63-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="270" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="287" class="t t-b k-apl" text-anchor="middle">5</text>
+  <rect x="54" y="260" width="280" height="46" rx="8" class="c-apl"/>
+  <text x="66" y="279" class="t t-b">Frecuencia de contacto</text>
+  <text x="66" y="296" class="t t-s t-m">política de contacto</text>
+  <rect x="344" y="260" width="196" height="46" rx="8" class="caja"/>
+  <text x="442.0" y="280.5" class="t t-s" text-anchor="middle">¿Toca hablarle hoy,</text>
+  <text x="442.0" y="294.5" class="t t-s" text-anchor="middle">por este canal?</text>
+  <rect x="550" y="260" width="190" height="46" rx="8" class="caja"/>
+  <text x="645.0" y="280.5" class="t t-s" text-anchor="middle">contactado hace poco o sin</text>
+  <text x="645.0" y="294.5" class="t t-s" text-anchor="middle">permiso: espera</text>
+  <line x1="194" y1="306" x2="194" y2="316" class="ln s-apl" marker-end="url(#a63-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="326" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="343" class="t t-b k-apl" text-anchor="middle">6</text>
+  <rect x="54" y="316" width="280" height="46" rx="8" class="c-apl"/>
+  <text x="66" y="335" class="t t-b">Propuesta</text>
+  <text x="66" y="352" class="t t-s t-mono t-m">get_quote</text>
+  <rect x="344" y="316" width="196" height="46" rx="8" class="caja"/>
+  <text x="442.0" y="336.5" class="t t-s" text-anchor="middle">Una oferta clara, con precio y</text>
+  <text x="442.0" y="350.5" class="t t-s" text-anchor="middle">condiciones del catálogo</text>
+  <rect x="550" y="316" width="190" height="46" rx="8" class="caja"/>
+  <text x="645.0" y="336.5" class="t t-s" text-anchor="middle">dice que no: se registra</text>
+  <text x="645.0" y="350.5" class="t t-s" text-anchor="middle">y no se insiste</text>
+  <line x1="194" y1="362" x2="194" y2="372" class="ln s-apl" marker-end="url(#a63-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="382" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="399" class="t t-b k-apl" text-anchor="middle">7</text>
+  <rect x="54" y="372" width="280" height="46" rx="8" class="c-apl"/>
+  <text x="66" y="391" class="t t-b">Verificación posterior</text>
+  <text x="66" y="408" class="t t-s t-mono t-m">submit_product_change</text>
+  <rect x="344" y="372" width="196" height="46" rx="8" class="caja"/>
+  <text x="442.0" y="392.5" class="t t-s" text-anchor="middle">¿El servicio y la factura</text>
+  <text x="442.0" y="406.5" class="t t-s" text-anchor="middle">quedaron como se ofreció?</text>
+  <rect x="550" y="372" width="190" height="46" rx="8" class="caja"/>
+  <text x="645.0" y="392.5" class="t t-s" text-anchor="middle">diferencia: se revierte</text>
+  <text x="645.0" y="406.5" class="t t-s" text-anchor="middle">o se escala</text>
+  <text x="380" y="440" class="t t-s t-m" text-anchor="middle">Una oferta por contacto, y a veces ninguna: decir «hoy no» también es un resultado correcto.</text>
+</svg></div><figcaption><b>Los siete pasos de la NBO.</b> De arriba hacia abajo: contexto del cliente (qué tiene y qué consume), necesidad (qué hay detrás de la señal), catálogo y elegibilidad (qué puede recibir), margen incremental (si deja margen después del descuento), frecuencia de contacto (si toca hablarle hoy y por qué canal), propuesta (una oferta clara con precio de catálogo) y verificación posterior (que el servicio y la factura queden como se ofreció). A la derecha de cada paso, qué ocurre si falla: se descarta, se espera o no se insiste.</figcaption></figure><div class="prose"><p>Dos de los pasos merecen una explicación. El <b>margen incremental</b> (<i>incremental margin</i>) es lo que la oferta agrega al margen del operador <b>por encima de lo que habría ganado sin ofrecerla</b>: el aumento mensual de ingreso, por el margen de contribución, menos descuentos y costos. En el escenario del curso el margen de contribución es del 45 %, así que pasar de Hogar 200 a Hogar 500 (+US$ 15) deja unos US$ 6,75 al mes. A seis meses son US$ 40,50 (15 × 6 × 0,45); el Wi-Fi en malla, US$ 21,60. Esa cuenta es por periodo: el capítulo 2 explica por qué no se multiplica por doce, y el CRM usa una regla más simple (probabilidad × aumento × 12 meses) que aquí se deja atrás.</p><p>La <b>frecuencia de contacto</b> (<i>contact frequency</i>) es la política que dice cada cuánto se puede hablar con un cliente, por qué canal y con qué permiso. La define el motor de decisión comercial del capítulo 3; la NBO solo la obedece. Es la que habría dejado fuera a esos 22 clientes de noviembre.</p></div></section>
+<section><h2>Los productos de Fibra Ejemplo: qué se puede ofrecer y cuándo no</h2><div class="prose"><p>El catálogo es corto, y por eso el agente puede ser preciso. Estas son las ofertas con sus precios, el margen incremental que dejan (con el 45 % del escenario del curso, que Finanzas ajusta por producto) y la señal que las justifica.</p><div class="tbl"><table><thead><tr><th>Oferta</th><th>Suma al mes</th><th>Margen incremental</th><th>Se ofrece cuando</th><th>No se ofrece si</th></tr></thead><tbody><tr><td>Subir de Hogar 200 a Hogar 500</td><td>+US$ 15</td><td>US$ 6,75</td><td>Consumo sostenido y el plan se queda corto</td><td>La lentitud es del Wi-Fi, falta capacidad o la <b>ONT</b> (<i>Optical Network Terminal</i>, el equipo que recibe la fibra en la casa) no soporta 500</td></tr><tr><td><b>Wi-Fi en malla</b> (<i>mesh Wi-Fi</i>: varios puntos que cubren toda la casa como una sola red)</td><td>+US$ 8</td><td>US$ 3,60</td><td>El diagnóstico confirma falta de cobertura Wi-Fi</td><td>El problema es de la red, del canal o del equipo</td></tr><tr><td>TV, con decodificador incluido</td><td>+US$ 12</td><td>US$ 5,40</td><td>El cliente preguntó o la pidió</td><td>Tiene mora o un caso abierto</td></tr><tr><td>IP fija (<i>fixed IP</i>, una dirección de Internet que no cambia)</td><td>+US$ 10</td><td>US$ 4,50</td><td>El cliente la necesita para un servicio propio</td><td>No hay señal: es casi siempre de uso empresarial</td></tr></tbody></table></div><p>La campaña «Sube a 500» es la oferta de la primera fila: sin costo de cambio y con efecto el mismo día. El de Sofía, la clienta del capítulo 11 de «ONT» cuyo Wi-Fi no alcanza hasta su cuarto, es el caso de la segunda. Si el diagnóstico del ACS muestra que su señal llega débil al piso de arriba, el Wi-Fi en malla resuelve algo real. Si en cambio muestra un canal saturado por los vecinos, no hace falta vender nada: se corrige a distancia con un ajuste de canal (el <a href="https://aaramirez.github.io/gestion-remota-de-equipos/10-wifi-gestionado.html" target="_blank" rel="noopener">capítulo 10 de «Gestión remota de equipos»</a> muestra cómo). Vender una malla en ese caso sería una venta inútil, y a los pocos días vendría el reclamo.</p></div></section>
+<section><h2>Los límites: cuándo el agente no ofrece nada</h2><div class="prose"><p>Un agente de ofertas es seguro por lo que <b>no hace</b>. Estas son sus reglas de abstención, todas verificables:</p><ul><li><b>No sube el plan donde falta capacidad.</b> El enlace de subida de la <code>OLT-NORTE-3</code> (la <b>OLT</b>, <i>Optical Line Terminal</i>, terminal de línea óptica, es el equipo de la central que atiende a un grupo de casas) llegó al 96 % un lunes a las 21:40 y su percentil 95 (<i>95th percentile</i>, p95: el valor que se supera solo el 5 % del tiempo) en la hora pico era del 91 %. Hasta que entre el segundo enlace (el cambio <code>CHG-1187</code>), subirle el plan a un cliente de esa OLT empeoraría la experiencia de todos. El agente consulta el uso real del enlace y, en el ejemplo del curso, no ofrece mejoras sobre un p95 del 85 %.</li><li><b>No vende algo incompatible.</b> Una ONT con puertos de 100 Mbps no puede entregar 500 Mbps por cable aunque el plan lo permita. Antes hay que cambiar el equipo, y eso es una orden de campo, no una oferta.</li><li><b>No ofrece en mal momento.</b> Héctor Salinas, después de la falla del lunes (caso <code>CS-20455</code>), no necesita una oferta: necesita que le arreglen el servicio. Un caso abierto, una mora o una suspensión cortan la oferta; de ellos se ocupan el guardián de la retención y la cobranza.</li><li><b>No usa datos sensibles para personalizar.</b> Salud, creencias, origen, orientación o situación económica, y tampoco los que se deduzcan de lo que la persona hace en Internet. La personalización usa lo que el cliente contrató y cómo usa el servicio, no quién es.</li><li><b>No insiste.</b> Un «no» se registra. Más de una oferta por contacto, o una oferta nueva a las pocas semanas, deja de ser personalización y se vuelve acoso.</li></ul><p>El agente tampoco decide por su cuenta si un cliente puede recibir una oferta: eso lo resuelve el motor de decisión del capítulo 3 con reglas deterministas. El modelo de lenguaje interpreta la conversación; las reglas dicen qué está permitido.</p><p>Prueba los límites con siete clientes de Fibra Ejemplo y mira qué oferta propone el agente y qué descarta.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Oferta para cada casa</h3></div><p class="hint">Elige un cliente con su consumo y su diagnóstico de Wi-Fi. Mira qué ofertas sobreviven y cuál elige el agente por su margen incremental. Cambia el diagnóstico de Wi-Fi, retira el permiso, acerca los días desde la última oferta a cero o sube el uso del enlace de la OLT, y mira qué oferta se cae y por qué.</p><style>
+[id="06-lab-1"] .a6a-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+[id="06-lab-1"] .a6a-p{border:2px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:3px;align-content:start;font:500 .82rem var(--f-display)}
+[id="06-lab-1"] .a6a-p b{font:700 .78rem var(--f-display);color:var(--ink)}
+[id="06-lab-1"] .a6a-p i{font:600 .72rem var(--f-mono);font-style:normal;color:var(--muted)}
+[id="06-lab-1"] .a6a-p span{color:var(--ink);line-height:1.35}
+[id="06-lab-1"] .a6a-p em{font:700 .72rem var(--f-display);font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+[id="06-lab-1"] .a6a-p.ok{border-color:var(--good);background:var(--good-soft)}
+[id="06-lab-1"] .a6a-p.ok em{color:var(--good)}
+[id="06-lab-1"] .a6a-p.no{border-color:var(--warm);background:var(--warm-soft)}
+[id="06-lab-1"] .a6a-p.no em{color:var(--warm)}
+[id="06-lab-1"] .a6a-p.alt{border-color:var(--accent);background:var(--accent-soft)}
+[id="06-lab-1"] .a6a-p.alt em{color:var(--accent)}
+</style>
+<div class="opciones">
+  <label>Cliente
+    <select id="a6a-c" aria-label="Cliente">
+      <option value="elena">Elena (cuenta 48211), el 12 de noviembre: Hogar 200, unos 700 GB al mes</option>
+      <option value="gran" selected>Un cliente de gran consumo en Hogar 200 (1.150 GB al mes)</option>
+      <option value="sofia">Sofía: Wi-Fi que no alcanza en el piso de arriba</option>
+      <option value="tv">Una casa de Hogar 200 que llamó para preguntar por la TV</option>
+      <option value="ont">Una casa de Hogar 200 con ONT de puertos de 100 Mbps y gran consumo</option>
+      <option value="norte3">Una casa de Hogar 200 de la OLT-NORTE-3 con gran consumo</option>
+      <option value="marcos">Marcos (casa 37): suspendido por una factura vencida</option>
+    </select></label>
+  <label>Diagnóstico de Wi-Fi (el ACS)
+    <select id="a6a-w" aria-label="Diagnóstico de Wi-Fi">
+      <option value="ok">Sin problema</option>
+      <option value="cob">Cobertura débil en un cuarto</option>
+      <option value="canal">Canal congestionado por los vecinos</option>
+    </select></label>
+  <label>Permiso para ofertas comerciales
+    <select id="a6a-k" aria-label="Permiso para ofertas">
+      <option value="si">La persona lo dio</option>
+      <option value="no">No lo dio</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Días desde la última oferta <output id="a6a-dv">45</output><input type="range" id="a6a-d" min="0" max="90" step="1" value="45" aria-label="Días desde la última oferta comercial"></label>
+  <label class="ctl">Uso de su enlace en hora pico (p95) <output id="a6a-ev">55 %</output><input type="range" id="a6a-e" min="40" max="100" step="1" value="55" aria-label="Porcentaje de uso del enlace de su OLT en hora pico"></label>
+</div>
+<div class="a6a-fila" id="a6a-fila" aria-live="polite"></div>
+<div class="readout texto" id="a6a-out" aria-live="polite"></div>
+<p class="hint">Reglas de ejemplo: gran consumo es más de 1.000 GB al mes; la política de contacto pide 30 días entre ofertas; un enlace con p95 sobre el 85 % se considera sin holgura; el margen incremental es el aumento mensual × 45 %. Son supuestos del curso.</p></div></section>
+<section><h2>Por qué un ARPU que sube no prueba nada sin un grupo de control</h2><div class="prose"><p>El ARPU de los clientes que recibieron la oferta sube. El tablero lo celebra. Pero ¿cuánto de esa subida es del agente? En cualquier mes, algunos clientes de Hogar 200 pasan a Hogar 500 sin que nadie se lo ofrezca: estrenaron un televisor 4K, empezaron a trabajar desde la casa o un vecino se los recomendó. Eso es lo que habría pasado igual.</p><p>La única manera honesta de separar las dos cosas es el <b>grupo de control</b> (<i>control group</i>): una parte de los clientes elegibles, sorteada, que no recibe la oferta. La diferencia entre lo que pasa con los tratados y lo que pasa con el control es el <b>efecto causal</b> de la oferta (el capítulo 13 explica el diseño del experimento y el capítulo 12, cómo un modelo de <b>uplift</b> (<i>uplift modeling</i>, modelo de incremento) estima ese efecto para cada cliente).</p><p>Con un ejemplo de 3.000 clientes elegibles de Hogar 200, 2.400 tratados y 600 de control, y las tasas del laboratorio:</p><ul><li>Entre los tratados, el 14 % sube a Hogar 500: un aumento de ARPU de 0,14 × US$ 15 = <b>US$ 2,10</b> por cliente tratado. Es lo que ve el tablero.</li><li>Entre el control, sin oferta, el 6 % sube igual: US$ 0,90 por cliente.</li><li>Lo que se le puede atribuir a la oferta es la diferencia, <b>US$ 1,20</b>, o el 57 % de lo que se ve.</li></ul><p>Además hay que pensar en el azar. Con 600 clientes en el control, la tasa del 6 % tiene un margen de error, y la diferencia de 8 puntos, un <b>intervalo de confianza</b> (<i>confidence interval</i>) que dice entre qué valores puede estar el efecto verdadero. En noviembre, «Sube a 500» tuvo una diferencia parecida (13,5 % contra 5,5 %: 1 de 18 es 5,56 % y el laboratorio lo redondea al medio punto), pero con 74 tratados y 18 de control, y su intervalo incluía el cero: con tan pocos clientes, esa diferencia podía ser pura casualidad. Con 2.400 y 600 el mismo efecto ya se distingue del azar. Es lo esperable: más clientes dan más certeza (el capítulo 13 lo mide con la <b>potencia estadística</b>, <i>statistical power</i>, la probabilidad de detectar un efecto real cuando existe).</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>ARPU bruto o efecto causal</h3></div><p class="hint">Mueve cuántos tratados y cuántos clientes de control suben de plan, y el tamaño del grupo de control. Mira cuánto de la subida de ARPU se le puede atribuir a la oferta y si el intervalo de confianza incluye el cero. Prueba dos botones: «Sin efecto», donde el control sube igual que los tratados, y «Como noviembre», con los tamaños reales de esa campaña.</p><style>
+[id="06-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="06-lab-2"] svg .eje{stroke:var(--line);stroke-width:1}
+[id="06-lab-2"] svg .tx{fill:var(--muted);font-size:12px}
+[id="06-lab-2"] svg .tn{fill:var(--ink);font-size:13px;font-weight:600}
+[id="06-lab-2"] svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="06-lab-2"] svg .b-c{fill:var(--grid);stroke:var(--muted);stroke-width:1.5}
+[id="06-lab-2"] svg .b-a{fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.5}
+[id="06-lab-2"] svg .b-z{fill:var(--good-soft);stroke:var(--good);stroke-width:1.5}
+[id="06-lab-2"] svg .ci{stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+[id="06-lab-2"] svg .cero{stroke:var(--warm);stroke-width:2;stroke-dasharray:5 4}
+[id="06-lab-2"] svg .pt{fill:var(--accent)}
+</style>
+<div class="ctls">
+  <label class="ctl">Suben entre los tratados <output id="a6b-av">14 %</output><input type="range" id="a6b-a" min="0" max="30" step="0.5" value="14" aria-label="Porcentaje de tratados que suben de plan"></label>
+  <label class="ctl">Suben entre los de control <output id="a6b-bv">6 %</output><input type="range" id="a6b-b" min="0" max="30" step="0.5" value="6" aria-label="Porcentaje de clientes del grupo de control que suben de plan sin recibir la oferta"></label>
+  <label class="ctl">Tamaño del grupo de control <output id="a6b-nv">600</output><input type="range" id="a6b-n" min="30" max="1500" step="10" value="600" aria-label="Número de clientes en el grupo de control"></label>
+  <label class="ctl">Vuelven al plan anterior <output id="a6b-rv">20 %</output><input type="range" id="a6b-r" min="0" max="60" step="1" value="20" aria-label="Porcentaje de los que subieron por la oferta y vuelven al plan anterior en 90 días"></label>
+</div>
+<div class="btns">
+  <button type="button" id="a6b-igual">Sin efecto: control igual a tratados</button>
+  <button type="button" id="a6b-nov">Como noviembre: 74 tratados y 18 de control</button>
+  <button type="button" id="a6b-rst">Restablecer</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="a6b-svg" viewBox="0 0 600 300" role="img" aria-label="Subida de ARPU por cliente tratado frente a la del grupo de control, la parte atribuible a la oferta y el intervalo de confianza de la diferencia de tasas"></svg></div>
+<div class="readout texto" id="a6b-out" aria-live="polite"></div>
+<p class="hint">Se parte de 3.000 clientes elegibles de Hogar 200: los que no están en el control reciben la oferta. Cada cliente que sube suma US$ 15 al mes; el margen es el 45 % del escenario del curso. El intervalo es el aproximado del 95 % para una diferencia de proporciones.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Separar el efecto de la oferta con datos simulados</h3></div><p>Vas a simular un experimento con 3.000 clientes, sortear un grupo de control del 20 %, y calcular el aumento de ARPU que ve un tablero frente al que se le puede atribuir a la oferta, con su intervalo de confianza. Solo necesitas Python 3 y su biblioteca estándar. Guarda este código en un archivo llamado <code>oferta.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln">import random</span>
+<span class="ln">from math import sqrt</span>
+<span class="ln"></span>
+<span class="ln">random.seed(7)</span>
+<span class="ln">N, N_CONTROL = 3000, 600</span>
+<span class="ln">SUBE = 15.0          # US$ al mes que suma pasar de Hogar 200 a Hogar 500</span>
+<span class="ln">MARGEN = 0.45        # margen de contribución del programa</span>
+<span class="ln">P_CON_OFERTA, P_SIN_OFERTA = 0.14, 0.06   # supuestos que generan los datos</span>
+<span class="ln"></span>
+<span class="ln">clientes = list(range(N))</span>
+<span class="ln">random.shuffle(clientes)</span>
+<span class="ln">control = set(clientes[:N_CONTROL])</span>
+<span class="ln"></span>
+<span class="ln">subieron_t = subieron_c = 0</span>
+<span class="ln">for c in range(N):</span>
+<span class="ln">    if c in control:</span>
+<span class="ln">        subieron_c += random.random() &lt; P_SIN_OFERTA</span>
+<span class="ln">    else:</span>
+<span class="ln">        subieron_t += random.random() &lt; P_CON_OFERTA</span>
+<span class="ln"></span>
+<span class="ln">n_t = N - N_CONTROL</span>
+<span class="ln">p_t, p_c = subieron_t / n_t, subieron_c / N_CONTROL</span>
+<span class="ln">arpu_bruto = p_t * SUBE            # lo que ve un tablero sin control</span>
+<span class="ln">arpu_causal = (p_t - p_c) * SUBE   # lo que se le puede atribuir a la oferta</span>
+<span class="ln">error = sqrt(p_t * (1 - p_t) / n_t + p_c * (1 - p_c) / N_CONTROL)</span>
+<span class="ln">bajo, alto = (p_t - p_c - 1.96 * error), (p_t - p_c + 1.96 * error)</span>
+<span class="ln"></span>
+<span class="ln">print(f"Tratados: {subieron_t} de {n_t} subieron ({p_t:.1%})")</span>
+<span class="ln">print(f"Control:  {subieron_c} de {N_CONTROL} subieron ({p_c:.1%})")</span>
+<span class="ln">print(f"Subida de ARPU por cliente tratado, sin control:  US$ {arpu_bruto:.2f}")</span>
+<span class="ln">print(f"Subida de ARPU atribuible a la oferta:            US$ {arpu_causal:.2f}")</span>
+<span class="ln">print(f"Parte atribuible: {arpu_causal / arpu_bruto:.0%}")</span>
+<span class="ln">print(f"Diferencia de tasas: {p_t - p_c:.1%}  (intervalo de confianza del 95 %: {bajo:.1%} a {alto:.1%})")</span>
+<span class="ln">print(f"Contribución mensual atribuible: US$ {n_t * arpu_causal * MARGEN:,.0f}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python oferta.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 oferta.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre el programa y anota las siete líneas.</span></li><li><span>Cambia <code>P_SIN_OFERTA</code> a <code>0.14</code>, el mismo valor que con oferta, y corre otra vez: la oferta no hace nada, pero el tablero sigue viendo el mismo ARPU.</span></li><li><span>Vuelve a <code>0.06</code> y cambia <code>N_CONTROL</code> a <code>60</code>. Compara el ancho del intervalo.</span></li></ol><p><b>Qué observar:</b> con la semilla 7, suben 356 de 2.400 tratados (14,8 %) y 33 de 600 del control (5,5 %). El tablero ve US$ 2,23 por cliente, pero solo US$ 1,40 son atribuibles (63 %), con un intervalo de 7,0 a 11,6 puntos y unos US$ 1.512 de contribución mensual. En el paso 2, la parte atribuible cae a un 15 % y el intervalo (de −0,9 a 5,2 puntos) incluye el cero: sin diferencia con el control, el aumento bruto no probaba nada. En el paso 3, con solo 60 clientes de control el intervalo se ensancha a más del doble. Como los datos son aleatorios, otra semilla da cifras parecidas, no idénticas.</p></div></section>
+<section><h2>Reversas, reclamos y devoluciones: el costo escondido de vender de más</h2><div class="prose"><p>El efecto causal todavía no es la ganancia. Una venta que se deshace o que genera un reclamo cuesta dinero y reputación. Hay cuatro costos que el tablero de ARPU no ve:</p><ul><li><b>Reversa</b> (<i>reversal</i>): el cliente vuelve al plan anterior a los 30 o 90 días porque no notó la diferencia o porque se le pasó el entusiasmo. En el ejemplo, el 20 % de los que subieron por la oferta.</li><li><b>Reclamo</b> (<i>complaint</i>): «no autoricé este cargo», «me dijeron que costaba menos». Un reclamo cuesta una llamada, a veces una visita y casi siempre una mala impresión.</li><li><b>Devolución</b> (<i>refund</i>): una nota de crédito por un cargo que se reconoce como indebido. Es dinero que sale y, además, una señal de que la oferta se explicó mal.</li><li><b>Baja por mala experiencia</b>: la que ya combate el guardián de la retención (capítulo 4). Un cliente al que se le vendió de más y no mejoró su servicio es un candidato a irse.</li></ul><p>Con los valores del laboratorio, el camino del ARPU bruto al margen neto queda así, por cada cliente tratado y por mes.</p></div><figure class="fig fig-comparacion" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Cascada en dólares al mes por cada cliente tratado, con los valores del laboratorio: el ARPU bruto que se ve sube 2,10; restar lo que habría pasado sin la oferta (0,90) deja el efecto atribuible de 1,20; el margen del 45 % lo reduce a 0,54; y las reversas del 20 % lo dejan en 0,43 de margen neto.">
+  <defs><marker id="a64-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="a64-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-apl"/></marker><marker id="a64-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-sis"/></marker><marker id="a64-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-enl"/></marker></defs>
+  <text x="20" y="28" class="t t-xs t-b t-m">US$ al mes por cliente tratado</text>
+  <line x1="20" y1="300" x2="740" y2="300" class="ln"/>
+  <rect x="30" y="90.0" width="84" height="210.0" rx="3" class="c-apl"/>
+  <text x="72" y="83.0" class="t t-b t-mono" text-anchor="middle">2,10</text>
+  <text x="72" y="320" class="t t-s" text-anchor="middle">ARPU bruto</text>
+  <text x="72" y="334" class="t t-s" text-anchor="middle">de tratados</text>
+  <line x1="114" y1="90.0" x2="132" y2="90.0" class="ln ln-d"/>
+  <rect x="132" y="90.0" width="84" height="90.0" rx="3" class="d-sis"/>
+  <text x="174" y="83.0" class="t t-b t-mono" text-anchor="middle">−0,90</text>
+  <text x="174" y="320" class="t t-s" text-anchor="middle">Lo que pasa</text>
+  <text x="174" y="334" class="t t-s" text-anchor="middle">sin la oferta</text>
+  <line x1="216" y1="180.0" x2="234" y2="180.0" class="ln ln-d"/>
+  <rect x="234" y="180.0" width="84" height="120.0" rx="3" class="c-apl"/>
+  <text x="276" y="173.0" class="t t-b t-mono" text-anchor="middle">1,20</text>
+  <text x="276" y="320" class="t t-s" text-anchor="middle">Efecto</text>
+  <text x="276" y="334" class="t t-s" text-anchor="middle">atribuible</text>
+  <line x1="318" y1="180.0" x2="336" y2="180.0" class="ln ln-d"/>
+  <rect x="336" y="180.0" width="84" height="66.0" rx="3" class="d-sis"/>
+  <text x="378" y="173.0" class="t t-b t-mono" text-anchor="middle">−0,66</text>
+  <text x="378" y="320" class="t t-s" text-anchor="middle">Costo</text>
+  <text x="378" y="334" class="t t-s" text-anchor="middle">variable</text>
+  <text x="378" y="348" class="t t-s" text-anchor="middle">(55 %)</text>
+  <line x1="420" y1="246.0" x2="438" y2="246.0" class="ln ln-d"/>
+  <rect x="438" y="246.0" width="84" height="54.0" rx="3" class="c-apl"/>
+  <text x="480" y="239.0" class="t t-b t-mono" text-anchor="middle">0,54</text>
+  <text x="480" y="320" class="t t-s" text-anchor="middle">Margen</text>
+  <text x="480" y="334" class="t t-s" text-anchor="middle">incremental</text>
+  <line x1="522" y1="246.0" x2="540" y2="246.0" class="ln ln-d"/>
+  <rect x="540" y="246.0" width="84" height="10.8" rx="3" class="d-sis"/>
+  <text x="582" y="239.0" class="t t-b t-mono" text-anchor="middle">−0,11</text>
+  <text x="582" y="320" class="t t-s" text-anchor="middle">Reversas</text>
+  <text x="582" y="334" class="t t-s" text-anchor="middle">(20 %)</text>
+  <line x1="624" y1="256.8" x2="642" y2="256.8" class="ln ln-d"/>
+  <rect x="642" y="256.8" width="84" height="43.2" rx="3" class="c-enl"/>
+  <text x="684" y="249.8" class="t t-b t-mono" text-anchor="middle">0,43</text>
+  <text x="684" y="320" class="t t-s" text-anchor="middle">Margen</text>
+  <text x="684" y="334" class="t t-s" text-anchor="middle">neto</text>
+  <text x="380" y="382" class="t t-s t-m" text-anchor="middle">Valores del laboratorio: 14 % de tratados y 6 % de control suben, +US$ 15 al mes, margen del 45 % y 20 % de reversas.</text>
+</svg></div><figcaption><b>De la subida bruta al margen neto.</b> Siete barras en cascada, en dólares al mes por cliente tratado. La primera, el ARPU bruto de los tratados: 2,10. Le sigue, en naranja, lo que pasa sin la oferta (0,90) y queda el efecto atribuible: 1,20. El costo variable del 55 % lo reduce a un margen incremental de 0,54. Las reversas del 20 % restan 0,11 y dejan un margen neto de 0,43. De los 2,10 que parecían, quedan 0,43 por cliente al mes.</figcaption></figure><div class="prose"><p>Para 2.400 clientes tratados son unos US$ 1.037 de margen neto al mes, frente a los US$ 5.040 de ARPU bruto que se veían en el tablero (2.400 × 2,10). La diferencia es la que separa a un agente que parece útil de uno que lo es, y por eso sus indicadores son el <b>ARPU neto de descuentos</b>, la tasa de aceptación, las reversas a 30 y 90 días, los reclamos por venta, las devoluciones y el <b>valor de vida del cliente incremental</b> (<i>CLV</i>, <i>customer lifetime value</i>), que el capítulo 12 define. La regla de servicio de este agente es la misma que la del resto: cero ofertas sin permiso y cero cambios de producto sin autorización registrada (capítulo 15).</p></div><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) de la región lanzó una campaña de mejora de plan con un descuento atractivo y la dio por exitosa porque el ARPU de los clientes tratados subió dos meses seguidos. A los cuatro meses, la mitad de los que habían aceptado había vuelto a su plan anterior y los reclamos por «cargos no reconocidos» se habían duplicado en ese grupo. Cuando por fin pusieron un grupo de control, vieron que casi la mitad de las mejoras habrían ocurrido igual, así que la campaña regalaba descuento a clientes que ya iban a subir. Cambiaron la regla: ofertas solo con señal de necesidad, sin descuento donde no hacía falta y con medición contra un control desde el primer día.</p></div><div class="ml"><b>En la práctica</b><p>Para Lucía, en la cola de Fibra Ejemplo, el agente funciona como copiloto: cuando un cliente llama por otra cosa, el agente le muestra en pantalla una sola oferta, con su motivo («consumo sostenido, enlace con holgura») y con lo que debe decir para no exagerar. Si no hay señal, no muestra nada, y esa pantalla en blanco es una buena noticia: Lucía puede dedicar la llamada a resolver lo que el cliente pidió. Un copiloto que sugiere una oferta en cada llamada se ignora en una semana.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre una campaña masiva y la siguiente mejor oferta?</summary><p>La campaña elige primero la oferta y busca a quién mandársela; la NBO mira primero la señal y la necesidad de cada cliente y busca en el catálogo qué le sirve, o se abstiene si no hay nada.</p></details><details><summary>¿Cuál es el margen incremental mensual de pasar de Hogar 200 a Hogar 500 con el 45 % del escenario del curso?</summary><p>15 × 0,45 = US$ 6,75 al mes, antes de descuentos, reversas y del costo del contacto.</p></details><details><summary>Un cliente de la OLT-NORTE-3 usa 1.200 GB al mes y tiene Hogar 200. ¿Se le ofrece Hogar 500?</summary><p>No. Tiene señal de consumo, pero el enlace de su OLT va casi al 91 % en la hora pico (p95): falta capacidad y subirle el plan empeoraría la experiencia. Se espera a que entre el segundo enlace.</p></details><details><summary>El diagnóstico de Sofía muestra un canal de Wi-Fi congestionado por los vecinos. ¿Qué hace el agente?</summary><p>No le vende Wi-Fi en malla: el problema se arregla con un ajuste de canal a distancia. La malla solo se ofrece cuando el diagnóstico confirma falta de cobertura.</p></details><details><summary>Entre 2.400 tratados suben el 14 % y entre 600 de control, el 6 %. ¿Cuánto del aumento bruto de ARPU es atribuible a la oferta?</summary><p>Un 57 %: de US$ 2,10 por cliente tratado, US$ 1,20 son de la oferta (la diferencia de 8 puntos × US$ 15) y US$ 0,90 habrían ocurrido igual.</p></details><details><summary>¿Por qué el ARPU bruto de los tratados sobrestima el valor del agente?</summary><p>Porque incluye a los clientes que habrían subido de plan sin la oferta, y no descuenta las reversas, los reclamos ni las devoluciones.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué el p95 y no el promedio para medir la saturación de un enlace?<small>Pista: busca «percentile vs average network utilization».</small></li><li>¿Qué diferencia hay entre 1000BASE-T y 100BASE-TX en el cable y en el cableado que exige cada uno?<small>Pista: busca «1000BASE-T vs 100BASE-TX cable category».</small></li><li>¿Qué es un intervalo de confianza del 95 % y por qué no significa que «hay un 95 % de probabilidad de que el valor esté dentro»?<small>Pista: busca «confidence interval interpretation».</small></li><li>¿Por qué ofrecerle a alguien algo basado en datos de salud o de creencias se considera una práctica prohibida o de alto riesgo en la protección de datos personales?<small>Pista: busca «datos sensibles protección de datos categorías especiales».</small></li><li>¿Qué diferencia hay entre un reclamo y una disputa de un cargo en una factura de telecomunicaciones?<small>Pista: busca «cargo no reconocido reclamo factura telecomunicaciones».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/sistemas-crm/19-predecir-y-recomendar.html" target="_blank" rel="noopener">Predecir y recomendar: capítulo 19 de «Sistemas CRM» <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-crm/13-campanas-y-recorridos.html" target="_blank" rel="noopener">Campañas y recorridos, con grupo de control: capítulo 13 de «Sistemas CRM» <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bss/04-catalogo-de-productos.html" target="_blank" rel="noopener">Catálogo de productos: capítulo 4 de «BSS» <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/gestion-remota-de-equipos/10-wifi-gestionado.html" target="_blank" rel="noopener">Wi-Fi gestionado: capítulo 10 de «Gestión remota de equipos» <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF620_ProductCatalog" target="_blank" rel="noopener">TMF620, Product Catalog Management API (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF679_ProductOfferingQualification" target="_blank" rel="noopener">TMF679, Product Offering Qualification API (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Uplift_modelling" target="_blank" rel="noopener">Modelado de uplift (inglés) <small>lectura</small></a><a class="vid" href="https://docs.python.org/3/library/random.html" target="_blank" rel="noopener">Python: el módulo random <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const C={
+    elena:{plan:200,gb:700,enl:55,ont:1000,wifi:'ok',mora:false,pidio:''},
+    gran:{plan:200,gb:1150,enl:55,ont:1000,wifi:'ok',mora:false,pidio:''},
+    sofia:{plan:200,gb:380,enl:55,ont:1000,wifi:'cob',mora:false,pidio:''},
+    tv:{plan:200,gb:450,enl:55,ont:1000,wifi:'ok',mora:false,pidio:'tv'},
+    ont:{plan:200,gb:1100,enl:55,ont:100,wifi:'ok',mora:false,pidio:''},
+    norte3:{plan:200,gb:1200,enl:91,ont:1000,wifi:'ok',mora:false,pidio:''},
+    marcos:{plan:500,gb:520,enl:55,ont:1000,wifi:'ok',mora:true,pidio:''}
+  };
+  const O=[
+    {id:'up',n:'Subir a Hogar 500',s:'+US$ 15 al mes',d:15},
+    {id:'malla',n:'Wi-Fi en malla',s:'+US$ 8 al mes',d:8},
+    {id:'tv',n:'TV (decodificador incluido)',s:'+US$ 12 al mes',d:12},
+    {id:'ip',n:'IP fija',s:'+US$ 10 al mes',d:10}
+  ];
+  const miles=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const money=n=>n.toFixed(2).replace('.',',');
+  function motivo(o,c,w,permiso,dias,enl){
+    if(c.mora)return 'En mora o con la cuenta suspendida: primero cobranza, no se vende (elegibilidad, capítulo 3).';
+    if(!permiso)return 'No dio permiso para ofertas comerciales: el agente no lo contacta.';
+    if(dias<30)return 'Lo contactaron hace '+dias+' días y la política pide 30: espera.';
+    if(o.id==='up'){
+      if(c.plan!==200)return 'No aplica: ya tiene Hogar 500 o más.';
+      if(c.gb<1000)return 'Sin señal: usa '+miles(c.gb)+' GB al mes, un consumo medio, no sostenido de gran consumo.';
+      if(w!=='ok')return 'La lentitud viene del Wi-Fi, no del plan: más velocidad no la arregla.';
+      if(c.ont<1000)return 'Su ONT tiene puertos de 100 Mbps y no puede entregar 500: antes hay que cambiar el equipo.';
+      if(enl>85)return 'Falta capacidad: el enlace de su OLT va al '+enl+' % en hora pico y subirle el plan lo empeora.';
+      return '';
+    }
+    if(o.id==='malla'){
+      if(w==='cob')return '';
+      if(w==='canal')return 'El diagnóstico muestra un canal congestionado: se arregla con un ajuste remoto, sin vender nada.';
+      return 'El diagnóstico no confirma un problema de cobertura Wi-Fi.';
+    }
+    if(o.id==='tv'){return c.pidio==='tv'?'':'Sin señal: no pidió TV ni mostró interés.';}
+    return 'Sin señal: nadie le preguntó ni pidió una IP fija.';
+  }
+  function setDefaults(){
+    const c=C[$('#a6a-c').value];
+    $('#a6a-w').value=c.wifi;$('#a6a-e').value=c.enl;
+  }
+  function calc(){
+    const c=C[$('#a6a-c').value],w=$('#a6a-w').value,permiso=$('#a6a-k').value==='si',dias=+$('#a6a-d').value,enl=+$('#a6a-e').value;
+    $('#a6a-dv').textContent=dias;$('#a6a-ev').textContent=enl+' %';
+    const res=O.map(o=>({o,m:motivo(o,c,w,permiso,dias,enl)}));
+    const ok=res.filter(r=>r.m==='').sort((a,b)=>b.o.d-a.o.d);
+    const top=ok.length?ok[0]:null;
+    let h='';
+    res.forEach(r=>{
+      let cls,et,txt;
+      if(r.m!==''){cls='no';et='Descartada';txt=r.m;}
+      else if(r===top){cls='ok';et='Propuesta';txt='Margen incremental: US$ '+money(r.o.d*0.45)+' al mes.';}
+      else{cls='alt';et='Elegible, pero no se propone';txt='El agente hace una sola oferta por contacto.';}
+      h+='<div class="a6a-p '+cls+'"><em>'+et+'</em><b>'+r.o.n+'</b><i>'+r.o.s+'</i><span>'+txt+'</span></div>';
+    });
+    $('#a6a-fila').innerHTML=h;
+    let o;
+    if(top)o='<span><b>Qué hace el agente:</b> propone «'+top.o.n+'» con el precio del catálogo y espera la respuesta. Si acepta, verifica que el servicio y la factura queden como se ofreció.</span><span>Margen incremental esperado: US$ '+money(top.o.d*0.45)+' al mes, antes de reversas y del costo del contacto.</span>';
+    else o='<span><b>Qué hace el agente:</b> nada. Ninguna oferta es válida hoy para este cliente, y no hacer una oferta es el resultado correcto.</span>';
+    $('#a6a-out').innerHTML=o;
+  }
+  $('#a6a-c').addEventListener('change',()=>{setDefaults();calc();});
+  ['#a6a-w','#a6a-k'].forEach(s=>$(s).addEventListener('change',calc));
+  ['#a6a-d','#a6a-e'].forEach(s=>$(s).addEventListener('input',calc));
+  setDefaults();calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const T=3000,SUBE=15,MARGEN=0.45;
+  const f1=(n,d)=>Number(n).toFixed(d===undefined?2:d).replace('.',',');
+  const miles=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  let fijo=null; // para el modo noviembre
+  function calc(){
+    const a=+$('#a6b-a').value/100,b=+$('#a6b-b').value/100,r=+$('#a6b-r').value/100;
+    let nc=+$('#a6b-n').value,nt=T-nc;
+    if(fijo){nt=fijo.nt;nc=fijo.nc;}
+    $('#a6b-av').textContent=f1(a*100,1)+' %';$('#a6b-bv').textContent=f1(b*100,1)+' %';$('#a6b-nv').textContent=miles(nc);$('#a6b-rv').textContent=(r*100)+' %';
+    const bruto=a*SUBE,ctl=b*SUBE,caus=(a-b)*SUBE;
+    const se=Math.sqrt(a*(1-a)/nt+b*(1-b)/nc),dif=a-b,lo=dif-1.96*se,hi=dif+1.96*se;
+    // barras
+    const mx=Math.max(bruto,ctl,Math.abs(caus),0.5)*1.15,base=190,esc=150/mx;
+    let h='<line x1="40" y1="'+base+'" x2="580" y2="'+base+'" class="eje"/>';
+    const bar=(x,v,cl,t1,t2)=>{const hh=Math.max(0,v)*esc;return '<rect x="'+x+'" y="'+(base-hh)+'" width="90" height="'+Math.max(hh,2)+'" rx="4" class="'+cl+'"/><text x="'+(x+45)+'" y="'+(base-hh-6)+'" text-anchor="middle" class="tv">US$ '+f1(v)+'</text><text x="'+(x+45)+'" y="'+(base+16)+'" text-anchor="middle" class="tn">'+t1+'</text><text x="'+(x+45)+'" y="'+(base+30)+'" text-anchor="middle" class="tx">'+t2+'</text>';};
+    h+=bar(70,bruto,'b-a','Tratados','ARPU que sube');
+    h+=bar(230,ctl,'b-c','Control','sube sin oferta');
+    h+=bar(390,Math.max(caus,0),'b-z','Atribuible','lo causó la oferta');
+    // intervalo de la diferencia de tasas en puntos
+    const lo2=-15,hi2=30,X=v=>40+(v*100-lo2)/(hi2-lo2)*540,y0=262;
+    h+='<line x1="40" y1="'+y0+'" x2="580" y2="'+y0+'" class="eje"/><line x1="'+X(0)+'" y1="'+(y0-16)+'" x2="'+X(0)+'" y2="'+(y0+10)+'" class="cero"/>';
+    [-15,-10,-5,0,5,10,15,20,25,30].forEach(v=>{h+='<text x="'+(40+(v-lo2)/(hi2-lo2)*540)+'" y="'+(y0+24)+'" text-anchor="middle" class="tx">'+v+'</text>';});
+    const xl=Math.max(40,Math.min(580,X(lo))),xh=Math.max(40,Math.min(580,X(hi)));
+    h+='<line x1="'+xl+'" y1="'+y0+'" x2="'+xh+'" y2="'+y0+'" class="ci"/><circle cx="'+Math.max(40,Math.min(580,X(dif)))+'" cy="'+y0+'" r="6" class="pt"/>';
+    h+='<text x="8" y="'+(y0-22)+'" class="tx">diferencia de tasas, en puntos (intervalo del 95 %)</text>';
+    $('#a6b-svg').innerHTML=h;
+    const atrib=bruto>0?caus/bruto:0,subenAtrib=Math.max(0,dif)*nt,quedan=subenAtrib*(1-r);
+    const arpuMes=quedan*SUBE,margen=arpuMes*MARGEN;
+    const sig=lo>0?'ok':'warn';
+    $('#a6b-out').innerHTML=
+      '<span class="big">Sin control, el tablero ve +US$ '+f1(bruto)+' por cliente tratado; con control, solo +US$ '+f1(Math.max(caus,0))+' son de la oferta ('+f1(Math.max(atrib,0)*100,0)+' %).</span>'+
+      '<span>Diferencia de tasas: '+f1(dif*100,1)+' puntos, con intervalo del 95 % de '+f1(lo*100,1)+' a '+f1(hi*100,1)+'. '+(lo>0?'<b class="ok">El intervalo no incluye el cero: se distingue del azar.</b>':'<b class="warn">El intervalo incluye el cero: con estos datos no se distingue del azar.</b>')+'</span>'+
+      '<span>Clientes que subieron por la oferta: unos '+miles(subenAtrib)+' de '+miles(nt)+' tratados; tras las reversas ('+f1(r*100,0)+' %) se quedan '+miles(quedan)+'.</span>'+
+      '<span>Aumento de ARPU mensual atribuible: US$ '+miles(arpuMes)+'; margen incremental del '+f1(MARGEN*100,0)+' %: US$ '+miles(margen)+' al mes.</span>';
+  }
+  ['#a6b-a','#a6b-b','#a6b-n','#a6b-r'].forEach(s=>$(s).addEventListener('input',()=>{fijo=null;calc();}));
+  $('#a6b-igual').addEventListener('click',()=>{fijo=null;$('#a6b-b').value=$('#a6b-a').value;calc();});
+  $('#a6b-nov').addEventListener('click',()=>{$('#a6b-a').value=13.5;$('#a6b-b').value=5.5;fijo={nt:74,nc:18};calc();});
+  $('#a6b-rst').addEventListener('click',()=>{fijo=null;$('#a6b-a').value=14;$('#a6b-b').value=6;$('#a6b-n').value=600;$('#a6b-r').value=20;calc();});
+  calc();
+})();
+</script>
+</body>
+</html>

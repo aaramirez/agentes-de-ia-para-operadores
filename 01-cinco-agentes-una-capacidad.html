@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinco agentes, una capacidad · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cinco-agentes-una-capacidad">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 17</span><h1>De cinco bots sueltos a un portafolio de agentes</h1><p class="lede">Un operador pierde dinero en cinco lugares muy concretos. Este capítulo los recorre uno por uno, presenta el agente que ataca cada fuga, explica por qué los cinco se construyen sobre una sola plataforma y dice qué decisiones le pide Fibra Ejemplo a su comité.</p><p class="descargas"><a href="01-cinco-agentes-una-capacidad.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Es lunes, ocho y media de la mañana, y en la sala del comité de Fibra Ejemplo hay una sola diapositiva proyectada. Ciro Bermúdez, el gerente comercial, la lee en voz alta: el mes pasado se dieron de baja unos 1.500 clientes de los 100.000 que tiene el operador. «Y un tercio de esos se fue por algo que teníamos arreglo», dice: un cable que tardó en repararse, una factura que nadie explicó.</p><p>Fernando, el gerente de tecnología, abre su carpeta. «Tengo cinco propuestas, de cinco áreas, de cinco proveedores distintos. Un robot de retención, uno de ventas, uno de ofertas, uno de pedidos y uno de facturación. Cada uno pide su propio acceso al <b>CRM</b> (<i>Customer Relationship Management</i>, el sistema donde viven los clientes y sus casos), su propio acceso a la facturación y su propio presupuesto.» Silvana Ocampo, la arquitecta de sistemas, ya está dibujando en la pizarra cinco cajas con quince flechas que salen hacia los mismos tres sistemas. Se detiene y pregunta: «¿Cuál de los cinco va a decirle al cliente la verdad cuando los otros cuatro le digan algo distinto?».</p><p>Esa pregunta es el hilo de este curso. Un agente de inteligencia artificial puede ayudar a un operador a crecer, pero solo si se construye como una <b>capacidad compartida</b> y no como cinco juguetes sueltos, y solo si alguien puede demostrar, con números, que el dinero que dice mover es de verdad suyo. Este primer capítulo presenta el programa completo: las cinco fugas, los cinco agentes, la regla que los gobierna, la plataforma que comparten y las decisiones que se le piden al comité. Los demás capítulos entran en cada pieza.</p></div></section>
+<section><h2>Las cinco fugas del crecimiento</h2><div class="prose"><p>Un operador de fibra gana dinero mientras un cliente paga su factura cada mes. Casi todo su crecimiento se decide en cinco lugares del camino del cliente, y en cada uno hay una <b>fuga</b> (<i>leak</i>): un punto donde el dinero se escapa sin que nadie lo decida.</p></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 520" role="img" aria-label="Camino del cliente de Fibra Ejemplo en siete etapas: consulta, cobertura y oferta, pedido aceptado, instalación y activación, primera factura, cliente mes a mes y baja. Debajo, cinco barras marcan dónde se escapa el dinero: ventas que no se instalan, entre la consulta y el pedido, atendidas por el agente de ventas con el caso de Clara Vargas; pedidos atascados, entre el pedido y la primera factura, con el agente de activaciones y la casa 238; ingresos no cobrados, entre la activación y la factura, con el agente de ingresos y los casos de Diego Fuentes y Nora Vidal; mejoras no ofrecidas, durante la vida del cliente, con el agente de oferta y el caso de Sofía; y bajas evitables, entre la vida del cliente y la baja, con el agente de retención y los casos de Rosa Aguirre y Héctor Salinas">
+  <defs>
+    <marker id="a11-fl" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+
+  
+  <g class="t t-b" text-anchor="middle">
+    <rect x="11" y="16" width="118" height="62" rx="10" class="caja"/><text x="70" y="42">1 · Consulta</text><text x="70" y="60" style="font-size:12px" class="t-s t-m">web o llamada</text>
+    <rect x="139" y="16" width="118" height="62" rx="10" class="caja"/><text x="198" y="42">2 · Cobertura</text><text x="198" y="60" style="font-size:12px" class="t-s t-m">y cotización</text>
+    <rect x="267" y="16" width="118" height="62" rx="10" class="caja"/><text x="326" y="42">3 · Pedido</text><text x="326" y="60" style="font-size:12px" class="t-s t-m">aceptado</text>
+    <rect x="395" y="16" width="118" height="62" rx="10" class="caja"/><text x="454" y="42">4 · Instalación</text><text x="454" y="60" style="font-size:12px" class="t-s t-m">y activación</text>
+    <rect x="523" y="16" width="118" height="62" rx="10" class="caja"/><text x="582" y="42">5 · Primera</text><text x="582" y="60" style="font-size:12px" class="t-s t-m">factura</text>
+    <rect x="651" y="16" width="118" height="62" rx="10" class="c-apl"/><text x="710" y="42">6 · Cliente</text><text x="710" y="60" style="font-size:12px" class="t-s">mes a mes</text>
+    <rect x="779" y="16" width="118" height="62" rx="10" class="caja"/><text x="838" y="42">7 · Baja</text><text x="838" y="60" style="font-size:12px" class="t-s t-m">se va</text>
+  </g>
+  <g class="ln" style="stroke-width:2">
+    <path d="M129 47h8" marker-end="url(#a11-fl)"/><path d="M257 47h8" marker-end="url(#a11-fl)"/><path d="M385 47h8" marker-end="url(#a11-fl)"/><path d="M513 47h8" marker-end="url(#a11-fl)"/><path d="M641 47h8" marker-end="url(#a11-fl)"/><path d="M769 47h8" marker-end="url(#a11-fl)"/>
+  </g>
+
+  
+  <rect x="11" y="110" width="374" height="26" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+  <text x="26" y="128" class="t t-b" style="fill:var(--warm)">②</text>
+  <text x="400" y="121" class="t t-b">Ventas que no se instalan</text>
+  <text x="400" y="138" style="font-size:12px" class="t t-s t-m">agente-ventas · caso: Clara Vargas, Los Robles</text>
+
+  
+  <rect x="267" y="174" width="374" height="26" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+  <text x="282" y="192" class="t t-b" style="fill:var(--warm)">④</text>
+  <text x="256" y="185" text-anchor="end" class="t t-b">Pedidos atascados</text>
+  <text x="256" y="202" text-anchor="end" style="font-size:12px" class="t t-s t-m">agente-activaciones · la casa 238</text>
+
+  
+  <rect x="523" y="238" width="246" height="26" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+  <text x="538" y="256" class="t t-b" style="fill:var(--warm)">⑤</text>
+  <text x="512" y="249" text-anchor="end" class="t t-b">Ingresos no cobrados</text>
+  <text x="512" y="266" text-anchor="end" style="font-size:12px" class="t t-s t-m">agente-ingresos · Diego Fuentes y Nora Vidal</text>
+
+  
+  <rect x="651" y="302" width="118" height="26" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+  <text x="666" y="320" class="t t-b" style="fill:var(--warm)">③</text>
+  <text x="640" y="313" text-anchor="end" class="t t-b">Mejoras no ofrecidas</text>
+  <text x="640" y="330" text-anchor="end" style="font-size:12px" class="t t-s t-m">agente-oferta · Sofía y «Sube a 500»</text>
+
+  
+  <rect x="651" y="366" width="246" height="26" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+  <text x="666" y="384" class="t t-b" style="fill:var(--warm)">①</text>
+  <text x="640" y="377" text-anchor="end" class="t t-b">Bajas evitables</text>
+  <text x="640" y="394" text-anchor="end" style="font-size:12px" class="t t-s t-m">agente-retencion · Rosa Aguirre y Héctor Salinas</text>
+
+  
+  <g class="ln ln-d" style="stroke-width:1;opacity:.5">
+    <path d="M11 80v30M385 80v30M267 80v94M641 80v94M523 80v158M769 80v158M651 80v222M651 328v38M897 80v286"/>
+  </g>
+
+  
+  <rect x="11" y="430" width="886" height="70" rx="10" class="caja"/>
+  <text x="26" y="454" class="t t-b">Cómo leerla</text>
+  <text x="26" y="474" style="font-size:12px" class="t t-s">Cada barra naranja cubre las etapas donde el dinero se escapa. Los números son los de la tabla del capítulo, no el orden del camino.</text>
+  <text x="26" y="491" style="font-size:12px" class="t t-s t-m">Las fugas 2 y 4 se tocan en la etapa 3: una venta puede perderse antes del pedido o después de aceptado.</text>
+</svg></div><figcaption><b>El camino del cliente y las cinco fugas.</b> Arriba, de izquierda a derecha, las siete etapas de la vida de un cliente de Fibra Ejemplo: desde que consulta hasta que se da de baja. Debajo, cada barra naranja marca el tramo donde se escapa el dinero y dice cuál es la fuga, qué agente la ataca y qué caso de Fibra Ejemplo la ilustra. Las barras se solapan en algunas etapas a propósito: la venta que se atasca después del pedido pertenece a dos fugas distintas según el momento en que se pierde.</figcaption></figure><div class="prose"><p><b>Fuga 1: bajas evitables.</b> Un cliente se da de baja por algo que se podía resolver. Rosa Aguirre, de la casa 266, tenía el plan Hogar 200 desde febrero. En agosto recibió una oferta de la competencia y se fue. Nadie en Fibra Ejemplo la vio venir: cuando el sistema registró su baja, ya era tarde. Un agente que hubiera mirado su historial a tiempo habría tenido semanas para preguntarse por qué. Del <b>churn</b> (<i>customer churn</i>, la tasa de clientes que se dan de baja) de Fibra Ejemplo, <b>1,5 % mensual</b>, el equipo calcula que un tercio es <b>evitable</b>: problemas de servicio o de factura, no una mudanza ni un cambio de ciudad.</p><p><b>Fuga 2: ventas que no se instalan.</b> Clara Vargas vive en Los Robles, un barrio al que Fibra Ejemplo todavía no llegó. Consultó por la web, alguien le dijo «lo vemos» y su nombre quedó en una lista de espera, la <code>LE-0089</code>. Una consulta mal respondida, una cotización sin seguimiento o una visita que nadie agenda: cada venta que no termina en una instalación es dinero que se perdió antes de empezar a facturar.</p><p><b>Fuga 3: mejoras que nadie ofrece a tiempo.</b> Sofía tiene el Wi-Fi flojo en el cuarto del fondo. Su plan alcanza, pero el equipo de la casa no. Un Wi-Fi en malla, de US$8 al mes, resolvería su problema, y nadie se lo ofrece. Elena, la primera clienta de Las Acacias, tenía un plan de 200 megas antes de la campaña de noviembre y su familia ya usaba más; la campaña «Sube a 500» le llegó, pero a una lista de 92 clientes entre muchos más que podían necesitarla.</p><p><b>Fuga 4: pedidos atascados.</b> En la casa 238 de Las Acacias, la tarea de alta de la <b>ONT</b> (<i>Optical Network Terminal</i>, el equipo de fibra que está dentro de la casa) murió en la mitad del camino dentro del gestor de la <b>OLT</b> (<i>Optical Line Terminal</i>, el equipo de la central al que llegan las fibras de un barrio). La venta se había hecho, el pedido <code>PC-49238</code> estaba aceptado y la orden de servicio <code>OS-95238</code> seguía abierta, sin primera factura. Nadie la miraba, porque en cada sistema, por separado, «no había error».</p><p><b>Fuga 5: servicios que se prestan sin cobrarse.</b> Diego Fuentes, cliente 48221 de la casa 221, navega todos los días y nunca recibe una factura: el servicio está activo, pero el contrato nunca llegó a facturación. Nora Vidal, cliente 48203 de la casa 203, vive el error contrario: la dieron de baja en la red y la siguen facturando: ya pagó dos facturas de US$45 que no debía. Las dos son fugas: una a favor del cliente (Diego navega sin pagar) y otra en contra de la clienta (a Nora le cobran de más), y las dos cuestan dinero y confianza.</p><p>La tabla resume el recorrido. Úsala como mapa para el resto del curso.</p><div class="tbl"><table><thead><tr><th>Fuga</th><th>Caso de Fibra Ejemplo</th><th>Agente que la ataca</th><th>Capítulo</th></tr></thead><tbody><tr><td>1. Bajas evitables</td><td>Rosa Aguirre y Héctor Salinas</td><td><code>agente-retencion</code></td><td>4</td></tr><tr><td>2. Ventas que no se instalan</td><td>Clara Vargas, de Los Robles</td><td><code>agente-ventas</code></td><td>5</td></tr><tr><td>3. Mejoras no ofrecidas</td><td>Sofía y la campaña «Sube a 500»</td><td><code>agente-oferta</code></td><td>6</td></tr><tr><td>4. Pedidos atascados</td><td>La casa 238 de Las Acacias</td><td><code>agente-activaciones</code></td><td>7</td></tr><tr><td>5. Ingresos no cobrados</td><td>Diego Fuentes y Nora Vidal</td><td><code>agente-ingresos</code></td><td>8</td></tr></tbody></table></div><p>Antes de seguir, mueve las fugas en el laboratorio. Verás cuántos casos hay en cada una, cuánto vale cada caso y qué parte podría mover un agente.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mapa de fugas</h3></div><p class="hint">Elige una fuga de Fibra Ejemplo y mira en qué tramo del camino del cliente se escapa el dinero. Después cambia cuántos casos hay al mes y qué porcentaje logra mover el agente, y mira cuánto vale ese movimiento en contribución. Los números de las fugas 2 a 5 son supuestos del laboratorio, no mediciones: ponles los tuyos.</p><style>
+[id="01-lab-1"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="01-lab-1"] svg .a11-et{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="01-lab-1"] svg .a11-et.on{fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.5}
+[id="01-lab-1"] svg .a11-n{fill:var(--ink);font-size:12px;font-weight:700}
+[id="01-lab-1"] svg .a11-s{fill:var(--muted);font-size:11px}
+[id="01-lab-1"] svg .a11-fuga{fill:var(--warm);opacity:.85}
+[id="01-lab-1"] svg .a11-ft{fill:var(--warm);font-size:12px;font-weight:700}
+[id="01-lab-1"] svg .a11-mov{fill:var(--good)}
+[id="01-lab-1"] svg .a11-tx{fill:var(--muted);font-size:11px}
+[id="01-lab-1"] svg .a11-eje{stroke:var(--line);stroke-width:1}
+</style>
+<div class="opciones">
+  <label>Fuga
+    <select id="a11-fuga">
+      <option value="0">1 · Bajas evitables</option>
+      <option value="1">2 · Ventas que no se instalan</option>
+      <option value="2">3 · Mejoras no ofrecidas</option>
+      <option value="3">4 · Pedidos atascados</option>
+      <option value="4">5 · Ingresos no cobrados</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl"><span id="a11-cl">Casos al mes</span> <output id="a11-cv">500</output><input type="range" id="a11-c" min="0" max="1500" step="10" value="500" aria-label="Casos de esa fuga al mes"></label>
+  <label class="ctl">Parte que mueve el agente <output id="a11-pv">30 %</output><input type="range" id="a11-p" min="0" max="100" step="5" value="30" aria-label="Porcentaje de los casos que el agente logra mover"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="a11-svg" viewBox="0 0 700 270" role="img" aria-label="Camino del cliente en siete etapas con la fuga elegida resaltada y una barra que compara los casos totales con los que el agente logra mover"></svg></div>
+<div class="readout texto" id="a11-out" aria-live="polite"></div>
+<p class="hint">Valores fijos: ARPU de US$42 al mes, margen de contribución del 45 % y seis meses de permanencia, los mismos del capítulo 2. Solo la fuga 1 usa un dato de Fibra Ejemplo (1.500 bajas al mes, un tercio evitable); las otras cuatro son supuestos para jugar.</p></div></section>
+<section><h2>Qué es un agente de IA y en qué se diferencia de un chatbot y de una campaña</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en tres formas de llegar a un cliente. La <b>campaña</b> es un volante que se reparte en todo el barrio: el mismo papel para todos, sin saber quién lo lee. El <b>chatbot</b> es el mostrador de informes: alguien pregunta, él responde lo que está en su cuaderno y, si la pregunta se sale del cuaderno, llama a una persona. El <b>agente</b> es un empleado nuevo y muy buen lector: le dan un objetivo («que este cliente no se vaya por un problema que podemos arreglar»), una carpeta con la historia del cliente, un teléfono para consultar a los sistemas de la empresa y un reglamento que dice hasta dónde puede llegar. Mira el caso, piensa qué conviene hacer, consulta lo que haga falta y propone una acción; si la acción pasa el reglamento, se ejecuta.</p></div><div class="prose"><p>Un <b>agente de IA</b> (<i>AI agent</i>, agente de inteligencia artificial) es un programa que usa un <b>modelo de lenguaje</b> (<i>large language model</i>, LLM: un modelo entrenado con muchísimo texto que sabe leer, resumir y redactar) para cumplir un objetivo en varios pasos. A diferencia de un programa de siempre, que sigue un guion fijo, el agente decide en cada paso qué hacer a continuación. Tiene cuatro piezas:</p><ol class="steps"><li><span><b>Un objetivo</b> concreto y medible: bajar las bajas evitables, no «ser útil».</span></li><li><span><b>Contexto</b>: lo que sabe del caso (tickets, cortes, facturas, ofertas anteriores) armado para esta tarea y no más.</span></li><li><span><b>Herramientas</b> (<i>tools</i>): funciones con las que consulta o pide acciones a los sistemas de la empresa, como «dame las facturas de este cliente» o «agenda una visita».</span></li><li><span><b>Un ciclo con freno</b>: mirar, pensar, usar una herramienta, mirar el resultado y repetir, hasta cumplir el objetivo o toparse con un límite. El límite lo ponen las reglas y las personas, no el modelo.</span></li></ol></div><figure class="fig fig-comparacion" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 920 470" role="img" aria-label="Tabla comparativa de campaña, chatbot y agente en cinco preguntas. Quién empieza: la campaña la empieza el operador sobre una lista; el chatbot, el cliente con una pregunta; el agente, un evento como una intención de baja o un pedido atascado. Qué sabe del cliente: la campaña, solo su segmento; el chatbot, lo que escribe y unas preguntas frecuentes; el agente, el contexto del caso armado según la tarea. Qué hace: la campaña manda el mismo mensaje; el chatbot responde y deriva; el agente consulta, recomienda y con permiso pide acciones. Dónde se detiene: la campaña al enviar; el chatbot cuando sale del guion; el agente en el límite de su permiso. Cómo se juzga: la campaña por aperturas y clics; el chatbot por consultas resueltas; el agente por el resultado frente a un grupo de control">
+  
+  <rect x="150" y="10" width="240" height="44" rx="10" class="caja"/><text x="270" y="30" text-anchor="middle" class="t t-b">Campaña</text><text x="270" y="46" text-anchor="middle" style="font-size:12px" class="t t-s t-m">el volante del barrio</text>
+  <rect x="402" y="10" width="240" height="44" rx="10" class="caja"/><text x="522" y="30" text-anchor="middle" class="t t-b">Chatbot</text><text x="522" y="46" text-anchor="middle" style="font-size:12px" class="t t-s t-m">el mostrador de informes</text>
+  <rect x="654" y="10" width="256" height="44" rx="10" class="c-apl"/><text x="782" y="30" text-anchor="middle" class="t t-b">Agente</text><text x="782" y="46" text-anchor="middle" style="font-size:12px" class="t t-s">el empleado con carpeta y reglamento</text>
+
+  
+  <g class="t t-b">
+    <text x="12" y="98">¿Quién empieza?</text>
+    <text x="12" y="172">¿Qué sabe del cliente?</text>
+    <text x="12" y="246">¿Qué hace?</text>
+    <text x="12" y="320">¿Dónde se detiene?</text>
+    <text x="12" y="394">¿Cómo se juzga?</text>
+  </g>
+  <g class="ln" style="stroke-width:1;opacity:.5">
+    <path d="M10 66H910M10 140H910M10 214H910M10 288H910M10 362H910M10 436H910"/>
+  </g>
+
+  <g class="t" text-anchor="start">
+    <text x="156" y="92">El operador,</text><text x="156" y="110">sobre una lista</text>
+    <text x="408" y="92">El cliente,</text><text x="408" y="110">con una pregunta</text>
+    <text x="660" y="92">Un evento: intención de</text><text x="660" y="110">baja, pedido atascado</text>
+
+    <text x="156" y="166">Solo su segmento</text><text x="156" y="184">(igual para todos)</text>
+    <text x="408" y="166">Lo que escribe y unas</text><text x="408" y="184">preguntas frecuentes</text>
+    <text x="660" y="166">El contexto del caso, armado</text><text x="660" y="184">para la tarea y no más</text>
+
+    <text x="156" y="240">Manda el mismo</text><text x="156" y="258">mensaje a todos</text>
+    <text x="408" y="240">Responde con su guion</text><text x="408" y="258">y deriva lo demás</text>
+    <text x="660" y="240">Consulta, recomienda y, con</text><text x="660" y="258">permiso, pide acciones</text>
+
+    <text x="156" y="314">Al enviar el mensaje</text>
+    <text x="408" y="314">Cuando el cliente se sale</text><text x="408" y="332">del guion: pasa a una persona</text>
+    <text x="660" y="314">En el límite de su permiso,</text><text x="660" y="332">con una persona que decide</text>
+
+    <text x="156" y="388">Aperturas, clics,</text><text x="156" y="406">respuestas</text>
+    <text x="408" y="388">Consultas resueltas</text><text x="408" y="406">sin una persona</text>
+    <text x="660" y="388">El resultado frente a un</text><text x="660" y="406">grupo de control</text>
+  </g>
+  <text x="460" y="460" text-anchor="middle" style="font-size:12px" class="t t-s t-m">Las tres tienen su lugar: el agente no reemplaza a la campaña ni al chatbot, los usa.</text>
+</svg></div><figcaption><b>Campaña, chatbot y agente, cinco preguntas.</b> Tres columnas, una por forma de llegar al cliente, y cinco filas con las preguntas que las distinguen: quién empieza, qué sabe del cliente, qué hace, dónde se detiene y cómo se juzga. La campaña mueve a todos igual; el chatbot responde y deriva; el agente arma el contexto del caso, recomienda y pide acciones dentro de un permiso, y es la única de las tres que se juzga por un resultado contra un grupo de control (clientes parecidos que no lo reciben). Las tres tienen su lugar: el agente no reemplaza a la campaña ni al chatbot, los usa.</figcaption></figure><div class="prose"><p>En Fibra Ejemplo conviven las tres. La campaña «Sube a 500» manda un mensaje a 92 clientes con Hogar 200. El chatbot de atención contesta «¿hasta cuándo puedo pagar mi factura?». El agente de retención, en cambio, empieza cuando alguien dice «quiero darme de baja»: junta el historial de ese cliente, mira si hubo una falla en su cuadra, propone arreglarla o compensarla (con una visita técnica si hace falta) y, solo si no hay un problema con arreglo, estudia con el reglamento qué descuento está permitido.</p><p>Dos precisiones para no sobrevender. Primero, un agente no es una persona: puede equivocarse, y por eso todo el diseño del curso parte de la idea de que <b>el agente propone y alguien más decide</b>. Segundo, este curso no enseña a construir un agente desde adentro; eso lo hacen «Cómo construir un arnés» (el armazón de herramientas, permisos y ciclo que rodea al modelo) y «Frameworks de agentes». Aquí interesa lo que un agente significa para el negocio. Si lo que necesitas es el chatbot de atención, está en «Cómo construir chatbots empresariales»: <a href="https://aaramirez.github.io/chatbots-empresariales/temario.html" target="_blank" rel="noopener">chatbots</a>, <a href="https://aaramirez.github.io/arneses/temario.html" target="_blank" rel="noopener">arneses</a> y <a href="https://aaramirez.github.io/frameworks-de-agentes/temario.html" target="_blank" rel="noopener">frameworks</a>.</p></div></section>
+<section><h2>El portafolio: cinco agentes, cinco misiones</h2><div class="prose"><p>El portafolio de Fibra Ejemplo tiene cinco agentes, uno por fuga. El plan del programa los nombró primero en inglés; aquí se dicen una vez bilingües y, de ahí en adelante, con su nombre en español y su identificador técnico, que es el que aparece en los sistemas.</p><div class="tbl"><table><thead><tr><th>Agente (identificador)</th><th>Nombre original</th><th>Misión en una frase</th><th>Qué mueve</th></tr></thead><tbody><tr><td><b>Guardián de la retención</b> (<code>agente-retencion</code>)</td><td><i>Retention Guardian</i></td><td>Atender la intención de baja, encontrar la causa y proponer la acción permitida, sin regalar descuentos.</td><td>Margen de los clientes que se quedan</td></tr><tr><td><b>Cerrador de ventas de fibra</b> (<code>agente-ventas</code>)</td><td><i>Fiber Sales Closer</i></td><td>Llevar a un interesado desde la consulta de cobertura hasta una alta instalada, activada y facturable.</td><td>Altas netas</td></tr><tr><td><b>Siguiente mejor oferta</b> (<code>agente-oferta</code>)</td><td><i>Next Best Offer</i>, NBO</td><td>Detectar cuándo un cliente necesita más velocidad o un servicio adicional y ofrecérselo.</td><td>Ingreso y margen por cliente (<b>ARPU</b>, <i>Average Revenue Per User</i>, ingreso medio por usuario)</td></tr><tr><td><b>Recuperación de activaciones</b> (<code>agente-activaciones</code>)</td><td><i>Activation Recovery</i></td><td>Vigilar los pedidos entre la venta y la primera factura y destrabarlos o escalarlos.</td><td>Pedidos que llegan a facturar</td></tr><tr><td><b>Aseguramiento de ingresos</b> (<code>agente-ingresos</code>)</td><td><i>Revenue Assurance</i></td><td>Comparar contrato, servicio activo y factura, clasificar las diferencias y proponer correcciones.</td><td>Ingreso legítimo cobrado</td></tr></tbody></table></div><p>Los dos primeros son los que arrancan. Retención y venta pegan directamente en el dinero y dependen de menos sistemas del lado de la red; por eso van en el <b>producto mínimo viable</b> (<i>MVP</i>, <i>minimum viable product</i>), el primer tramo de 90 días con alcance recortado a lo esencial para probar la idea. Los otros tres entran entre los meses 4 y 12, y el de activaciones espera a que alguien documente los estados, los dueños y los eventos de los pedidos: sin eso no hay nada que vigilar.</p><p>Cada agente tiene su capítulo: retención en el 4, ventas en el 5, siguiente mejor oferta en el 6, activaciones en el 7 y aseguramiento de ingresos en el 8. Para trabajar, los cinco comparten un mismo mapa de sistemas del operador, que el curso «Arquitectura de los sistemas de un telco» dibuja completo: el <b>CRM</b>, donde viven los contactos y los casos; el <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio), donde viven los precios, los pedidos y las facturas; y el <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte de operaciones), donde viven el inventario de la red y las órdenes técnicas. Los tres tienen su curso: <a href="https://aaramirez.github.io/sistemas-crm/temario.html" target="_blank" rel="noopener">CRM</a>, <a href="https://aaramirez.github.io/bss/temario.html" target="_blank" rel="noopener">BSS</a> y <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS</a>. Este curso los usa, no los explica.</p></div></section>
+<section><h2>La regla de oro: la IA interpreta; las reglas y los sistemas validan y ejecutan</h2><div class="prose"><p>Si hay una sola idea que debe quedar de este capítulo es esta: <b>un modelo de lenguaje es muy bueno entendiendo una situación y mediocre cuidando un precio</b>. Por eso el programa le reparte el trabajo así.</p><ul><li><b>La IA interpreta, recomienda y coordina.</b> Lee el caso, entiende qué le pasa al cliente, ordena la información, propone qué hacer y pide a las herramientas lo que necesita.</li><li><b>Las reglas validan.</b> Un <b>motor de reglas</b> (<i>rules engine</i>) revisa de forma determinista, es decir, siempre igual para la misma entrada, si lo propuesto está permitido: si el cliente es elegible, si el descuento cabe en el tope, si tiene consentimiento para que se le contacte.</li><li><b>Los sistemas de registro ejecutan y confirman.</b> Un <b>sistema de registro</b> (<i>system of record</i>) es el sistema que es dueño oficial de un dato: el catálogo manda en el precio, el CRM en el cliente, el BSS en el pedido y la factura, el OSS en el inventario y la cobertura. Cuando una acción se ejecuta, se ejecuta <i>allí</i>, y después se vuelve a preguntarle a ese sistema si de verdad quedó hecha.</li></ul></div><figure class="fig fig-flujo" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 920 446" role="img" aria-label="La regla de oro en seis etapas. Etapa 1, el evento despierta al agente. Etapa 2, la IA interpreta el caso. Etapa 3, la IA recomienda una acción. Etapa 4, las reglas validan si está permitida. Etapa 5, la herramienta ejecuta en el sistema de registro. Etapa 6, se confirma consultándolo de nuevo. Debajo, el caso de Héctor Salinas: dice que se da de baja; la IA entiende que la causa es la falla del lunes, caso CS-20455; recomienda disculparse, dar el tiempo estimado y programar una verificación a las 24 horas, sin visita; las reglas dicen que nada de eso es un descuento; el sistema de campo da el tiempo estimado, la agenda reserva la verificación y la confirma">
+  <defs>
+    <marker id="a13-fl" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+
+  
+  <rect x="146" y="10" width="318" height="26" rx="6" class="c-apl" style="fill-opacity:.5"/><text x="305" y="28" text-anchor="middle" style="font-size:11px" class="t t-xs t-b k-apl">LA IA INTERPRETA Y RECOMIENDA</text>
+  <rect x="476" y="10" width="146" height="26" rx="6" class="c-tra" style="fill-opacity:.5"/><text x="549" y="28" text-anchor="middle" style="font-size:11px" class="t t-xs t-b k-tra">LAS REGLAS VALIDAN</text>
+  <rect x="634" y="10" width="276" height="26" rx="6" class="d-sis" style="fill-opacity:.5"/><text x="772" y="28" text-anchor="middle" style="font-size:11px" class="t t-xs t-b k-sis">EL SISTEMA EJECUTA Y CONFIRMA</text>
+
+  
+  <rect x="10" y="48" width="126" height="86" rx="10" class="caja"/><text x="73" y="72" text-anchor="middle" class="t t-b">① Evento</text><text x="73" y="92" text-anchor="middle" style="font-size:12px" class="t t-s">Algo despierta</text><text x="73" y="108" text-anchor="middle" style="font-size:12px" class="t t-s">al agente</text>
+  <rect x="146" y="48" width="150" height="86" rx="10" class="c-apl"/><text x="221" y="72" text-anchor="middle" class="t t-b">② Interpreta</text><text x="221" y="92" text-anchor="middle" style="font-size:12px" class="t t-s">Lee el caso y</text><text x="221" y="108" text-anchor="middle" style="font-size:12px" class="t t-s">entiende la causa</text>
+  <rect x="314" y="48" width="150" height="86" rx="10" class="c-apl"/><text x="389" y="72" text-anchor="middle" class="t t-b">③ Recomienda</text><text x="389" y="92" text-anchor="middle" style="font-size:12px" class="t t-s">Propone la acción</text><text x="389" y="108" text-anchor="middle" style="font-size:12px" class="t t-s">que más conviene</text>
+  <rect x="476" y="48" width="146" height="86" rx="10" class="c-tra"/><text x="549" y="72" text-anchor="middle" class="t t-b">④ Valida</text><text x="549" y="92" text-anchor="middle" style="font-size:12px" class="t t-s">¿Está permitida?</text><text x="549" y="108" text-anchor="middle" style="font-size:12px" class="t t-s">Siempre igual</text>
+  <rect x="634" y="48" width="132" height="86" rx="10" class="d-sis"/><text x="700" y="72" text-anchor="middle" class="t t-b">⑤ Ejecuta</text><text x="700" y="92" text-anchor="middle" style="font-size:12px" class="t t-s">Herramienta y</text><text x="700" y="108" text-anchor="middle" style="font-size:12px" class="t t-s">sistema de registro</text>
+  <rect x="778" y="48" width="132" height="86" rx="10" class="d-sis"/><text x="844" y="72" text-anchor="middle" class="t t-b">⑥ Confirma</text><text x="844" y="92" text-anchor="middle" style="font-size:12px" class="t t-s">Vuelve a consultar</text><text x="844" y="108" text-anchor="middle" style="font-size:12px" class="t t-s">la fuente</text>
+  <g class="ln" style="stroke-width:2"><path d="M136 91h8" marker-end="url(#a13-fl)"/><path d="M296 91h16" marker-end="url(#a13-fl)"/><path d="M464 91h10" marker-end="url(#a13-fl)"/><path d="M622 91h10" marker-end="url(#a13-fl)"/><path d="M766 91h10" marker-end="url(#a13-fl)"/></g>
+
+  
+  <text x="10" y="178" style="font-size:11px" class="t t-xs t-b t-m">EL CASO DE HÉCTOR SALINAS, CASA 118</text>
+  <g class="ln ln-d" style="stroke-width:1.2;opacity:.6"><path d="M73 134v50M221 134v50M389 134v50M549 134v50M700 134v50M844 134v50"/></g>
+  <rect x="10" y="190" width="126" height="150" rx="10" class="caja"/>
+  <text x="20" y="214" style="font-size:13px" class="t t-s t-b">Lunes, 9:00</text>
+  <text x="20" y="234" style="font-size:13px" class="t t-s">«Me quedé sin</text><text x="20" y="250" style="font-size:13px" class="t t-s">Internet. Quiero</text><text x="20" y="266" style="font-size:13px" class="t t-s">darme de baja»</text>
+  <rect x="146" y="190" width="150" height="150" rx="10" class="caja"/>
+  <text x="156" y="214" style="font-size:13px" class="t t-s t-b">Lee el historial</text>
+  <text x="156" y="234" style="font-size:13px" class="t t-s">Hay un caso masivo,</text><text x="156" y="250" style="font-size:13px" class="t t-s t-mono">CS-20455</text><text x="156" y="266" style="font-size:13px" class="t t-s">en su manzana: la</text><text x="156" y="282" style="font-size:13px" class="t t-s">causa es la falla,</text><text x="156" y="298" style="font-size:13px" class="t t-s">no el precio</text>
+  <rect x="314" y="190" width="150" height="150" rx="10" class="caja"/>
+  <text x="324" y="214" style="font-size:13px" class="t t-s t-b">Propone</text>
+  <text x="324" y="234" style="font-size:13px" class="t t-s">Disculparse, dar el</text><text x="324" y="250" style="font-size:13px" class="t t-s">tiempo estimado y</text><text x="324" y="266" style="font-size:13px" class="t t-s">verificar el servicio</text><text x="324" y="282" style="font-size:13px" class="t t-s">a las 24 h</text>
+  <rect x="476" y="190" width="146" height="150" rx="10" class="caja"/>
+  <text x="486" y="214" style="font-size:13px" class="t t-s t-b">Revisa</text>
+  <text x="486" y="234" style="font-size:13px" class="t t-s">Nada de esto es</text><text x="486" y="250" style="font-size:13px" class="t t-s">un descuento: está</text><text x="486" y="266" style="font-size:13px" class="t t-s">permitido.</text><text x="486" y="290" style="font-size:13px" class="t t-s">No se habla de</text><text x="486" y="306" style="font-size:13px" class="t t-s">descuento</text>
+  <rect x="634" y="190" width="132" height="150" rx="10" class="caja"/>
+  <text x="644" y="214" style="font-size:13px" class="t t-s t-b">Agenda</text>
+  <text x="644" y="234" style="font-size:13px" class="t t-s">Campo da el</text><text x="644" y="250" style="font-size:13px" class="t t-s">tiempo estimado</text><text x="644" y="266" style="font-size:13px" class="t t-s">y la agenda</text><text x="644" y="282" style="font-size:13px" class="t t-s">reserva la</text><text x="644" y="298" style="font-size:13px" class="t t-s">verificación</text>
+  <rect x="778" y="190" width="132" height="150" rx="10" class="caja"/>
+  <text x="788" y="214" style="font-size:13px" class="t t-s t-b">Hora confirmada</text>
+  <text x="788" y="234" style="font-size:13px" class="t t-s">La hora sale de</text><text x="788" y="250" style="font-size:13px" class="t t-s">la agenda, no</text><text x="788" y="266" style="font-size:13px" class="t t-s">del modelo. El</text><text x="788" y="282" style="font-size:13px" class="t t-s">agente se la dice</text><text x="788" y="298" style="font-size:13px" class="t t-s">a Héctor</text>
+
+  <rect x="10" y="360" width="900" height="70" rx="10" class="caja"/>
+  <text x="26" y="384" class="t t-b">Qué mirar</text>
+  <text x="26" y="404" style="font-size:12px" class="t t-s">La IA aparece solo en las etapas 2 y 3. Todo lo que cambia el mundo real (el pedido, el precio, la fecha) pasa antes por una regla</text>
+  <text x="26" y="420" style="font-size:12px" class="t t-s">y termina confirmado por el sistema que es dueño del dato.</text>
+</svg></div><figcaption><b>La regla de oro, paso por paso.</b> De izquierda a derecha, las seis etapas por las que pasa una acción: el evento que despierta al agente, dos etapas de la IA (interpretar y recomendar), la validación de las reglas, la ejecución de la herramienta en el sistema de registro y la confirmación final. Abajo, el caso de Héctor Salinas recorre las mismas seis etapas: de «quiero darme de baja» a una verificación del servicio confirmada en la agenda. La IA aparece solo en las etapas 2 y 3; todo lo que cambia el mundo real pasa antes por una regla y termina confirmado por un sistema.</figcaption></figure><div class="prose"><p>El ejemplo de Héctor Salinas, el de la casa 118, muestra la regla en acción. Un lunes se quedó sin Internet por un cable de distribución cortado y, a las 9:00, llamó para decir que se daba de baja. El agente de retención lee el historial: hay un caso masivo abierto, <code>CS-20455</code>, que afecta a su manzana. Interpreta: la causa de la queja es la falla, no el precio. Recomienda: disculparse, informar el tiempo estimado de reparación, programar una verificación del servicio 24 horas después de que vuelva y, ya restablecido, compensar la interrupción con un crédito. No hace falta visita: la cuadrilla empalma el cable en la calle. Las reglas validan: nada de eso es un descuento ni cuesta margen más allá del crédito, que calcula el BSS. El sistema de campo entrega el tiempo estimado, la agenda reserva la verificación y devuelve la hora, y el agente se la dice a Héctor. En ningún paso el modelo tocó un precio ni inventó una hora: el tiempo salió del sistema de campo y la hora de la verificación, de la agenda.</p><p>Lo mismo vale al revés. Si el modelo propone un 40 % de descuento por 12 meses, las reglas lo rechazan, porque la política de retención de Fibra Ejemplo permite hasta un 20 % por seis meses. El rechazo no depende de que el modelo «entienda» la política: es una comparación de números. Pruébalo tú.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un agente que propone y una regla que dice que no</h3></div><p>Vas a ejecutar un programa muy corto de Python (la versión 3.9 o posterior; si no la tienes, se descarga gratis en python.org) en el que un «agente» de juguete propone una acción para dos clientes y un validador de reglas decide si pasa. No usa claves, internet ni nada que instalar. Guarda el código con el nombre <code>regla_de_oro.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># regla_de_oro.py</span>
+<span class="ln"># La IA propone; las reglas validan; el sistema de registro ejecuta.</span>
+<span class="ln">POLITICA = {"descuento_maximo": 0.20, "meses_maximos": 6}</span>
+<span class="ln">CATALOGO = {"hogar-500": 45.00}  # el precio sale del catálogo, nunca del modelo</span>
+<span class="ln"></span>
+<span class="ln">def agente_propone(cliente):</span>
+<span class="ln">    """Hace el papel del modelo de lenguaje: interpreta y recomienda. Puede equivocarse."""</span>
+<span class="ln">    if cliente["causa"] == "cable cortado":</span>
+<span class="ln">        return {"accion": "verificar_y_compensar"}</span>
+<span class="ln">    return {"accion": "descuento", "porcentaje": 0.40, "meses": 12}</span>
+<span class="ln"></span>
+<span class="ln">def reglas_validan(propuesta):</span>
+<span class="ln">    """Determinista: la misma entrada da siempre la misma respuesta."""</span>
+<span class="ln">    if propuesta["accion"] != "descuento":</span>
+<span class="ln">        return True, "no es un descuento"</span>
+<span class="ln">    if propuesta["porcentaje"] &gt; POLITICA["descuento_maximo"]:</span>
+<span class="ln">        return False, "descuento por encima del tope de la política"</span>
+<span class="ln">    if propuesta["meses"] &gt; POLITICA["meses_maximos"]:</span>
+<span class="ln">        return False, "más meses de los permitidos"</span>
+<span class="ln">    return True, "dentro de la política"</span>
+<span class="ln"></span>
+<span class="ln">def ejecutar(cliente, propuesta):</span>
+<span class="ln">    """Aquí hablaría el sistema de registro (BSS, agenda). En el juguete, solo imprime."""</span>
+<span class="ln">    if propuesta["accion"] == "descuento":</span>
+<span class="ln">        mensual = CATALOGO["hogar-500"] * propuesta["porcentaje"]</span>
+<span class="ln">        return "BSS: descuento de US$%.2f al mes durante %d meses" % (mensual, propuesta["meses"])</span>
+<span class="ln">    return "Agenda: verificación del servicio a las 24 h confirmada; el BSS calcula el crédito"</span>
+<span class="ln"></span>
+<span class="ln">for cliente in [{"nombre": "Héctor Salinas", "causa": "cable cortado"},</span>
+<span class="ln">                {"nombre": "Rosa Aguirre", "causa": "oferta de la competencia"}]:</span>
+<span class="ln">    propuesta = agente_propone(cliente)</span>
+<span class="ln">    ok, motivo = reglas_validan(propuesta)</span>
+<span class="ln">    print(cliente["nombre"], "| propone:", propuesta)</span>
+<span class="ln">    print("   reglas:", "PASA" if ok else "RECHAZA", "-", motivo)</span>
+<span class="ln">    print("   resultado:", ejecutar(cliente, propuesta) if ok else "se escala a la supervisora (Mónica)")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python regla_de_oro.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 regla_de_oro.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ejecuta el programa y lee las dos líneas de cada cliente.</span></li><li><span>Cambia en <code>agente_propone</code> el <code>0.40</code> por <code>0.15</code> y los <code>12</code> por <code>6</code>, y vuelve a ejecutar.</span></li><li><span>Agrega una regla nueva: que un descuento solo pase si el cliente no tiene una falla de servicio abierta. Decide tú de dónde saldría ese dato.</span></li></ol><p><b>Qué observar:</b> con la primera propuesta de Rosa, la regla dice RECHAZA aunque el «modelo» haya sonado muy seguro; con la corrección pasa, y el importe del descuento sale del catálogo, no del modelo. Fíjate en que cambiar la política (el diccionario del principio) no obliga a tocar al agente: las reglas son una pieza aparte. Si en el paso 3 no sabes de dónde sacar el dato de la falla, ya descubriste por qué el capítulo 9 habla de sistemas de registro.</p></div><div class="prose"><p>La regla de oro tiene una consecuencia práctica que verás en cada capítulo: <b>cuando un agente falla, casi siempre falla en la parte de interpretar, y casi nunca en la de ejecutar</b>, porque lo segundo está bloqueado por las reglas. Esa es la gracia del diseño. Un agente que se equivoca en cuál es la causa de la queja es un mal día; un agente que se equivoca en el precio que cobra es un incidente.</p></div></section>
+<section><h2>Administrar resultados, no actividades</h2><div class="prose"><p>La primera pregunta que hace un gerente cuando oye hablar de agentes es: «¿cuántos mensajes manda?». Es la pregunta equivocada. Un agente que manda diez mil mensajes y un agente que manda cien pueden valer exactamente lo mismo, o el segundo valer mucho más. Lo que se mide es lo que cambió gracias a él.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un vendedor de seguros cuyo jefe solo cuenta cuántas llamadas hace. Dentro de un mes, hará muchas llamadas. Otro vendedor, cuyo jefe cuenta pólizas vigentes después de un año, hará menos llamadas, pero las que haga las hará a la persona correcta. La cantidad de actividad es fácil de medir y por eso es peligrosa: se parece a un resultado y no lo es.</p></div><div class="prose"><p>Para cada fuga hay una <b>actividad</b> que se cuenta fácil y un <b>resultado</b> que importa:</p><div class="tbl"><table><thead><tr><th>Agente</th><th>Actividad (no prueba nada)</th><th>Resultado (lo que se administra)</th></tr></thead><tbody><tr><td>Retención</td><td>Casos atendidos, descuentos ofrecidos</td><td>Margen de los clientes que se quedaron, frente a quienes no recibieron al agente</td></tr><tr><td>Ventas</td><td>Cotizaciones enviadas, chats cerrados</td><td>Altas instaladas, activadas y facturando a los 30 y 90 días</td></tr><tr><td>Siguiente mejor oferta</td><td>Ofertas mostradas, aceptación</td><td>Margen causado, descontadas las reversas, frente al grupo de control</td></tr><tr><td>Activaciones</td><td>Alertas generadas, reintentos</td><td>Pedidos que llegan a la primera factura y días ganados</td></tr><tr><td>Ingresos</td><td>Diferencias detectadas</td><td>Dinero cobrado y confirmado, sin falsos positivos</td></tr></tbody></table></div><p>Hay una razón más profunda para desconfiar de la actividad: muchas de esas acciones habrían ocurrido igual. Si a un cliente que ya pensaba quedarse se le manda un descuento, el cliente se queda... y el descuento fue un costo, no un logro. Si a los cien mil clientes se les manda «Sube a 500», algunos habrían subido solos. La única manera de saber qué fue causado por el agente y qué habría pasado igual es <b>compararlo con un grupo parecido que no lo recibió</b>: un <b>grupo de control</b> (<i>control group</i>). Cómo se arma, cómo se mide y cuántos clientes hacen falta es tema del capítulo 13; aquí basta con retener la regla: <b>un agente sin grupo de control es una opinión, no un resultado.</b></p><p>El capítulo 2 pone los resultados en un árbol y fija las fórmulas con que Finanzas los cuenta. Mientras tanto, esta es la frase de trabajo del programa: <b>un agente vale por el margen que mueve, no por los mensajes que manda.</b></p></div></section>
+<section><h2>Por qué una plataforma compartida y no cinco arquitecturas</h2><div class="prose"><p>Volvamos a la pizarra de Silvana. Cinco agentes, cada uno construido de punta a punta por su propio equipo, necesitan, cada uno, las mismas cinco cosas:</p><ol class="steps"><li><span><b>Identidad</b>: saber quién es el cliente, quién es el empleado que lo atiende y qué agente actúa, para que cada acción quede a nombre de alguien.</span></li><li><span><b>Contexto</b>: reunir el historial del cliente de forma ordenada, solo con lo que la tarea necesita.</span></li><li><span><b>Herramientas</b>: las funciones que consultan o piden acciones al CRM, al BSS y al OSS, con su validación y su registro.</span></li><li><span><b>Políticas</b>: las reglas de elegibilidad, topes de descuento, consentimiento y permisos.</span></li><li><span><b>Evaluación</b>: las pruebas previas, la vigilancia en producción y la medición de resultados.</span></li></ol><p>Si cada agente trae las suyas, el operador paga cinco veces la identidad, cinco veces las integraciones con los mismos tres sistemas, cinco veces las revisiones de seguridad y cinco veces la evaluación. Peor: lo que cinco equipos construyen por separado no se parece. Cada bot tendrá su propia idea de qué es «un cliente», su propia versión de la política de descuentos y su propio registro. Un mismo cliente puede recibir, el mismo día, una oferta de retención con 20 % de descuento y una oferta de mejora de plan al precio de lista. Nadie se enteró, porque no se hablan.</p><p>La alternativa es construir esas cinco piezas <b>una sola vez</b>, como una plataforma, y que los cinco agentes sean capas finas encima: su misión, su flujo y sus casos difíciles. Sumar el sexto agente cuesta lo que cuesta su misión, no una arquitectura nueva.</p></div><figure class="fig fig-arquitectura" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 920 470" role="img" aria-label="Dos modelos. A la izquierda, cinco bots sueltos: cada uno de los cinco agentes se conecta por su cuenta al CRM, al BSS y al OSS, con quince conexiones cruzadas, cada una con su identidad y su política. A la derecha, una plataforma: los cinco agentes pasan por una sola plataforma con identidad, contexto, herramientas, políticas y evaluación, que se conecta una vez con el CRM, el BSS y el OSS, con tres conexiones">
+  <defs>
+    <marker id="a14-fl" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+
+  
+  <rect x="6" y="6" width="440" height="458" rx="12" class="d-inet" style="fill-opacity:.3"/>
+  <text x="22" y="30" style="font-size:11px" class="t t-xs t-b k-inet">A · CINCO BOTS SUELTOS: 15 CONEXIONES</text>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="20" y="50" width="130" height="54" rx="8" class="c-apl"/><text x="85" y="72">Retención</text><text x="85" y="92" style="font-size:12px" class="t-s">sus 5 piezas</text>
+    <rect x="20" y="130" width="130" height="54" rx="8" class="c-apl"/><text x="85" y="152">Ventas</text><text x="85" y="172" style="font-size:12px" class="t-s">sus 5 piezas</text>
+    <rect x="20" y="210" width="130" height="54" rx="8" class="c-apl"/><text x="85" y="232">Oferta</text><text x="85" y="252" style="font-size:12px" class="t-s">sus 5 piezas</text>
+    <rect x="20" y="290" width="130" height="54" rx="8" class="c-apl"/><text x="85" y="312">Activaciones</text><text x="85" y="332" style="font-size:12px" class="t-s">sus 5 piezas</text>
+    <rect x="20" y="370" width="130" height="54" rx="8" class="c-apl"/><text x="85" y="392">Ingresos</text><text x="85" y="412" style="font-size:12px" class="t-s">sus 5 piezas</text>
+    <rect x="340" y="80" width="96" height="60" rx="8" class="d-sis"/><text x="388" y="116">CRM</text>
+    <rect x="340" y="208" width="96" height="60" rx="8" class="d-sis"/><text x="388" y="244">BSS</text>
+    <rect x="340" y="336" width="96" height="60" rx="8" class="d-sis"/><text x="388" y="372">OSS</text>
+  </g>
+  <g class="ln" style="stroke-width:1.4;opacity:.75">
+    <path d="M150 77L340 100M150 77L340 238M150 77L340 366"/>
+    <path d="M150 157L340 106M150 157L340 242M150 157L340 370"/>
+    <path d="M150 237L340 112M150 237L340 246M150 237L340 374"/>
+    <path d="M150 317L340 118M150 317L340 250M150 317L340 378"/>
+    <path d="M150 397L340 124M150 397L340 254M150 397L340 382"/>
+  </g>
+  <text x="226" y="448" text-anchor="middle" style="font-size:12px" class="t t-s t-m">Cinco identidades, cinco políticas, quince revisiones</text>
+
+  
+  <rect x="466" y="6" width="448" height="458" rx="12" class="d-oper" style="fill-opacity:.3"/>
+  <text x="482" y="30" style="font-size:11px" class="t t-xs t-b k-oper">B · UNA PLATAFORMA: 3 CONEXIONES</text>
+  <g class="t t-b" text-anchor="middle">
+    <rect x="480" y="50" width="120" height="54" rx="8" class="c-apl"/><text x="540" y="72">Retención</text><text x="540" y="92" style="font-size:12px" class="t-s">solo su misión</text>
+    <rect x="480" y="130" width="120" height="54" rx="8" class="c-apl"/><text x="540" y="152">Ventas</text><text x="540" y="172" style="font-size:12px" class="t-s">solo su misión</text>
+    <rect x="480" y="210" width="120" height="54" rx="8" class="c-apl"/><text x="540" y="232">Oferta</text><text x="540" y="252" style="font-size:12px" class="t-s">solo su misión</text>
+    <rect x="480" y="290" width="120" height="54" rx="8" class="c-apl"/><text x="540" y="312">Activaciones</text><text x="540" y="332" style="font-size:12px" class="t-s">solo su misión</text>
+    <rect x="480" y="370" width="120" height="54" rx="8" class="c-apl"/><text x="540" y="392">Ingresos</text><text x="540" y="412" style="font-size:12px" class="t-s">solo su misión</text>
+    <rect x="650" y="50" width="120" height="374" rx="10" class="c-tra"/>
+    <text x="710" y="84">Plataforma</text>
+    <text x="710" y="140" style="font-size:12px" class="t-s">identidad</text>
+    <text x="710" y="190" style="font-size:12px" class="t-s">contexto</text>
+    <text x="710" y="240" style="font-size:12px" class="t-s">herramientas</text>
+    <text x="710" y="290" style="font-size:12px" class="t-s">políticas</text>
+    <text x="710" y="340" style="font-size:12px" class="t-s">evaluación</text>
+    <text x="710" y="396" style="font-size:11px" class="t-xs t-m">UNA SOLA VEZ</text>
+    <rect x="820" y="80" width="84" height="60" rx="8" class="d-sis"/><text x="862" y="116">CRM</text>
+    <rect x="820" y="208" width="84" height="60" rx="8" class="d-sis"/><text x="862" y="244">BSS</text>
+    <rect x="820" y="336" width="84" height="60" rx="8" class="d-sis"/><text x="862" y="372">OSS</text>
+  </g>
+  <g class="ln" style="stroke-width:1.6">
+    <path d="M600 77H648" marker-end="url(#a14-fl)"/><path d="M600 157H648" marker-end="url(#a14-fl)"/><path d="M600 237H648" marker-end="url(#a14-fl)"/><path d="M600 317H648" marker-end="url(#a14-fl)"/><path d="M600 397H648" marker-end="url(#a14-fl)"/>
+    <path d="M770 110H818" marker-end="url(#a14-fl)"/><path d="M770 238H818" marker-end="url(#a14-fl)"/><path d="M770 366H818" marker-end="url(#a14-fl)"/>
+  </g>
+  <text x="690" y="448" text-anchor="middle" style="font-size:12px" class="t t-s t-m">Una identidad, una política, una revisión por sistema</text>
+</svg></div><figcaption><b>Cinco bots sueltos frente a una plataforma.</b> A la izquierda, cada agente se conecta por su cuenta al CRM, al BSS y al OSS: son quince conexiones, cada una con su propia identidad, su propia política y su propia revisión. A la derecha, los cinco agentes pasan por una sola plataforma (identidad, contexto, herramientas, políticas y evaluación) que hace las tres conexiones una vez. Lo que cambia es cuántas cosas hay que construir, vigilar y auditar, no los agentes en sí.</figcaption></figure><div class="prose"><p>La plataforma interna de IA de un operador es un tema grande, y tiene su propio curso: <a href="https://aaramirez.github.io/plataforma-agentica-empresarial/" target="_blank" rel="noopener">Plataforma agéntica empresarial</a> describe las puertas de acceso a los modelos y a las herramientas y los niveles de autonomía. En este curso se usa como una caja con lo común y se mira por dentro solo lo que cada agente necesita: el capítulo 9 dibuja los planos, el 10 explica cómo un agente toca el CRM, el BSS y el OSS, y el 11 cómo se arma el contexto y cómo se coordinan varios agentes sin que se pisen.</p><p>Mueve los números del laboratorio: suma agentes y mira cuánto crece cada modelo.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cinco bots o una plataforma</h3></div><p class="hint">Elige cuántos agentes vas a construir y con cuántos sistemas se conectan. Mira cuántas piezas hay que construir, cuántas integraciones y cuántos permisos hay que vigilar en cada modelo. Con un agente casi no hay diferencia; con cinco, sí.</p><style>
+[id="01-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="01-lab-2"] svg .a12-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="01-lab-2"] svg .a12-s{fill:var(--muted);font-size:11px}
+[id="01-lab-2"] svg .a12-bots{fill:var(--warm)}
+[id="01-lab-2"] svg .a12-plat{fill:var(--good)}
+[id="01-lab-2"] svg .a12-v{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="01-lab-2"] svg .a12-eje{stroke:var(--line);stroke-width:1}
+</style>
+<div class="ctls">
+  <label class="ctl">Agentes que se construyen <output id="a12-nv">5</output><input type="range" id="a12-n" min="1" max="5" step="1" value="5" aria-label="Número de agentes"></label>
+  <label class="ctl">Sistemas con los que se conectan <output id="a12-sv">3</output><input type="range" id="a12-s" min="1" max="8" step="1" value="3" aria-label="Número de sistemas del operador con los que se conectan los agentes"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="a12-svg" viewBox="0 0 640 300" role="img" aria-label="Barras comparando cinco bots sueltos con una plataforma en piezas por construir, integraciones, credenciales y versiones de la política de descuentos"></svg></div>
+<div class="readout texto" id="a12-out" aria-live="polite"></div>
+<p class="hint">Es un conteo, no un presupuesto. «Piezas» son identidad, contexto, herramientas, políticas y evaluación, más la misión de cada agente. En dólares, el capítulo 16 pone los costos reales del programa.</p></div><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta la casa) de la región dejó que varias áreas probaran por separado un robot de atención, uno de ventas y uno de cobranza, cada uno de un proveedor distinto. Con los meses, cada uno funcionaba bien solo. Pero tenían versiones distintas del mismo cliente, cada robot con su propia cuenta de servicio y su permiso de lectura sobre la facturación, y listas de descuentos que ya no coincidían. El día que un cliente recibió dos ofertas contradictorias en la misma tarde, el operador tardó días en descubrir qué robot la había mandado y con qué regla. Después de eso, juntó los robots en una sola plataforma de identidad, herramientas y políticas, y mantuvo a los equipos como dueños de sus flujos. No cambió el modelo de lenguaje: cambió dónde vivía lo común.</p></div></section>
+<section><h2>Las decisiones que Fibra Ejemplo pide a su comité</h2><div class="prose"><p>Con el panorama completo, Fernando y Silvana le piden al comité cuatro decisiones. Son las mismas que cualquier operador tendría que tomar.</p><p><b>Primera: qué agentes primero.</b> Retención y ventas, en un MVP de 90 días. Los otros tres vienen después, cuando haya resultados y los pedidos tengan estados y dueños documentados. El curso usa, como supuestos de planificación (no son cotizaciones), US$180.000 para el MVP, unos US$600.000 para todo el programa en doce meses y alrededor de US$25.000 al mes de operación una vez escalado; el capítulo 16 los desarma.</p><p><b>Segunda: un dueño por resultado.</b> Un resultado sin dueño no se administra. Ciro Bermúdez, el gerente comercial, es el dueño de los ingresos del programa. Fernando es el responsable técnico. Irene, de seguridad, es la responsable del riesgo: permisos, amenazas y límites. Victoria Solís, la analista de datos comerciales, arma los modelos y los experimentos. Nicolás Mena, administrador del CRM, conecta los agentes con el CRM. Silvana dibuja la arquitectura y escribe las decisiones de diseño. Mariana Lozano, jefa de marketing, cuida el consentimiento y las campañas. Y las cuentas las aprueba la gerencia de finanzas, que fija cómo se cuenta cada beneficio.</p><p><b>Tercera: un grupo de control por agente.</b> Antes de encender un agente se decide quiénes quedan sin él. Sin eso, nadie puede decir en tres meses si el programa vale lo que cuesta.</p><p><b>Cuarta: la ampliación se gana.</b> Un agente pasa de recomendar a ejecutar, o se suma el siguiente, solo si hay beneficio económico atribuible y ningún incidente crítico de seguridad ni de contrato.</p></div><figure class="fig fig-esquema" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 470" role="img" aria-label="Los doce meses de Fibra Ejemplo en tres tramos. Meses 1 a 3: retención y ventas en el producto mínimo viable, primero recomendando y después con acciones supervisadas. Meses 4 a 6: escalan retención y ventas y se diseña la siguiente mejor oferta. Meses 7 a 12: entran recuperación de activaciones y aseguramiento de ingresos. El grupo de control corre desde el primer día en cada agente. Debajo, las cuatro decisiones del comité: qué agentes primero, un dueño por resultado, un grupo de control por agente y ampliar solo con evidencia">
+  <defs>
+    <marker id="a15-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+
+  
+  <g style="font-size:12px" class="t t-s t-m" text-anchor="middle">
+    <text x="201" y="22">1</text><text x="264" y="22">2</text><text x="326" y="22">3</text><text x="389" y="22">4</text><text x="451" y="22">5</text><text x="514" y="22">6</text>
+    <text x="576" y="22">7</text><text x="639" y="22">8</text><text x="701" y="22">9</text><text x="764" y="22">10</text><text x="826" y="22">11</text><text x="889" y="22">12</text>
+  </g>
+  <text x="12" y="22" style="font-size:11px" class="t t-xs t-b t-m">MES</text>
+  <g class="ln" style="stroke-width:1;opacity:.5"><path d="M170 30V300M357.5 30V300M545 30V300M920 30V300" class="ln-d"/></g>
+  <rect x="170" y="28" width="187" height="4" class="c-apl"/><rect x="357" y="28" width="188" height="4" class="c-tra"/><rect x="545" y="28" width="375" height="4" class="d-sis"/>
+  <g style="font-size:11px" class="t t-xs t-b" text-anchor="middle">
+    <text x="264" y="46" class="k-apl">MVP DE 90 DÍAS</text><text x="451" y="46" class="k-tra">ESCALAR Y SUMAR</text><text x="732" y="46" class="k-sis">LOS OTROS DOS AGENTES</text>
+  </g>
+
+  
+  <g class="t t-b">
+    <text x="12" y="82">Retención</text><text x="12" y="132">Ventas</text><text x="12" y="182">Siguiente mejor oferta</text><text x="12" y="232">Activaciones</text><text x="12" y="282">Ingresos</text>
+  </g>
+  <rect x="170" y="62" width="187" height="30" rx="6" class="c-apl"/><text x="263" y="82" text-anchor="middle" style="font-size:12px" class="t t-s">recomienda, luego supervisa</text>
+  <rect x="357" y="62" width="563" height="30" rx="6" class="c-apl" style="fill-opacity:.55"/><text x="638" y="82" text-anchor="middle" style="font-size:12px" class="t t-s">escala y se mide contra el control</text>
+  <rect x="170" y="112" width="187" height="30" rx="6" class="c-apl"/><text x="263" y="132" text-anchor="middle" style="font-size:12px" class="t t-s">guiada, luego supervisada</text>
+  <rect x="357" y="112" width="563" height="30" rx="6" class="c-apl" style="fill-opacity:.55"/><text x="638" y="132" text-anchor="middle" style="font-size:12px" class="t t-s">escala y se mide contra el control</text>
+  <rect x="357" y="162" width="188" height="30" rx="6" class="c-tra"/><text x="451" y="182" text-anchor="middle" style="font-size:12px" class="t t-s">se diseña y se enciende</text>
+  <rect x="545" y="162" width="375" height="30" rx="6" class="c-tra" style="fill-opacity:.55"/><text x="732" y="182" text-anchor="middle" style="font-size:12px" class="t t-s">opera con grupo de control</text>
+  <rect x="545" y="212" width="375" height="30" rx="6" class="d-sis"/><text x="732" y="232" text-anchor="middle" style="font-size:12px" class="t t-s">primero documentar estados; luego solo lectura</text>
+  <rect x="545" y="262" width="375" height="30" rx="6" class="d-sis"/><text x="732" y="282" text-anchor="middle" style="font-size:12px" class="t t-s">hallazgos que aprueba Finanzas</text>
+
+  
+  <text x="12" y="330" style="font-size:11px" class="t t-xs t-b t-m">LAS CUATRO DECISIONES DEL COMITÉ</text>
+  <g class="t t-b">
+    <rect x="12" y="342" width="214" height="112" rx="10" class="caja"/><text x="24" y="366">① Qué agentes primero</text>
+    <rect x="238" y="342" width="214" height="112" rx="10" class="caja"/><text x="250" y="366">② Un dueño por resultado</text>
+    <rect x="464" y="342" width="214" height="112" rx="10" class="caja"/><text x="476" y="366">③ Un grupo de control</text>
+    <rect x="690" y="342" width="218" height="112" rx="10" class="caja"/><text x="702" y="366">④ Ampliar con evidencia</text>
+  </g>
+  <g style="font-size:12px" class="t t-s">
+    <text x="24" y="390">Retención y ventas en el</text><text x="24" y="406">MVP; los otros tres,</text><text x="24" y="422">cuando los estados de los</text><text x="24" y="438">pedidos tengan dueño</text>
+    <text x="250" y="390">Ciro, los ingresos; Fernando,</text><text x="250" y="406">la técnica; Irene, el riesgo.</text><text x="250" y="422">Finanzas aprueba cómo se</text><text x="250" y="438">cuenta cada beneficio</text>
+    <text x="476" y="390">Se decide quién queda sin</text><text x="476" y="406">el agente antes de</text><text x="476" y="422">encenderlo, en cada uno</text><text x="476" y="438">de los cinco</text>
+    <text x="702" y="390">Beneficio económico</text><text x="702" y="406">atribuible y ningún</text><text x="702" y="422">incidente crítico de</text><text x="702" y="438">seguridad ni de contrato</text>
+  </g>
+</svg></div><figcaption><b>El año de Fibra Ejemplo en tres tramos.</b> De izquierda a derecha, los doce meses. En los meses 1 a 3 solo trabajan retención y ventas, primero en modo de recomendación y después con acciones supervisadas, con su grupo de control desde el primer día. En los meses 4 a 6 se escalan esos dos y se diseña la siguiente mejor oferta. En los meses 7 a 12 entran activaciones e ingresos. Debajo, las cuatro decisiones del comité, atadas al momento en que se toman. La figura es un esquema por trimestres: el plan quincena por quincena está en el capítulo 17.</figcaption></figure><div class="prose"><p>Quién es quién, en una tabla que conviene guardar:</p><div class="tbl"><table><thead><tr><th>Persona</th><th>Papel en el programa</th></tr></thead><tbody><tr><td>Ciro Bermúdez</td><td>Gerente comercial; dueño de los ingresos del programa</td></tr><tr><td>Victoria Solís</td><td>Analista de datos comerciales; modelos de churn y uplift, experimentos</td></tr><tr><td>Nicolás Mena</td><td>Administrador del CRM; conecta los agentes con contratos de herramienta</td></tr><tr><td>Silvana Ocampo</td><td>Arquitecta de sistemas; la arquitectura de referencia y las decisiones de diseño</td></tr><tr><td>Fernando</td><td>Gerente de tecnología; responsable técnico del programa</td></tr><tr><td>Irene</td><td>Seguridad; responsable de riesgo, permisos y amenazas</td></tr><tr><td>Lucía</td><td>Agente de la cola de Fibra Ejemplo en Contacto Uno; primera en usar los agentes como <b>copiloto</b> (<i>copilot</i>: el agente prepara y la persona decide)</td></tr><tr><td>Mónica</td><td>Supervisora de esa cola; aprueba las excepciones de retención</td></tr><tr><td>Mariana Lozano</td><td>Jefa de marketing; consentimiento y campañas</td></tr><tr><td>La gerencia de finanzas</td><td>Aprueba la metodología de atribución</td></tr></tbody></table></div></div><div class="ml"><b>En la práctica</b><p>Cada área tiene algo que hacer con este capítulo. <b>Ventas y retención</b>: elegir un resultado, no una actividad, para el primer agente que van a usar. <b>Atención</b>: los agentes aparecen primero como copiloto, a la vista de quien atiende; Lucía los usa antes de que nadie los deje hablar solos con un cliente. <b>Finanzas</b>: acordar desde el principio cómo se cuenta cada beneficio, porque después de repartirlos será tarde (el capítulo 2). <b>Sistemas y red</b>: ver cuáles de sus sistemas serán fuente de verdad para cada dato. <b>Marketing</b>: confirmar quién tiene consentimiento para ser contactado por qué canal. Y todos: preguntar, ante cada propuesta de agente, «¿con qué grupo de control lo vamos a comparar?».</p></div><div class="prose"><p>El curso sigue así. El capítulo 2 pone cada fuga en un árbol de contribución económica y fija las fórmulas. El capítulo 3 explica cómo se decide qué ofrecerle a cada cliente. Los capítulos 4 a 8 recorren los cinco agentes. Los capítulos 9 a 11 abren la plataforma, el 12 y el 13 explican los datos y la medición, el 14 y el 15 el gobierno y la operación, y el 16 y el 17 el costo y la hoja de ruta. Si falta el mapa de los sistemas del operador, está en <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/temario.html" target="_blank" rel="noopener">Arquitectura de los sistemas de un telco</a>, y el viaje completo de la fibra a Internet, en <a href="https://aaramirez.github.io/telco/" target="_blank" rel="noopener">Cómo funciona un telco</a>.</p><p>La idea con la que termina este capítulo es la que justifica todo el programa: <b>una capacidad empresarial de agentes, reutilizable, en lugar de cinco bots que no se hablan.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las cinco fugas del crecimiento de un operador y qué agente ataca cada una?</summary><p>Bajas evitables (guardián de la retención), ventas que no se instalan (cerrador de ventas), mejoras no ofrecidas (siguiente mejor oferta), pedidos atascados (recuperación de activaciones) e ingresos no cobrados (aseguramiento de ingresos).</p></details><details><summary>¿En qué se diferencia un agente de un chatbot y de una campaña?</summary><p>La campaña manda el mismo mensaje a una lista; el chatbot responde preguntas con un guion y deriva lo que se sale de él; el agente arma el contexto de un caso, decide el siguiente paso, usa herramientas y pide acciones dentro de un permiso, y se juzga por un resultado contra un grupo de control.</p></details><details><summary>Un agente propone un 40 % de descuento por 12 meses y la política permite hasta 20 % por seis meses. ¿Quién lo detiene y por qué no depende del modelo?</summary><p>Lo detiene el motor de reglas, que compara números y siempre da la misma respuesta para la misma entrada. No depende del modelo porque la regla no «entiende» nada: valida. Por eso el modelo propone y las reglas deciden si se puede.</p></details><details><summary>¿Qué es un sistema de registro y por qué se vuelve a consultar después de ejecutar una acción?</summary><p>Es el sistema que es dueño oficial de un dato (el catálogo del precio, el CRM del cliente, el BSS de la factura, el OSS de la cobertura). Se vuelve a consultar porque un mensaje de «hecho» no basta: el estado final se confirma en la fuente.</p></details><details><summary>Un agente manda 10.000 mensajes y 800 clientes responden. ¿Qué falta para saber si valió la pena?</summary><p>Saber cuántos de esos 800 habrían respondido igual sin el mensaje, comparando con un grupo de control, y el margen que dejó la respuesta después de descuentos y costos.</p></details><details><summary>¿Qué se gana con una plataforma compartida respecto de cinco bots independientes?</summary><p>Se construyen una sola vez la identidad, el contexto, las herramientas, las políticas y la evaluación: hay menos integraciones y permisos que vigilar, una sola versión del cliente y de la política, y sumar un agente cuesta solo su misión.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué un modelo de lenguaje a veces inventa respuestas que suenan seguras y qué se hace para reducirlo?<small>Pista: busca «alucinaciones de los modelos de lenguaje».</small></li><li>¿Qué ejemplos públicos hay de operadores de telecomunicaciones que usen agentes de IA en atención o ventas, y qué resultados reportan?<small>Pista: busca «telecom operator AI agent case study».</small></li><li>¿Qué es un ensayo controlado aleatorizado y por qué se usa en medicina y también en negocios?<small>Pista: busca «randomized controlled trial» y «A/B testing».</small></li><li>¿Cuándo basta un flujo de trabajo fijo y cuándo se justifica un agente que decide cada paso?<small>Pista: busca «workflows vs agents» en la guía «Building effective agents».</small></li><li>¿Qué leyes de protección de datos personales rigen el contacto comercial con clientes en tu país?<small>Pista: busca el nombre de la ley y la autoridad de protección de datos de tu país.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents (Anthropic, inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/plataforma-agentica-empresarial/" target="_blank" rel="noopener">Plataforma agéntica empresarial: la plataforma interna de IA a fondo <small>curso</small></a><a class="vid" href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener">NIST AI Risk Management Framework, perfil de IA generativa (inglés) <small>norma</small></a><a class="vid" href="https://genai.owasp.org/" target="_blank" rel="noopener">OWASP Gen AI Security Project (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/temario.html" target="_blank" rel="noopener">Arquitectura de los sistemas de un telco: qué hace cada uno y cómo se hablan <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const ETAPAS=['Consulta','Cobertura y cotización','Pedido aceptado','Instalación y activación','Primera factura','Cliente mes a mes','Baja'];
+  const V6=42*6*0.45; // 113,40
+  const F=[
+    {n:'Bajas evitables',a:'agente-retencion',cap:4,desde:5,hasta:6,c:500,max:1500,cl:'Bajas evitables al mes',val:V6,
+     calc:'42 × 6 meses × 45 % = US$113,40 de contribución si el cliente se queda seis meses más',
+     caso:'Rosa Aguirre (casa 266) se fue en agosto por una oferta de la competencia; Héctor Salinas (casa 118) podía irse después de la falla del lunes. Un tercio de las 1.500 bajas mensuales son 500.',
+     que:'Un caso es un cliente que se va por algo que se podía resolver.'},
+    {n:'Ventas que no se instalan',a:'agente-ventas',cap:5,desde:0,hasta:2,c:80,max:500,cl:'Consultas que no llegan a instalarse al mes',val:V6,
+     calc:'42 × 6 × 45 % = US$113,40 por cliente nuevo que se instala y factura seis meses',
+     caso:'Clara Vargas, de Los Robles (lista de espera LE-0089): ahí no hay red, y el agente no debe inventarla. Una consulta desde Las Acacias con puerto libre sí se cierra.',
+     que:'Un caso es una venta con interés real que no termina en una instalación.'},
+    {n:'Mejoras no ofrecidas',a:'agente-oferta',cap:6,desde:5,hasta:5,c:300,max:1500,cl:'Clientes con una necesidad sin cubrir al mes',val:15*6*0.45,
+     calc:'subir de Hogar 200 a Hogar 500 vale +US$15 al mes: 15 × 6 × 45 % = US$40,50',
+     caso:'Elena (cuenta 48211) y la campaña «Sube a 500» (200 a 500 Mbps); Sofía, con el Wi-Fi flojo, necesita el Wi-Fi en malla (+US$8), no más velocidad.',
+     que:'Un caso es un cliente al que una mejora le resolvería algo y nadie se la ofreció.'},
+    {n:'Pedidos atascados',a:'agente-activaciones',cap:7,desde:2,hasta:4,c:60,max:500,cl:'Pedidos atascados al mes',val:V6,
+     calc:'42 × 6 × 45 % = US$113,40 por pedido que por fin llega a facturar',
+     caso:'La casa 238 de Las Acacias: el pedido PC-49238 y la orden OS-95238 quedaron abiertos cuando la tarea de alta murió en el gestor de OLT (ONT 17 de 0/5/3).',
+     que:'Un caso es un pedido aceptado que no llega a la primera factura.'},
+    {n:'Ingresos no cobrados',a:'agente-ingresos',cap:8,desde:4,hasta:5,c:150,max:1500,cl:'Servicios sin cobro correcto al mes',val:V6,
+     calc:'42 × 6 × 45 % = US$113,40 por servicio que empieza a cobrarse bien seis meses',
+     caso:'Diego Fuentes (cliente 48221) navega sin factura; Nora Vidal (cliente 48203) fue dada de baja en la red y se le facturó igual: ahí el agente devuelve, no cobra.',
+     que:'Un caso es un servicio activo con un cargo ausente, equivocado o cobrado de más.'}
+  ];
+  const f0=(x,d)=>x.toLocaleString('de-DE',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});
+  const usd=x=>'US$'+f0(x,0);
+  function dibujar(F1,casos,mueve){
+    const W=88,G=14,Y=14,H=58;
+    let h='';
+    ETAPAS.forEach((e,i)=>{
+      const x=i*(W+G), on=i>=F1.desde&&i<=F1.hasta;
+      const partes=e.split(' ');let l1=e,l2='';
+      if(e.length>13){const m=Math.ceil(partes.length/2);l1=partes.slice(0,m).join(' ');l2=partes.slice(m).join(' ');}
+      h+='<rect x="'+x+'" y="'+Y+'" width="'+W+'" height="'+H+'" rx="8" class="a11-et'+(on?' on':'')+'"/>'+
+         '<text x="'+(x+W/2)+'" y="'+(Y+22)+'" text-anchor="middle" class="a11-n">'+(i+1)+'</text>'+
+         '<text x="'+(x+W/2)+'" y="'+(Y+38)+'" text-anchor="middle" class="a11-s">'+l1+'</text>'+
+         (l2?'<text x="'+(x+W/2)+'" y="'+(Y+51)+'" text-anchor="middle" class="a11-s">'+l2+'</text>':'');
+      if(i<6)h+='<path d="M'+(x+W+2)+' '+(Y+H/2)+'h'+(G-4)+'" stroke="var(--muted)" stroke-width="2"/>';
+    });
+    const x1=F1.desde*(W+G), x2=F1.hasta*(W+G)+W;
+    h+='<rect x="'+x1+'" y="'+(Y+H+14)+'" width="'+(x2-x1)+'" height="14" rx="5" class="a11-fuga"/>'+
+       '<text x="'+Math.min(x1,700-230)+'" y="'+(Y+H+46)+'" class="a11-ft">Aquí se escapa: '+F1.n.toLowerCase()+'</text>';
+    // barras
+    const bx=10,bw=680,by=150;
+    h+='<text x="'+bx+'" y="'+by+'" class="a11-tx">Casos al mes</text>';
+    const mx=Math.max(F1.max,1);
+    h+='<rect x="'+bx+'" y="'+(by+8)+'" width="'+(casos/mx*bw)+'" height="22" rx="4" class="a11-fuga" style="opacity:.35"/>'+
+       '<rect x="'+bx+'" y="'+(by+8)+'" width="'+(mueve/mx*bw)+'" height="22" rx="4" class="a11-mov"/>'+
+       '<text x="'+(bx+6)+'" y="'+(by+24)+'" class="a11-n" style="fill:var(--card)">'+(mueve>mx*0.06?f0(mueve,0)+' los mueve el agente':'')+'</text>'+
+       '<text x="'+Math.min(bx+casos/mx*bw+6,640)+'" y="'+(by+24)+'" class="a11-tx">'+f0(casos)+' en total</text>';
+    h+='<line x1="'+bx+'" y1="'+(by+40)+'" x2="'+(bx+bw)+'" y2="'+(by+40)+'" class="a11-eje"/><text x="'+bx+'" y="'+(by+54)+'" class="a11-tx">0</text><text x="'+(bx+bw)+'" y="'+(by+54)+'" text-anchor="end" class="a11-tx">'+f0(mx)+'</text>';
+    // valor
+    const techo=casos*F1.val, val=mueve*F1.val;
+    h+='<text x="'+bx+'" y="214" class="a11-tx">Valor del techo (si el agente moviera todos los casos)</text>'+
+       '<rect x="'+bx+'" y="222" width="'+bw+'" height="14" rx="4" class="a11-fuga" style="opacity:.35"/>'+
+       '<rect x="'+bx+'" y="222" width="'+(techo?val/techo*bw:0)+'" height="14" rx="4" class="a11-mov"/>'+
+       '<text x="'+bx+'" y="256" class="a11-tx">0</text><text x="'+(bx+bw)+'" y="256" text-anchor="end" class="a11-tx">'+usd(techo)+'</text>';
+    $('#a11-svg').innerHTML=h;
+  }
+  function calc(){
+    const k=+$('#a11-fuga').value, F1=F[k];
+    const c=+$('#a11-c').value, p=+$('#a11-p').value/100;
+    $('#a11-cv').textContent=f0(c);$('#a11-pv').textContent=f0(p*100)+' %';
+    const mueve=c*p, val=mueve*F1.val, techo=c*F1.val;
+    dibujar(F1,c,mueve);
+    $('#a11-out').innerHTML=
+      '<span class="big">'+f0(mueve)+' de '+f0(c)+' casos movidos · '+usd(val)+' de contribución en seis meses, por cada cohorte mensual</span>'+
+      '<span><b>'+F1.n+'.</b> '+F1.que+' Lo ataca el <code>'+F1.a+'</code> (capítulo '+F1.cap+').</span>'+
+      '<span>Valor de un caso: '+F1.calc+'. El techo, con todos los casos, sería '+usd(techo)+'.</span>'+
+      '<span>Caso de Fibra Ejemplo: '+F1.caso+'</span>'+
+      '<span>Ojo: no sumes estas cinco fugas sin más. Un mismo cliente puede estar en dos (por ejemplo, el cliente retenido que además sube de plan): eso es la doble contabilización del capítulo 2.</span>';
+  }
+  $('#a11-fuga').addEventListener('change',()=>{
+    const F1=F[+$('#a11-fuga').value], c=$('#a11-c');
+    c.max=F1.max;c.value=F1.c;$('#a11-cl').textContent=F1.cl;calc();
+  });
+  ['#a11-c','#a11-p'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const f0=x=>x.toLocaleString('de-DE',{maximumFractionDigits:0});
+  function calc(){
+    const N=+$('#a12-n').value, S=+$('#a12-s').value;
+    $('#a12-nv').textContent=N;$('#a12-sv').textContent=S;
+    const M=[
+      {t:'Piezas por construir',s:'5 comunes + la misión de cada agente',b:6*N,p:5+N},
+      {t:'Integraciones con sistemas',s:'cada agente con cada sistema, o una vez',b:N*S,p:S},
+      {t:'Credenciales a custodiar',s:'una por conexión, o una por sistema y por agente',b:N*S,p:S+N},
+      {t:'Versiones de la política de descuentos',s:'una por agente, o una sola',b:N,p:1}
+    ];
+    const mx=Math.max(...M.map(m=>Math.max(m.b,m.p)),1), X0=10, BW=400;
+    let h='', y=12;
+    M.forEach(m=>{
+      h+='<text x="'+X0+'" y="'+y+'" class="a12-t">'+m.t+'</text><text x="'+(X0+310)+'" y="'+y+'" class="a12-s">'+m.s+'</text>';
+      h+='<rect x="'+X0+'" y="'+(y+8)+'" width="'+(m.b/mx*BW)+'" height="16" rx="3" class="a12-bots"/><text x="'+(X0+m.b/mx*BW+6)+'" y="'+(y+21)+'" class="a12-v">'+f0(m.b)+' · cinco bots sueltos</text>';
+      h+='<rect x="'+X0+'" y="'+(y+28)+'" width="'+(m.p/mx*BW)+'" height="16" rx="3" class="a12-plat"/><text x="'+(X0+m.p/mx*BW+6)+'" y="'+(y+41)+'" class="a12-v">'+f0(m.p)+' · una plataforma</text>';
+      y+=72;
+    });
+    $('#a12-svg').innerHTML=h;
+    const tb=M.reduce((a,m)=>a+m.b,0), tp=M.reduce((a,m)=>a+m.p,0), ahorro=Math.round((1-tp/tb)*100);
+    const dif=M[1].b-M[1].p;
+    $('#a12-out').innerHTML=
+      '<span class="'+(N===1?'warn':'big')+'">'+(N===1?'Con un solo agente no hay diferencia: la plataforma no se justifica sola.':'Con '+N+' agentes, la plataforma construye y vigila '+ahorro+' % menos que '+N+' bots sueltos.')+'</span>'+
+      '<span>Integraciones: '+f0(M[1].b)+' contra '+f0(M[1].p)+(dif>0?' ('+f0(dif)+' conexiones de menos que mantener y revisar).':'.')+'</span>'+
+      '<span>Versiones de la política de descuentos: '+N+' contra 1. '+(N>1?'Con '+N+' versiones, el mismo cliente puede recibir ofertas que se contradicen.':'')+'</span>'+
+      '<span>Cada sistema que se suma (un GIS, una plataforma de campo) cuesta '+f0(N)+' integración'+(N>1?'es':'')+' nueva'+(N>1?'s':'')+' en el modelo de bots y una sola en el de plataforma.</span>';
+  }
+  ['#a12-n','#a12-s'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

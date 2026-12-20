@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El árbol de resultados · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="arbol-de-resultados">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 17</span><h1>El árbol de resultados del operador: del agente a la contribución</h1><p class="lede">Antes de encender un agente hay que saber en qué rama del dinero va a pegar y con qué fórmula se va a contar. Este capítulo arma el árbol de contribución de Fibra Ejemplo, fija las fórmulas que no se discuten, calcula cuánto vale una décima de punto de churn y muestra las dos trampas que más inflan un resultado: multiplicar por doce y contar dos veces.</p><p class="descargas"><a href="02-arbol-de-resultados.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Victoria Solís, la analista de datos comerciales de Fibra Ejemplo, tiene una semana para entregarle a Ciro Bermúdez algo que parece sencillo: «¿cuánto va a rendir el agente de retención?». Abre una hoja de cálculo y escribe en una celda lo que cualquiera escribiría: bajas evitadas por mes, por doce meses, por el ingreso de cada cliente. Sale una cifra enorme. Se la muestra a la gerencia de finanzas y la respuesta es una pregunta: «¿Esos clientes se quedan doce meses cada uno? ¿Y el que además subió de plan, lo cuenta retención o lo cuenta la oferta?».</p><p>Esa pregunta duele porque tiene razón. La cifra de Victoria no estaba mal calculada; estaba mal planteada. Este capítulo es el planteamiento: un árbol donde cada agente tiene su rama, fórmulas que significan lo mismo para todos, un método para calcular por cohortes y una regla para que un beneficio no se cuente dos veces. En el capítulo 1 viste los agentes. Aquí aprendes a ponerles números.</p></div></section>
+<section><h2>La contribución económica y sus cuatro ramas</h2><div class="prose"><p>Un operador no crece en ingresos: crece en lo que le queda. Por eso el árbol de este programa no termina en «ventas» sino en la <b>contribución</b> (<i>contribution margin</i>, margen de contribución): lo que queda de cada dólar de ingreso después de restar los costos que dependen del servicio, como el ancho de banda, la facturación o la atención. En el escenario de Fibra Ejemplo es el <b>45 %</b>. La palabra clave es <b>recurrente</b>: el cliente de fibra paga cada mes, de modo que lo que se gana o se pierde hoy se repite mañana.</p><p>Un <b>árbol de resultados</b> (<i>outcome tree</i>) parte de un número y lo abre en las palancas que lo mueven, hasta llegar a algo que un equipo pueda cambiar. Este es el de Fibra Ejemplo.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 610" role="img" aria-label="Árbol de contribución económica de Fibra Ejemplo. La raíz es el crecimiento de la contribución económica recurrente. Cuatro ramas: más margen recurrente, con las hojas altas netas (agente de ventas), menor pérdida de base (agente de retención) y mayor margen por cliente (agente de oferta); menos ingresos no realizados, con menos pedidos bloqueados y menos días a la primera factura (agente de activaciones); ingresos recuperados, con menos diferencias entre contrato, servicio y factura (agente de ingresos); y menor costo por resultado, que resta, con el costo de captar y retener, los descuentos e incentivos y el costo de operar y supervisar a los agentes">
+<rect x="10" y="260" width="170" height="90" rx="12" class="c-apl"/><text x="95" y="294" text-anchor="middle" class="t t-b">Crecimiento de la</text><text x="95" y="312" text-anchor="middle" class="t t-b">contribución</text><text x="95" y="330" text-anchor="middle" class="t t-b">económica recurrente</text>
+<path d="M180 305C215 305 215 99 250 99" class="ln" fill="none" style="stroke-width:2"/>
+<rect x="250" y="67" width="190" height="64" rx="10" class="c-enl"/>
+<text x="345" y="95" text-anchor="middle" class="t t-b">+ Más margen</text><text x="345" y="115" text-anchor="middle" class="t t-b">recurrente</text>
+<path d="M180 305C215 305 215 265 250 265" class="ln" fill="none" style="stroke-width:2"/>
+<rect x="250" y="233" width="190" height="64" rx="10" class="c-fis"/>
+<text x="345" y="261" text-anchor="middle" class="t t-b">+ Menos ingresos</text><text x="345" y="281" text-anchor="middle" class="t t-b">no realizados</text>
+<path d="M180 305C215 305 215 375 250 375" class="ln" fill="none" style="stroke-width:2"/>
+<rect x="250" y="343" width="190" height="64" rx="10" class="c-tra"/>
+<text x="345" y="371" text-anchor="middle" class="t t-b">+ Ingresos</text><text x="345" y="391" text-anchor="middle" class="t t-b">recuperados</text>
+<path d="M180 305C215 305 215 513 250 513" class="ln" fill="none" style="stroke-width:2"/>
+<rect x="250" y="481" width="190" height="64" rx="10" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.5"/>
+<text x="345" y="509" text-anchor="middle" class="t t-b">− Menor costo</text><text x="345" y="529" text-anchor="middle" class="t t-b">por resultado</text>
+<path d="M440 99 C460 99 460 43 480 43" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="20" width="300" height="46" rx="8" class="caja"/><text x="492" y="48" class="t">Altas netas</text>
+<rect x="790" y="26" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="48" text-anchor="middle" style="font-size:12px" class="t t-s t-b">ventas</text>
+<path d="M440 99 C460 99 460 99 480 99" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="76" width="300" height="46" rx="8" class="caja"/><text x="492" y="104" class="t">Menor pérdida de base</text>
+<rect x="790" y="82" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="104" text-anchor="middle" style="font-size:12px" class="t t-s t-b">retención</text>
+<path d="M440 99 C460 99 460 155 480 155" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="132" width="300" height="46" rx="8" class="caja"/><text x="492" y="160" class="t">Mayor margen por cliente</text>
+<rect x="790" y="138" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="160" text-anchor="middle" style="font-size:12px" class="t t-s t-b">oferta</text>
+<path d="M440 265 C460 265 460 237 480 237" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="214" width="300" height="46" rx="8" class="caja"/><text x="492" y="242" class="t">Menos pedidos bloqueados</text>
+<rect x="790" y="220" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="242" text-anchor="middle" style="font-size:12px" class="t t-s t-b">activaciones</text>
+<path d="M440 265 C460 265 460 293 480 293" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="270" width="300" height="46" rx="8" class="caja"/><text x="492" y="298" class="t">Menos días a la primera factura</text>
+<rect x="790" y="276" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="298" text-anchor="middle" style="font-size:12px" class="t t-s t-b">activaciones</text>
+<path d="M440 375 C460 375 460 375 480 375" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="352" width="300" height="46" rx="8" class="caja"/><text x="492" y="380" class="t">Menos diferencias contrato-servicio-factura</text>
+<rect x="790" y="358" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="380" text-anchor="middle" style="font-size:12px" class="t t-s t-b">ingresos</text>
+<path d="M440 513 C460 513 460 457 480 457" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="434" width="300" height="46" rx="8" class="caja"/><text x="492" y="462" class="t">Costo de captar y de retener</text>
+<rect x="790" y="440" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="462" text-anchor="middle" style="font-size:12px" class="t t-s t-b">ventas y retención</text>
+<path d="M440 513 C460 513 460 513 480 513" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="490" width="300" height="46" rx="8" class="caja"/><text x="492" y="518" class="t">Descuentos e incentivos</text>
+<rect x="790" y="496" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="518" text-anchor="middle" style="font-size:12px" class="t t-s t-b">retención y oferta</text>
+<path d="M440 513 C460 513 460 569 480 569" class="ln" fill="none" style="stroke-width:1.6"/>
+<rect x="480" y="546" width="300" height="46" rx="8" class="caja"/><text x="492" y="574" class="t">Costo de operar y supervisar</text>
+<rect x="790" y="552" width="120" height="34" rx="17" class="c-apl"/><text x="850" y="574" text-anchor="middle" style="font-size:12px" class="t t-s t-b">la plataforma</text>
+<text x="790" y="14" style="font-size:11px" class="t t-xs t-b t-m">AGENTE QUE LA TOCA</text>
+</svg></div><figcaption><b>El árbol de contribución económica de Fibra Ejemplo.</b> A la izquierda, la raíz: crecimiento de la contribución económica recurrente. De ella salen cuatro ramas: más margen recurrente, menos ingresos no realizados, ingresos recuperados y menor costo por resultado. A la derecha, las hojas: las palancas concretas que mueve cada rama, y debajo de cada una, en un óvalo, el agente que la toca. Las tres primeras ramas suman; la cuarta resta, porque cada resultado tiene un costo. Un agente puede tocar más de una hoja, y esas intersecciones son el origen de la doble contabilización (sección 6).</figcaption></figure><div class="prose"><ul><li><b>Más margen recurrente.</b> Tiene tres hojas: las <b>altas netas</b> (clientes nuevos instalados y facturando, menos los que se van), la <b>menor pérdida de base</b> (clientes que se quedan gracias a una acción atribuible) y el <b>mayor margen por cliente</b> (mejoras de plan y servicios complementarios). Aquí viven retención, ventas y siguiente mejor oferta.</li><li><b>Menos ingresos no realizados.</b> Es lo que se vendió y no llegó a facturar: pedidos abandonados o bloqueados y días de más entre la venta y la primera factura. Vive aquí la recuperación de activaciones.</li><li><b>Ingresos recuperados.</b> Cobrar lo que el contrato permite y se estaba dejando de cobrar: menos diferencias entre servicio, contrato y factura. Vive aquí el aseguramiento de ingresos.</li><li><b>Menor costo por resultado.</b> Es la rama que resta: el costo de captar o retener a un cliente, los descuentos e incentivos, y el costo de ejecutar y supervisar a los propios agentes (modelos, mensajería, revisión humana).</li></ul></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el árbol como el presupuesto de una casa. Hay una cifra arriba (lo que queda a fin de mes) y debajo, las cosas que la mueven: lo que entra (sueldo, un trabajo extra), lo que se evita perder (una factura que se pagó dos veces) y lo que cuesta ganarlo (el transporte, la guardería). Si alguien dice «voy a mejorar el presupuesto», lo primero es preguntar <i>en qué rama</i>. Un árbol sin agentes es un cuadro; con agentes, cada rama tiene un responsable.</p></div><div class="prose"><div class="tbl"><table><thead><tr><th>Rama</th><th>Hoja que mueve</th><th>Agente</th></tr></thead><tbody><tr><td>Más margen recurrente</td><td>Menor pérdida de base</td><td><code>agente-retencion</code></td></tr><tr><td>Más margen recurrente</td><td>Altas netas</td><td><code>agente-ventas</code></td></tr><tr><td>Más margen recurrente</td><td>Mayor margen por cliente</td><td><code>agente-oferta</code></td></tr><tr><td>Menos ingresos no realizados</td><td>Menos pedidos bloqueados; menos días a la primera factura</td><td><code>agente-activaciones</code></td></tr><tr><td>Ingresos recuperados</td><td>Menos diferencias servicio-contrato-factura</td><td><code>agente-ingresos</code></td></tr><tr><td>Menor costo por resultado</td><td>Descuentos, captación y costo de operar</td><td>Los cinco, y la plataforma</td></tr></tbody></table></div><p>Un árbol que solo se mira no enseña mucho; uno que se mueve, sí. En el laboratorio cambias el <b>churn</b> (<i>customer churn</i>, la tasa de bajas del mes), la conversión, el <b>fallout</b> (<i>fallout</i>, los pedidos vendidos que se caen antes de activarse), las mejoras aceptadas y los cobros recuperados, y ves cómo el cambio sube por el árbol hasta la contribución.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Árbol vivo</h3></div><p class="hint">Mueve cada palanca de Fibra Ejemplo (churn, conversión, fallout, mejoras aceptadas, cobros recuperados y descuento de retención) y mira cómo se propaga el cambio por las cuatro ramas hasta la contribución de una cohorte mensual a seis meses. Fíjate en la rama de costo: el programa tiene un costo fijo mensual que las ramas deben superar.</p><style>
+[id="02-lab-1"] svg{min-width:600px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-1"] svg .a21-root{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+[id="02-lab-1"] svg .a21-br{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="02-lab-1"] svg .a21-br.neg{fill:var(--warm-soft);stroke:var(--warm)}
+[id="02-lab-1"] svg .a21-lf{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+[id="02-lab-1"] svg .a21-n{fill:var(--ink);font-size:12.5px;font-weight:700}
+[id="02-lab-1"] svg .a21-s{fill:var(--muted);font-size:11px}
+[id="02-lab-1"] svg .a21-v{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="02-lab-1"] svg .a21-pos{fill:var(--good)}
+[id="02-lab-1"] svg .a21-neg{fill:var(--warm)}
+[id="02-lab-1"] svg .a21-ln{stroke:var(--line);stroke-width:1.6;fill:none}
+</style>
+<div class="ctls">
+  <label class="ctl">Reducción del churn (puntos) <output id="a21-chv">0,10</output><input type="range" id="a21-ch" min="0" max="0.3" step="0.01" value="0.1" aria-label="Reducción del churn mensual en puntos porcentuales"></label>
+  <label class="ctl">Mejora de la conversión (pedidos) <output id="a21-cvv">5 %</output><input type="range" id="a21-cv" min="0" max="15" step="1" value="5" aria-label="Mejora relativa de los pedidos por conversión, en porcentaje"></label>
+  <label class="ctl">Fallout con el agente (hoy 10 %) <output id="a21-fav">8 %</output><input type="range" id="a21-fa" min="2" max="10" step="0.5" value="8" aria-label="Porcentaje de pedidos atascados con el agente de activaciones"></label>
+  <label class="ctl">Clientes que aceptan una mejora <output id="a21-mev">600</output><input type="range" id="a21-me" min="0" max="1500" step="50" value="600" aria-label="Clientes que aceptan una mejora de plan o un complemento por mes"></label>
+  <label class="ctl">Aumento promedio por cliente <output id="a21-auv">US$12</output><input type="range" id="a21-au" min="0" max="20" step="1" value="12" aria-label="Aumento mensual promedio por cliente que acepta una mejora, en dólares"></label>
+  <label class="ctl">Cobros recuperados al mes <output id="a21-rev">US$3.000</output><input type="range" id="a21-re" min="0" max="10000" step="500" value="3000" aria-label="Cobros recurrentes recuperados por mes, en dólares"></label>
+  <label class="ctl">Retenidos que reciben descuento <output id="a21-dev">30 %</output><input type="range" id="a21-de" min="0" max="100" step="5" value="30" aria-label="Porcentaje de clientes retenidos que reciben el descuento de retención"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="a21-svg" viewBox="0 0 700 432" role="img" aria-label="Árbol de contribución con la raíz, cuatro ramas y siete hojas, cada hoja con su valor en dólares y una barra"></svg></div>
+<div class="readout texto" id="a21-out" aria-live="polite"></div>
+<p class="hint">Cuenta de una cohorte mensual de Fibra Ejemplo a seis meses: 100.000 clientes, ARPU de US$42, margen del 45 %, 2.000 pedidos aceptados al mes con un 10 % de fallout hoy y el descuento de retención de US$54 por cliente (20 % de US$45 durante seis meses). El costo del programa, US$25.000 al mes, es el supuesto de operación escalada del curso. Los clientes que aceptan una mejora y el cobro recuperado son valores de juego. El árbol del laboratorio agrupa en siete hojas las nueve de la figura del capítulo.</p></div><div class="prose"><p>Si quieres llevar este árbol hasta el EBITDA (<i>Earnings Before Interest, Taxes, Depreciation and Amortization</i>, resultado antes de intereses, impuestos, depreciación y amortización) y repartir el churn entre varias causas, el curso <a href="https://aaramirez.github.io/arboles-de-valor/" target="_blank" rel="noopener">Árboles de valor</a> lo desarrolla. Aquí el árbol llega hasta la contribución, que es donde se juzga a un agente.</p></div></section>
+<section><h2>Las fórmulas que no se discuten</h2><div class="prose"><p>Un programa donde cada área calcula a su manera no se puede auditar. Por eso se fijan, antes del piloto, un puñado de fórmulas. Las que siguen son las del programa, y valen en los cinco agentes.</p><p><b>MRR</b> (<i>Monthly Recurring Revenue</i>, ingreso recurrente mensual) es la suma de los cargos recurrentes válidos de los servicios activos. Dos palabras importan: <i>válidos</i> (un cargo con una promoción vencida mal aplicada no cuenta como lo que dice) y <i>activos</i> (un servicio dado de baja en la red ya no es MRR aunque la factura siga saliendo; es justo el caso de Nora Vidal, capítulo 8). El de Fibra Ejemplo, en el escenario del curso: <b>US$4,2 millones</b>.</p><p><b>ARPU</b> (<i>Average Revenue Per User</i>, ingreso medio por usuario) es el MRR dividido entre el promedio de suscriptores activos del período. El promedio del período, no el de un día: si el mes empieza con 100.000 y termina con 100.200, se usa el medio. En Fibra Ejemplo, <b>US$4.200.000 ÷ 100.000 = US$42</b> al mes, una mezcla de Hogar 200 (US$30), Hogar 500 (US$45), Hogar 1000 (US$65) y los complementos de voz (+US$7), televisión (+US$12) y Wi-Fi en malla (+US$8). Los US$42 y los precios de esta lista incluyen el impuesto de ejemplo del 15 %, y el margen del 45 % se aplica sobre ellos: es una simplificación del curso.</p><p><b>Altas netas</b> (<i>net adds</i>, altas netas) son las altas <b>activadas</b> menos las bajas. Activadas, no vendidas: un pedido que se quedó a medio camino todavía no es un cliente. Si Fibra Ejemplo acepta 2.000 pedidos al mes y un 10 % se atasca, activa 1.800; con 1.500 bajas, las altas netas del mes son <b>+300</b>. (Los 2.000 pedidos y el 10 % son un supuesto del curso para tener una cuenta concreta.)</p><p><b>Margen incremental</b> (<i>incremental margin</i>) es lo que el agente agrega después de pagar lo que cuesta agregarlo:</p><blockquote><p>margen incremental = contribución atribuible adicional − descuentos − costos variables adicionales − costo comercial y de IA adicional</p></blockquote><p>La palabra decisiva es <i>atribuible</i>: solo cuenta la contribución que no habría llegado sin el agente. Cómo se separa lo atribuible de lo que habría pasado igual es el tema del capítulo 13.</p><p>Dos fórmulas más completan el vocabulario y se usarán con los experimentos:</p><ul><li><b>Uplift de retención</b> = tasa de permanencia de los tratados − tasa de permanencia del <b>grupo de control</b> (<i>control group</i>: clientes parecidos que no recibieron al agente).</li><li><b>Uplift de conversión</b> = conversión de los tratados − conversión del grupo de control.</li></ul><p>(<i>Uplift</i>, o efecto incremental, es la diferencia entre lo que pasó con el agente y lo que habría pasado sin él.)</p></div><figure class="fig fig-esquema" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 920 480" role="img" aria-label="Seis tarjetas con las fórmulas del programa y las cifras de Fibra Ejemplo. MRR: suma de cargos recurrentes válidos de servicios activos, 100.000 clientes por 42 dólares son 4,2 millones. ARPU: MRR entre el promedio de suscriptores activos, 42 dólares. Altas netas: altas activadas menos bajas, 1.800 menos 1.500 son 300 más al mes. Margen incremental: contribución atribuible menos descuentos, costos variables y costo comercial y de IA, 11.340 menos 1.620 son 9.720 antes del costo del agente. Uplift: resultado de los tratados menos el del control, 91 por ciento menos 88 por ciento son 3 puntos. CAC incremental: costo incremental entre altas incrementales, 6.000 entre 90 son 66,67 dólares. Cada tarjeta trae el error más común">
+<rect x="10" y="8" width="295" height="224" rx="12" class="caja"/>
+<rect x="10" y="8" width="295" height="40" rx="12" class="c-enl"/>
+<text x="22" y="34" class="t t-b" style="font-size:15px">MRR</text><text x="293" y="34" text-anchor="end" style="font-size:12px" class="t t-s">ingreso recurrente mensual</text>
+<text x="22" y="72" style="font-size:13px" class="t">Suma de los cargos recurrentes</text>
+<text x="22" y="89" style="font-size:13px" class="t">válidos de los servicios activos</text>
+<rect x="22" y="132" width="271" height="40" rx="8" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="32" y="157" class="t t-mono t-b" style="font-size:12px">100.000 × US$42 = US$4,2 millones</text>
+<text x="22" y="196" class="t t-xs t-b" style="font-size:11px;fill:var(--warm)">ERROR COMÚN</text>
+<text x="22" y="213" style="font-size:12px" class="t t-s t-m">Contar un cargo de un servicio ya</text>
+<text x="22" y="227" style="font-size:12px" class="t t-s t-m">dado de baja</text>
+<rect x="315" y="8" width="295" height="224" rx="12" class="caja"/>
+<rect x="315" y="8" width="295" height="40" rx="12" class="c-enl"/>
+<text x="327" y="34" class="t t-b" style="font-size:15px">ARPU</text><text x="598" y="34" text-anchor="end" style="font-size:12px" class="t t-s">ingreso medio por usuario</text>
+<text x="327" y="72" style="font-size:13px" class="t">MRR ÷ promedio de suscriptores</text>
+<text x="327" y="89" style="font-size:13px" class="t">activos del período</text>
+<rect x="327" y="132" width="271" height="40" rx="8" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="337" y="157" class="t t-mono t-b" style="font-size:12px">4.200.000 ÷ 100.000 = US$42</text>
+<text x="327" y="196" class="t t-xs t-b" style="font-size:11px;fill:var(--warm)">ERROR COMÚN</text>
+<text x="327" y="213" style="font-size:12px" class="t t-s t-m">Usar los clientes de un solo día</text>
+<rect x="620" y="8" width="295" height="224" rx="12" class="caja"/>
+<rect x="620" y="8" width="295" height="40" rx="12" class="c-enl"/>
+<text x="632" y="34" class="t t-b" style="font-size:15px">Altas netas</text><text x="903" y="34" text-anchor="end" style="font-size:12px" class="t t-s">net adds</text>
+<text x="632" y="72" style="font-size:13px" class="t">Altas activadas − bajas del período</text>
+<rect x="632" y="132" width="271" height="40" rx="8" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="642" y="157" class="t t-mono t-b" style="font-size:12px">1.800 − 1.500 = +300 al mes</text>
+<text x="632" y="196" class="t t-xs t-b" style="font-size:11px;fill:var(--warm)">ERROR COMÚN</text>
+<text x="632" y="213" style="font-size:12px" class="t t-s t-m">Contar pedidos vendidos, no</text>
+<text x="632" y="227" style="font-size:12px" class="t t-s t-m">activados</text>
+<rect x="10" y="244" width="295" height="224" rx="12" class="caja"/>
+<rect x="10" y="244" width="295" height="40" rx="12" class="c-tra"/>
+<text x="22" y="270" class="t t-b" style="font-size:15px">Margen incremental</text><text x="293" y="270" text-anchor="end" style="font-size:12px" class="t t-s">lo que agrega</text>
+<text x="22" y="308" style="font-size:13px" class="t">Contribución atribuible − descuentos</text>
+<text x="22" y="325" style="font-size:13px" class="t">− costos variables − costo comercial</text>
+<text x="22" y="342" style="font-size:13px" class="t">y de IA</text>
+<rect x="22" y="368" width="271" height="40" rx="8" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="32" y="393" class="t t-mono t-b" style="font-size:12px">11.340 − 1.620 = 9.720, antes del agente</text>
+<text x="22" y="432" class="t t-xs t-b" style="font-size:11px;fill:var(--warm)">ERROR COMÚN</text>
+<text x="22" y="449" style="font-size:12px" class="t t-s t-m">Contar todo lo que pasó, no solo lo</text>
+<text x="22" y="463" style="font-size:12px" class="t t-s t-m">atribuible</text>
+<rect x="315" y="244" width="295" height="224" rx="12" class="caja"/>
+<rect x="315" y="244" width="295" height="40" rx="12" class="c-tra"/>
+<text x="327" y="270" class="t t-b" style="font-size:15px">Uplift</text><text x="598" y="270" text-anchor="end" style="font-size:12px" class="t t-s">efecto incremental</text>
+<text x="327" y="308" style="font-size:13px" class="t">Resultado de los tratados −</text>
+<text x="327" y="325" style="font-size:13px" class="t">resultado del grupo de control</text>
+<rect x="327" y="368" width="271" height="40" rx="8" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="337" y="393" class="t t-mono t-b" style="font-size:12px">91,0 % − 88,0 % = 3,0 puntos</text>
+<text x="327" y="432" class="t t-xs t-b" style="font-size:11px;fill:var(--warm)">ERROR COMÚN</text>
+<text x="327" y="449" style="font-size:12px" class="t t-s t-m">Confundir riesgo alto con efecto</text>
+<text x="327" y="463" style="font-size:12px" class="t t-s t-m">alto</text>
+<rect x="620" y="244" width="295" height="224" rx="12" class="caja"/>
+<rect x="620" y="244" width="295" height="40" rx="12" class="c-tra"/>
+<text x="632" y="270" class="t t-b" style="font-size:15px">CAC incremental</text><text x="903" y="270" text-anchor="end" style="font-size:12px" class="t t-s">costo de adquisición</text>
+<text x="632" y="308" style="font-size:13px" class="t">Costo incremental de captación ÷</text>
+<text x="632" y="325" style="font-size:13px" class="t">altas incrementales atribuibles</text>
+<rect x="632" y="368" width="271" height="40" rx="8" style="fill:var(--paper);stroke:var(--line)"/>
+<text x="642" y="393" class="t t-mono t-b" style="font-size:12px">6.000 ÷ 90 = US$66,67 (supuesto)</text>
+<text x="632" y="432" class="t t-xs t-b" style="font-size:11px;fill:var(--warm)">ERROR COMÚN</text>
+<text x="632" y="449" style="font-size:12px" class="t t-s t-m">Dividir todo el gasto entre todas</text>
+<text x="632" y="463" style="font-size:12px" class="t t-s t-m">las altas</text>
+</svg></div><figcaption><b>Las fórmulas del programa con las cifras de Fibra Ejemplo.</b> Seis tarjetas, una por fórmula: MRR, ARPU, altas netas, margen incremental, uplift y costo de adquisición incremental. Cada una muestra su definición en una línea, su cuenta con los números del escenario y, en la franja inferior, el error más común al calcularla. Las tarjetas de arriba describen la base del operador; las de abajo, lo que el agente agrega a ella.</figcaption></figure></section>
+<section><h2>Costo de adquisición incremental y costo por retención efectiva</h2><div class="prose"><p>Dos fórmulas miden cuánto cuesta cada resultado. La primera es para las ventas.</p><p><b>CAC</b> (<i>Customer Acquisition Cost</i>, costo de adquisición de clientes) <b>incremental</b> es el costo adicional de captar dividido entre las altas adicionales que se pueden atribuir al agente:</p><blockquote><p>CAC incremental = costo incremental de captación ÷ altas incrementales atribuibles</p></blockquote><p>La palabra que lo distingue del CAC de siempre es <i>incremental</i>. El CAC contable divide todo el gasto de ventas entre todas las altas, y mezcla las que habrían llegado igual. El incremental divide solo lo que se agregó entre solo lo que se agregó. Un ejemplo, con un costo inventado para la cuenta: si el agente de ventas cuesta US$6.000 al mes de operación y logra 90 altas que sin él no habrían llegado, su CAC incremental es 6.000 ÷ 90 = <b>US$66,67</b>. Cada alta aporta 18,90 de contribución al mes (42 × 45 %), de modo que el agente se paga en unos 3,5 meses de vida del cliente. (Los costos reales del programa están en el capítulo 16.)</p><p>La segunda es para la retención. Contar cuántos clientes se contactó no sirve; lo que sirve es cuánto cuesta cada cliente que de verdad se quedó gracias al agente:</p><blockquote><p>costo por retención efectiva = (descuentos otorgados + costo del agente) ÷ bajas evitadas atribuibles</p></blockquote><p>Retoma el experimento del capítulo 13: 1.600 clientes de alto riesgo y alto valor reciben al agente y 400 quedan de control. A 90 días, el control pierde 48 clientes (12,0 %) y los tratados, 144 (9,0 %): el uplift es de <b>3,0 puntos</b>, y sobre 1.600 tratados significa <b>48 bajas evitadas</b>. Para costos, suponte (otra vez, números ilustrativos) que el agente cuesta US$1,50 por cliente tratado y que solo un 2 % de los tratados, 32 personas, recibió el descuento de retención, que de la ficha de Fibra Ejemplo es del 20 % por seis meses: en Hogar 500 (US$45) son US$9 al mes y US$54 en total por persona.</p><div class="tbl"><table><thead><tr><th>Concepto</th><th>Cuenta</th><th>US$</th></tr></thead><tbody><tr><td>Costo del agente</td><td>1.600 × 1,50</td><td>2.400</td></tr><tr><td>Descuentos</td><td>32 × 54</td><td>1.728</td></tr><tr><td><b>Costo total</b></td><td></td><td><b>4.128</b></td></tr><tr><td>Bajas evitadas atribuibles</td><td>1.600 × 3,0 puntos</td><td>48</td></tr><tr><td><b>Costo por retención efectiva</b></td><td>4.128 ÷ 48</td><td><b>86</b></td></tr><tr><td>Contribución de un cliente retenido, seis meses</td><td>42 × 6 × 45 %</td><td>113,40</td></tr></tbody></table></div><p>Estas cuentas son lo que saldría si el efecto de 3,0 puntos fuera real; el piloto todavía no lo demuestra (capítulo 13). Con esa salvedad, cada retención efectiva cuesta US$86 y deja US$113,40 de contribución en seis meses: un margen de US$27,40 por cliente, unos US$1.315 en total. Es positivo, pero delgado, y por eso el descuento tiene que ser la última herramienta y no la primera (capítulo 4). Ahora imagina que el 20 % de los tratados, y no el 2 %, hubiera recibido descuento: serían 320 descuentos, US$17.280, y el costo por retención efectiva subiría a US$410. El mismo agente, con la misma efectividad, habría destruido valor.</p></div></section>
+<section><h2>El escenario de Fibra Ejemplo: cuánto vale bajar el churn una décima de punto</h2><div class="prose"><p>El churn es el porcentaje de clientes que se van en un mes. En Fibra Ejemplo es de 1,5 %. Un tercio es evitable, y un agente de retención bien hecho puede bajarlo muy poco: una <b>décima de punto</b>, de 1,50 % a 1,40 %. Parece nada. Hagamos la cuenta, cohorte por cohorte.</p><p>Una <b>cohorte</b> (<i>cohort</i>) es el grupo de clientes que comparten un momento: los que se quedaron en enero, los que se instalaron en marzo. Contar por cohortes es llevar la cuenta de cada grupo desde su mes, en vez de mezclarlos.</p></div><figure class="fig fig-flujo" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 920 360" role="img" aria-label="Cuenta de una décima de punto de churn en cinco pasos: 100.000 clientes por 0,10 por ciento dan 100 bajas evitadas; por 42 dólares y seis meses son 25.200 dólares de ingreso; por el margen del 45 por ciento son 11.340 de contribución; menos 1.620 de descuentos quedan 9.720, antes del costo del agente. Bajo cada paso, la pregunta que haría Finanzas">
+<defs><marker id="a23-fl" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="20" width="160" height="110" rx="12" class="c-red"/>
+<text x="8" y="30" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">PASO 1</text>
+<text x="88" y="78" text-anchor="middle" class="t t-mono t-b" style="font-size:16px">100.000 × 0,1 %</text>
+<text x="88" y="106" text-anchor="middle" style="font-size:12px" class="t t-s">clientes × décima de punto</text>
+<path d="M170 75H194" class="ln" style="stroke-width:2" marker-end="url(#a23-fl)"/>
+<path d="M88 130V158" class="ln ln-d" style="stroke-width:1.2"/>
+<rect x="8" y="160" width="160" height="62" rx="10" class="caja"/>
+<text x="8" y="180" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">FINANZAS PREGUNTA</text>
+<text x="88" y="200" text-anchor="middle" style="font-size:13px" class="t">¿Es churn evitable?</text>
+<rect x="196" y="20" width="160" height="110" rx="12" class="c-red"/>
+<text x="196" y="30" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">PASO 2</text>
+<text x="276" y="78" text-anchor="middle" class="t t-mono t-b" style="font-size:19px">100 bajas</text>
+<text x="276" y="106" text-anchor="middle" style="font-size:12px" class="t t-s">evitadas en la cohorte</text>
+<path d="M358 75H382" class="ln" style="stroke-width:2" marker-end="url(#a23-fl)"/>
+<path d="M276 130V158" class="ln ln-d" style="stroke-width:1.2"/>
+<rect x="196" y="160" width="160" height="62" rx="10" class="caja"/>
+<text x="196" y="180" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">FINANZAS PREGUNTA</text>
+<text x="276" y="200" text-anchor="middle" style="font-size:13px" class="t">¿Con qué grupo de</text>
+<text x="276" y="216" text-anchor="middle" style="font-size:13px" class="t">control?</text>
+<rect x="384" y="20" width="160" height="110" rx="12" class="c-enl"/>
+<text x="384" y="30" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">PASO 3</text>
+<text x="464" y="78" text-anchor="middle" class="t t-mono t-b" style="font-size:19px">US$25.200</text>
+<text x="464" y="106" text-anchor="middle" style="font-size:12px" class="t t-s">× US$42 × 6 meses</text>
+<path d="M546 75H570" class="ln" style="stroke-width:2" marker-end="url(#a23-fl)"/>
+<path d="M464 130V158" class="ln ln-d" style="stroke-width:1.2"/>
+<rect x="384" y="160" width="160" height="62" rx="10" class="caja"/>
+<text x="384" y="180" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">FINANZAS PREGUNTA</text>
+<text x="464" y="200" text-anchor="middle" style="font-size:13px" class="t">¿Seis meses de qué</text>
+<text x="464" y="216" text-anchor="middle" style="font-size:13px" class="t">cohorte?</text>
+<rect x="572" y="20" width="160" height="110" rx="12" class="c-enl"/>
+<text x="572" y="30" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">PASO 4</text>
+<text x="652" y="78" text-anchor="middle" class="t t-mono t-b" style="font-size:19px">US$11.340</text>
+<text x="652" y="106" text-anchor="middle" style="font-size:12px" class="t t-s">× margen del 45 %</text>
+<path d="M734 75H758" class="ln" style="stroke-width:2" marker-end="url(#a23-fl)"/>
+<path d="M652 130V158" class="ln ln-d" style="stroke-width:1.2"/>
+<rect x="572" y="160" width="160" height="62" rx="10" class="caja"/>
+<text x="572" y="180" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">FINANZAS PREGUNTA</text>
+<text x="652" y="200" text-anchor="middle" style="font-size:13px" class="t">¿Qué costos variables</text>
+<text x="652" y="216" text-anchor="middle" style="font-size:13px" class="t">entran?</text>
+<rect x="760" y="20" width="160" height="110" rx="12" class="c-fis"/>
+<text x="760" y="30" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">PASO 5</text>
+<text x="840" y="78" text-anchor="middle" class="t t-mono t-b" style="font-size:19px">US$9.720</text>
+<text x="840" y="106" text-anchor="middle" style="font-size:12px" class="t t-s">− descuentos (30 × 54)</text>
+<path d="M840 130V158" class="ln ln-d" style="stroke-width:1.2"/>
+<rect x="760" y="160" width="160" height="62" rx="10" class="caja"/>
+<text x="760" y="180" style="font-size:11px" class="t t-xs t-b t-m" text-anchor="middle" dx="80">FINANZAS PREGUNTA</text>
+<text x="840" y="200" text-anchor="middle" style="font-size:13px" class="t">¿Y el costo del</text>
+<text x="840" y="216" text-anchor="middle" style="font-size:13px" class="t">agente?</text>
+<rect x="8" y="246" width="904" height="100" rx="12" class="caja"/>
+<text x="24" y="274" class="t t-b">Una cohorte mensual, no un año</text>
+<text x="24" y="298" style="font-size:13px" class="t">Cuando ya hay seis cohortes acumuladas, esa décima de punto aporta unos US$11.340 de contribución al mes.</text>
+<text x="24" y="318" style="font-size:13px" class="t">Operar el programa cuesta, en el escenario del curso, unos US$25.000 al mes: una décima de punto no lo paga sola.</text>
+<text x="24" y="338" style="font-size:12px" class="t t-s t-m">Y 100 × 12 cohortes × 42 × 12 meses no son US$604.800 de ingreso: es la trampa de la sección siguiente.</text>
+</svg></div><figcaption><b>Una décima de punto de churn, paso por paso.</b> De izquierda a derecha, la cuenta de una cohorte mensual: 100.000 clientes por 0,10 puntos son 100 bajas evitadas; por el ARPU de US$42 y seis meses son US$25.200 de ingreso; por el margen del 45 %, US$11.340 de contribución; y restando los descuentos, US$9.720. Debajo de cada paso, la pregunta que Finanzas hará en él. La última etapa dice que el resultado es de una cohorte mensual, y que un año de cohortes no es doce veces esa cifra (sección 5).</figcaption></figure><div class="prose"><ol class="steps"><li><span><b>Bajas evitadas.</b> 100.000 clientes × 0,10 % = <b>100 bajas evitadas</b> en la cohorte del mes.</span></li><li><span><b>Ingreso.</b> Si esos 100 se quedan seis meses más: 100 × US$42 × 6 = <b>US$25.200</b>.</span></li><li><span><b>Contribución.</b> US$25.200 × 45 % = <b>US$11.340</b>.</span></li><li><span><b>Descuentos.</b> Si el 30 % de los 100 recibe el descuento de US$54: 30 × 54 = US$1.620. Quedan <b>US$9.720</b>, antes del costo del agente.</span></li></ol><p>Una vez en régimen, cuando ya hay cohortes de seis meses acumulándose cada mes, la contribución mensual de esa décima de punto ronda los <b>US$11.340 al mes</b>. Compárala con el costo de operar el programa, que el curso supone en US$25.000 al mes una vez escalado: una décima de punto de churn, <i>por sí sola</i>, no paga el programa. De ahí que haya cinco agentes y cuatro ramas: ninguna alcanza sola. El capítulo 16 convierte esta comparación en una regla de viabilidad.</p></div></section>
+<section><h2>Por qué no se multiplica por doce</h2><div class="prose"><p>La tentación es multiplicar. Si una cohorte vale 11.340, doce cohortes valen 136.080 al año; o, peor, si 100 clientes evitados al mes se quedan <i>un año</i>, son 1.200 clientes por US$42 por doce meses: <b>US$604.800</b>. Ese número no es la contribución ni el ingreso de un año de Fibra Ejemplo. Es lo que sale de ignorar tres cosas.</p><p><b>Cohortes.</b> Los clientes que se salvan en enero no existen en enero para el ingreso de diciembre: se acumulan mes a mes. En enero hay una cohorte de 100; en febrero, dos; en diciembre, doce. El ingreso del año no es 12 × 12 cohortes completas, sino la suma de una escalera: 1 + 2 + 3 + … + 12 = 78 cohortes-mes, y 78 × 100 × US$42 = <b>US$327.600</b>. Poco más de la mitad de la cuenta ingenua.</p><p><b>Supervivencia.</b> Los clientes retenidos siguen siendo clientes, y los clientes se van. Si cada mes se vuelve a ir un 1,5 % de ellos (el churn de la base; en la práctica, el de clientes de alto riesgo suele ser mayor), una cohorte no aporta 100 cada mes sino 100, 98,5, 97,0, …: una <b>curva de supervivencia</b> (<i>survival curve</i>), que cae. Con 1,5 % mensual, el año vale <b>US$310.240</b>.</p><p><b>Reemplazo.</b> Si el barrio tiene los puertos llenos, el cliente retenido ocupa la plaza que habría ocupado uno nuevo. Parte de lo que parece ingreso adicional es, en realidad, ingreso que se habría obtenido con una venta que ahora no hace falta. Si un 20 % de los retenidos hubiera sido reemplazado por una alta de todas formas, el resultado baja otro 20 %: unos <b>US$248.000</b>. Cuánto reemplazo hay es una pregunta para el negocio, no para la hoja de cálculo.</p><div class="tbl"><table><thead><tr><th>Cuenta</th><th>Ingreso del año (US$)</th><th>Frente a la cuenta ingenua</th></tr></thead><tbody><tr><td>Ingenua: 1.200 clientes × 42 × 12</td><td>604.800</td><td>100 %</td></tr><tr><td>Por cohortes, sin supervivencia</td><td>327.600</td><td>54 %</td></tr><tr><td>Por cohortes, con churn de 1,5 %</td><td>310.240</td><td>51 %</td></tr><tr><td>Además, con un 20 % de reemplazo</td><td>248.192</td><td>41 %</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 920 456" role="img" aria-label="Ingreso mensual de los clientes retenidos a lo largo de doce meses. Las barras suben como una escalera de 4.200 dólares en el mes 1 a 50.400 en el mes 12, porque cada mes llega una cohorte de 100 clientes. Una línea horizontal en 50.400 dólares al mes marca la cuenta ingenua de multiplicar por doce, que suma 604.800 dólares en el año. La suma de las barras es 327.600 dólares. El área entre la línea y las barras es el ingreso que la cuenta por doce cuenta pero no existe">
+<line x1="84" y1="360.0" x2="900" y2="360.0" class="ln ln-d" style="stroke-width:1;opacity:.5"/><text x="76" y="364.0" text-anchor="end" style="font-size:12px" class="t t-s t-m">0</text>
+<line x1="84" y1="305.5" x2="900" y2="305.5" class="ln ln-d" style="stroke-width:1;opacity:.5"/><text x="76" y="309.5" text-anchor="end" style="font-size:12px" class="t t-s t-m">10.000</text>
+<line x1="84" y1="250.9" x2="900" y2="250.9" class="ln ln-d" style="stroke-width:1;opacity:.5"/><text x="76" y="254.9" text-anchor="end" style="font-size:12px" class="t t-s t-m">20.000</text>
+<line x1="84" y1="196.4" x2="900" y2="196.4" class="ln ln-d" style="stroke-width:1;opacity:.5"/><text x="76" y="200.4" text-anchor="end" style="font-size:12px" class="t t-s t-m">30.000</text>
+<line x1="84" y1="141.8" x2="900" y2="141.8" class="ln ln-d" style="stroke-width:1;opacity:.5"/><text x="76" y="145.8" text-anchor="end" style="font-size:12px" class="t t-s t-m">40.000</text>
+<line x1="84" y1="87.3" x2="900" y2="87.3" class="ln ln-d" style="stroke-width:1;opacity:.5"/><text x="76" y="91.3" text-anchor="end" style="font-size:12px" class="t t-s t-m">50.000</text>
+<rect x="92" y="85.1" width="50" height="252.0" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="92" y="337.1" width="50" height="22.9" rx="3" class="c-red"/>
+<text x="117" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">1</text>
+<rect x="158" y="85.1" width="50" height="229.1" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="158" y="314.2" width="50" height="45.8" rx="3" class="c-red"/>
+<text x="183" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">2</text>
+<rect x="224" y="85.1" width="50" height="206.2" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="224" y="291.3" width="50" height="68.7" rx="3" class="c-red"/>
+<text x="249" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">3</text>
+<rect x="290" y="85.1" width="50" height="183.3" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="290" y="268.4" width="50" height="91.6" rx="3" class="c-red"/>
+<text x="315" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">4</text>
+<rect x="356" y="85.1" width="50" height="160.4" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="356" y="245.5" width="50" height="114.5" rx="3" class="c-red"/>
+<text x="381" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">5</text>
+<rect x="422" y="85.1" width="50" height="137.5" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="422" y="222.5" width="50" height="137.5" rx="3" class="c-red"/>
+<text x="447" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">6</text>
+<rect x="488" y="85.1" width="50" height="114.5" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="488" y="199.6" width="50" height="160.4" rx="3" class="c-red"/>
+<text x="513" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">7</text>
+<rect x="554" y="85.1" width="50" height="91.6" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="554" y="176.7" width="50" height="183.3" rx="3" class="c-red"/>
+<text x="579" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">8</text>
+<rect x="620" y="85.1" width="50" height="68.7" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="620" y="153.8" width="50" height="206.2" rx="3" class="c-red"/>
+<text x="645" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">9</text>
+<rect x="686" y="85.1" width="50" height="45.8" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="686" y="130.9" width="50" height="229.1" rx="3" class="c-red"/>
+<text x="711" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">10</text>
+<rect x="752" y="85.1" width="50" height="22.9" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="752" y="108.0" width="50" height="252.0" rx="3" class="c-red"/>
+<text x="777" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">11</text>
+<rect x="818" y="85.1" width="50" height="0.0" rx="3" style="fill:var(--warm-soft);stroke:none"/>
+<rect x="818" y="85.1" width="50" height="274.9" rx="3" class="c-red"/>
+<text x="843" y="378" text-anchor="middle" style="font-size:12px" class="t t-s">12</text>
+<line x1="84" y1="85.1" x2="900" y2="85.1" class="ln" style="stroke:var(--warm);stroke-width:2.5"/>
+<text x="92" y="75.1" style="font-size:13px;fill:var(--warm)" class="t t-b">Cuenta ingenua: 50.400 al mes × 12 = US$604.800</text>
+<text x="24" y="378" style="font-size:12px" class="t t-s t-m">mes</text>
+<text x="12" y="24" style="font-size:12px" class="t t-s t-m">US$ de ingreso al mes</text>
+<text x="92" y="408" style="font-size:13px" class="t t-b">Por cohortes: 100 clientes nuevos cada mes, suma US$327.600</text>
+<text x="92" y="428" style="font-size:12px" class="t t-s t-m">El área naranja es ingreso que la cuenta por doce cuenta y que no existe.</text><text x="92" y="444" style="font-size:12px" class="t t-s t-m">Con supervivencia (1,5 % mensual) las barras bajan un poco: US$310.240.</text>
+</svg></div><figcaption><b>La escalera de cohortes frente a la cuenta por doce.</b> Eje horizontal: los doce meses del año. Eje vertical: ingreso mensual de los clientes retenidos. La línea naranja plana es la cuenta ingenua: supone que los 1.200 clientes están desde el primer mes. Las barras azules son la realidad por cohortes: en el mes 1 hay solo una cohorte de 100 clientes y cada mes llega otra. El área entre la línea y las barras es el ingreso que la cuenta por doce cuenta pero que no existe. Al final del año las dos se encuentran.</figcaption></figure><div class="prose"><p>Mueve los tres factores y mira cómo cambia la distancia entre la cuenta ingenua y la real.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cohortes, no multiplicaciones</h3></div><p class="hint">Mueve cuántas bajas evita el agente al mes, cuánto se van después los clientes retenidos y qué parte habría sido reemplazada por una venta. Compara el ingreso del año por la cuenta de «multiplicar por doce» con el de las cohortes, mes a mes.</p><style>
+[id="02-lab-2"] svg{min-width:560px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-2"] svg .a22-eje{stroke:var(--line);stroke-width:1}
+[id="02-lab-2"] svg .a22-t{fill:var(--muted);font-size:11px}
+[id="02-lab-2"] svg .a22-bar{fill:var(--accent)}
+[id="02-lab-2"] svg .a22-sob{fill:var(--warm-soft)}
+[id="02-lab-2"] svg .a22-ing{stroke:var(--warm);stroke-width:2.5}
+[id="02-lab-2"] svg .a22-l{fill:var(--warm);font-size:12px;font-weight:700}
+[id="02-lab-2"] svg .a22-b{fill:var(--accent);font-size:12px;font-weight:700}
+</style>
+<div class="ctls">
+  <label class="ctl">Bajas evitadas por mes <output id="a22-bv">100</output><input type="range" id="a22-b" min="20" max="300" step="10" value="100" aria-label="Bajas evitadas por el agente cada mes"></label>
+  <label class="ctl">Churn mensual de los retenidos <output id="a22-sv">1,5 %</output><input type="range" id="a22-s" min="0" max="6" step="0.5" value="1.5" aria-label="Porcentaje mensual de clientes retenidos que se van después"></label>
+  <label class="ctl">Reemplazo por una venta <output id="a22-rv">0 %</output><input type="range" id="a22-r" min="0" max="50" step="5" value="0" aria-label="Porcentaje de retenidos que habría sido reemplazado por una alta de todas formas"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="a22-svg" viewBox="0 0 700 300" role="img" aria-label="Barras con el ingreso mensual de los clientes retenidos mes a mes por cohortes, y una línea plana con la cuenta ingenua de multiplicar por doce"></svg></div>
+<div class="readout texto" id="a22-out" aria-live="polite"></div>
+<p class="hint">Cada cohorte aporta desde su mes hasta el mes 12, multiplicada por la supervivencia de los retenidos. ARPU de US$42, margen del 45 %.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Tu propia cuenta de cohortes en Python</h3></div><p>Vas a calcular el MRR, el ARPU, el valor de una décima de punto de churn y el ingreso del año por cohortes con un programa corto. Necesitas Python 3.9 o posterior (gratis en python.org). No instala nada ni usa claves. Guarda el código con el nombre <code>cohortes.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># cohortes.py: la cuenta de Fibra Ejemplo, cohorte por cohorte</span>
+<span class="ln">CLIENTES, ARPU, MARGEN = 100_000, 42.0, 0.45</span>
+<span class="ln">DELTA_PUNTOS = 0.10                       # el agente baja el churn mensual 0,10 puntos (de 1,5 % a 1,4 %)</span>
+<span class="ln">MESES_PERMANENCIA = 6</span>
+<span class="ln">CHURN_RETENIDOS = 0.015                   # cuánto se van después los retenidos</span>
+<span class="ln">REEMPLAZO = 0.0                           # parte que se habría reemplazado con una venta</span>
+<span class="ln"></span>
+<span class="ln">mrr = CLIENTES * ARPU</span>
+<span class="ln">print("MRR: US$ %s | ARPU: US$ %.2f | contribución mensual: US$ %s" % (</span>
+<span class="ln">    format(mrr, ",.0f"), mrr / CLIENTES, format(mrr * MARGEN, ",.0f")))</span>
+<span class="ln"></span>
+<span class="ln">evitadas = CLIENTES * DELTA_PUNTOS / 100</span>
+<span class="ln">ingreso6 = evitadas * ARPU * MESES_PERMANENCIA</span>
+<span class="ln">print("Bajas evitadas por cohorte mensual:", round(evitadas))</span>
+<span class="ln">print("Ingreso a 6 meses: US$ %s | contribución: US$ %s" % (</span>
+<span class="ln">    format(ingreso6, ",.0f"), format(ingreso6 * MARGEN, ",.0f")))</span>
+<span class="ln"></span>
+<span class="ln"># El error de siempre: multiplicar por doce</span>
+<span class="ln">ingenua = evitadas * 12 * ARPU * 12</span>
+<span class="ln"># La cuenta por cohortes: la cohorte k aporta desde el mes k hasta el 12</span>
+<span class="ln">s = 1 - CHURN_RETENIDOS</span>
+<span class="ln">cohortes = sum(evitadas * ARPU * s**m for k in range(1, 13) for m in range(0, 13 - k))</span>
+<span class="ln">cohortes *= 1 - REEMPLAZO</span>
+<span class="ln">print("Ingreso del año, cuenta ingenua : US$ %s" % format(ingenua, ",.0f"))</span>
+<span class="ln">print("Ingreso del año, por cohortes   : US$ %s (%.0f %% de la ingenua)" % (</span>
+<span class="ln">    format(cohortes, ",.0f"), 100 * cohortes / ingenua))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cohortes.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cohortes.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ejecuta el programa y anota las cuatro cifras de salida.</span></li><li><span>Cambia <code>CHURN_RETENIDOS</code> a <code>0.03</code> (retenidos de alto riesgo, que se van el doble) y vuelve a ejecutar.</span></li><li><span>Cambia <code>REEMPLAZO</code> a <code>0.2</code> y vuelve a ejecutar.</span></li></ol><p><b>Qué observar:</b> Python escribe los miles con coma (4,200,000), no con punto. La cuenta ingenua da US$604.800 y la de cohortes con 1,5 % da cerca de US$310.000, poco más de la mitad. Con retenidos más frágiles y algo de reemplazo, baja todavía más. Fíjate en que ninguna de las dos cuentas usa un dato que Fibra Ejemplo no tenga: la diferencia no es de información, es de método.</p></div></section>
+<section><h2>La doble contabilización</h2><div class="prose"><p>El árbol del programa tiene hojas que se tocan. Dos agentes pueden poner la misma moneda en su informe y, si nadie lo detecta, la suma de los resultados es más grande que el resultado real.</p><p><b>El cliente retenido que además sube de plan.</b> Héctor Salinas, el de la casa 118, que paga Hogar 200 (US$30), estuvo a punto de irse después de la falla del lunes y se quedó gracias al agente de retención. Semanas después, cuando el periodo de silencio ya pasó y su consumo llegó al tope de Hogar 200 (la causa «capacidad», que el motor del capítulo 3 sí atiende), el agente de oferta le propone subir a 500 y acepta: US$15 más al mes (45 − 30). ¿Quién se lleva los US$15? Si retención reclama «Héctor se quedó, con su plan ya subido» y oferta reclama «Héctor subió de plan», ambos cuentan lo mismo. Más aún: si Héctor se hubiera ido, tampoco habría subido de plan; sin retención no hay oferta posible. La regla del programa es que <b>un beneficio tiene un solo dueño</b>, decidido por la cadena causal y aprobado por Finanzas antes de empezar. Aquí, la retención se queda con el valor de que Héctor siga siendo cliente, y la oferta, con los US$15 de la mejora, nunca con el cliente completo.</p><p><b>La primera factura adelantada.</b> La casa 238 tiene su pedido <code>PC-49238</code> atascado. El agente de activaciones lo destraba y la primera factura sale doce días antes de lo que habría salido. ¿Cuánto es el beneficio? Si activaciones reclama toda la factura de US$45, está contando una venta que el agente de ventas ya había contado como alta y que, tarde o temprano, se habría activado. Lo único que el agente de activaciones agregó son <b>doce días</b>: 45 ÷ 30 × 12 = US$18 de ingreso, 8,10 de contribución. «Adelantar» ingreso no es ingreso nuevo: es el mismo ingreso, antes.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 420" role="img" aria-label="Dos formas de contar dos veces. A la izquierda, dos círculos que se solapan: Héctor se quedó, que reclama el agente de retención, y Héctor subió a 500, que reclama el agente de oferta. La zona común son 40,50 dólares de contribución a seis meses que ambos informes cuentan. A la derecha, la línea de tiempo del pedido de la casa 238: sin el agente la primera factura sale el día 30, con el agente el día 18. El beneficio del agente son los doce días de diferencia, 18 dólares de ingreso, no la factura entera">
+<rect x="8" y="8" width="440" height="404" rx="12" class="d-sis" style="fill-opacity:.25"/>
+<text x="24" y="34" class="t t-xs t-b k-sis" style="font-size:11px">A · EL CLIENTE RETENIDO QUE SUBE DE PLAN</text>
+<circle cx="170" cy="190" r="110" class="c-enl" style="fill-opacity:.45"/>
+<circle cx="290" cy="190" r="110" class="c-apl" style="fill-opacity:.45"/>
+<text x="105" y="170" text-anchor="middle" class="t t-b">Retención</text><text x="105" y="190" text-anchor="middle" style="font-size:12px" class="t t-s">«Héctor se</text><text x="105" y="205" text-anchor="middle" style="font-size:12px" class="t t-s">quedó»</text>
+<text x="355" y="170" text-anchor="middle" class="t t-b">Oferta</text><text x="355" y="190" text-anchor="middle" style="font-size:12px" class="t t-s">«Héctor subió</text><text x="355" y="205" text-anchor="middle" style="font-size:12px" class="t t-s">a 500»</text>
+<text x="230" y="182" text-anchor="middle" class="t t-b t-mono" style="font-size:14px">US$40,50</text><text x="230" y="200" text-anchor="middle" style="font-size:12px" class="t t-s">en los dos</text><text x="230" y="214" text-anchor="middle" style="font-size:12px" class="t t-s">informes</text>
+<text x="24" y="340" class="t t-b">Regla: un beneficio, un dueño</text>
+<text x="24" y="362" style="font-size:13px" class="t">Retención se queda con que Héctor siga siendo cliente.</text>
+<text x="24" y="382" style="font-size:13px" class="t">Oferta, solo con los US$15 al mes de la mejora.</text>
+<text x="24" y="402" style="font-size:12px" class="t t-s t-m">Sin retención, no habría oferta que aceptar.</text>
+<rect x="468" y="8" width="444" height="404" rx="12" class="d-inet" style="fill-opacity:.3"/>
+<text x="484" y="34" class="t t-xs t-b k-inet" style="font-size:11px">B · LA PRIMERA FACTURA ADELANTADA (CASA 238)</text>
+<line x1="500" y1="210" x2="890" y2="210" class="ln" style="stroke-width:1.5"/>
+<line x1="500.0" y1="206" x2="500.0" y2="214" class="ln"/><text x="500.0" y="232" text-anchor="middle" style="font-size:12px" class="t t-s t-m">0</text>
+<line x1="578.0" y1="206" x2="578.0" y2="214" class="ln"/><text x="578.0" y="232" text-anchor="middle" style="font-size:12px" class="t t-s t-m">6</text>
+<line x1="656.0" y1="206" x2="656.0" y2="214" class="ln"/><text x="656.0" y="232" text-anchor="middle" style="font-size:12px" class="t t-s t-m">12</text>
+<line x1="734.0" y1="206" x2="734.0" y2="214" class="ln"/><text x="734.0" y="232" text-anchor="middle" style="font-size:12px" class="t t-s t-m">18</text>
+<line x1="812.0" y1="206" x2="812.0" y2="214" class="ln"/><text x="812.0" y="232" text-anchor="middle" style="font-size:12px" class="t t-s t-m">24</text>
+<line x1="890.0" y1="206" x2="890.0" y2="214" class="ln"/><text x="890.0" y="232" text-anchor="middle" style="font-size:12px" class="t t-s t-m">30</text>
+<text x="890" y="252" text-anchor="end" style="font-size:12px" class="t t-s t-m">días desde la venta</text>
+<text x="484" y="78" class="t t-b">Sin el agente</text>
+<rect x="500" y="90" width="390.0" height="28" rx="6" class="caja"/><text x="508" y="109" style="font-size:12px" class="t t-s">el pedido espera sin que nadie lo vea</text>
+<path d="M890.0 84V124" class="ln" style="stroke:var(--warm);stroke-width:3"/><text x="882.0" y="82" text-anchor="end" style="font-size:12px" class="t t-s t-b">factura: día 30</text>
+<text x="484" y="150" class="t t-b">Con el agente</text>
+<rect x="500" y="162" width="234.0" height="28" rx="6" class="c-enl"/><text x="508" y="181" style="font-size:12px" class="t t-s">destrabado</text>
+<path d="M734.0 156V196" class="ln" style="stroke:var(--good);stroke-width:3"/><text x="726.0" y="154" text-anchor="end" style="font-size:12px" class="t t-s t-b">factura: día 18</text>
+<rect x="734.0" y="162" width="156.0" height="28" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-dasharray:4 3"/>
+<text x="812.0" y="181" text-anchor="middle" style="font-size:12px" class="t t-s t-b">12 días</text>
+<text x="484" y="300" class="t t-b">El beneficio del agente de activaciones</text>
+<text x="484" y="322" style="font-size:13px" class="t t-mono">45 ÷ 30 × 12 = US$18 de ingreso</text>
+<text x="484" y="342" style="font-size:13px" class="t t-mono">18 × 45 % = US$8,10 de contribución</text>
+<text x="484" y="368" style="font-size:13px" class="t">No es la factura de US$45: la venta ya la contó</text>
+<text x="484" y="386" style="font-size:13px" class="t">el agente de ventas y se habría activado igual.</text>
+</svg></div><figcaption><b>Dos formas de contar dos veces.</b> A la izquierda, dos círculos que se solapan: «Héctor se quedó» (retención) y «Héctor subió a 500» (oferta). La zona común son los US$40,50 de contribución a seis meses de esa mejora, que ambos agentes reclaman. A la derecha, una línea de tiempo del pedido de la casa 238: lo que habría pasado sin el agente (la factura sale el día 30) frente a lo que pasó con él (el día 18). El beneficio del agente es la franja entre las dos, doce días, y no la factura entera.</figcaption></figure><div class="prose"><p>Una tercera trampa es la de la <b>suma de los informes</b>: cada agente reporta lo suyo con buena fe y el total supera lo que el tablero de Finanzas ve en la contribución real. La señal es esa discrepancia. La defensa, tres reglas simples: cada beneficio se asigna a <i>un</i> agente por una regla acordada antes de medir, el beneficio que se atribuye es la parte <i>incremental</i> y no el valor completo, y la suma de los agentes se compara contra la contribución total del tablero, no contra los informes de cada uno.</p><p>Prueba la regla en el laboratorio. Tienes ocho beneficios de Fibra Ejemplo, cada uno reclamado por uno o más agentes. Mira cuánta contribución «sobra».</p></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Detector de doble conteo</h3></div><p class="hint">Cada fila es un beneficio de Fibra Ejemplo reclamado por uno o más agentes. Marca o quita los agentes que lo reclaman y mira cuánto suman los informes frente al valor que existe una sola vez. Después aplica la regla del dueño único y mira cómo desaparece la sobrecuenta.</p><style>
+[id="02-lab-3"] .a23-tabla{width:100%;border-collapse:collapse;font:500 .85rem var(--f-display)}
+[id="02-lab-3"] .a23-tabla th{font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);text-align:center;padding:4px 6px;border-bottom:1px solid var(--line)}
+[id="02-lab-3"] .a23-tabla th:first-child{text-align:left}
+[id="02-lab-3"] .a23-tabla td{padding:6px;border-bottom:1px solid var(--grid);vertical-align:middle}
+[id="02-lab-3"] .a23-tabla td.c{text-align:center}
+[id="02-lab-3"] .a23-tabla td.v{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+[id="02-lab-3"] .a23-tabla tr.dup{background:var(--warm-soft)}
+[id="02-lab-3"] .a23-tabla tr.dup td:first-child{font-weight:700}
+[id="02-lab-3"] .a23-tabla input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+[id="02-lab-3"] .a23-due{font-size:.78rem;color:var(--muted);font-weight:500}
+[id="02-lab-3"] svg{min-width:480px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="02-lab-3"] svg .a23-t{fill:var(--ink);font-size:12.5px;font-weight:700}
+[id="02-lab-3"] svg .a23-s{fill:var(--muted);font-size:11px}
+[id="02-lab-3"] svg .a23-v{fill:var(--ink);font:700 12px var(--f-mono)}
+</style>
+<div class="btns">
+  <button type="button" id="a23-due" class="primary">Aplicar la regla del dueño único</button>
+  <button type="button" id="a23-res">Volver a lo que reclaman hoy</button>
+</div>
+<div style="overflow-x:auto">
+<table class="a23-tabla" id="a23-tab">
+  <thead><tr><th>Beneficio (contribución a 6 meses)</th><th title="Retención">Ret.</th><th title="Ventas">Ven.</th><th title="Siguiente mejor oferta">Ofe.</th><th title="Activaciones">Act.</th><th title="Ingresos">Ing.</th><th>US$</th></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="a23-svg" viewBox="0 0 640 150" role="img" aria-label="Tres barras: lo que suman los informes de los agentes, lo que vale una sola vez cada beneficio y la sobrecuenta"></svg></div>
+<div class="readout texto" id="a23-out" aria-live="polite"></div></div><div class="prose"><p>Para repartir un mismo fenómeno entre varias causas con método, el curso <a href="https://aaramirez.github.io/arboles-de-valor/13-repartir-el-churn.html" target="_blank" rel="noopener">Árboles de valor</a> trata el reparto del churn.</p></div></section>
+<section><h2>Finanzas aprueba la metodología</h2><div class="prose"><p>Ni el tablero del comité ni el agente más brillante sirven si Finanzas no acepta cómo se cuentan las cosas. «Ingreso» es una palabra que hace daño, porque en una empresa hay al menos cuatro números distintos detrás de ella, y los cuatro son legítimos.</p><div class="tbl"><table><thead><tr><th>Concepto</th><th>Qué dice</th><th>Un ejemplo con Fibra Ejemplo</th></tr></thead><tbody><tr><td><b>Ingreso reconocido</b></td><td>Lo que se anota como ganado cuando el servicio se presta, según la norma contable (por ejemplo, la <b>NIIF 15</b>, <i>IFRS 15</i>: «Ingresos de actividades ordinarias procedentes de contratos con clientes»)</td><td>Un cliente que usa el servicio en diciembre genera ingreso en diciembre, aunque su factura salga en enero</td></tr><tr><td><b>Margen</b> (contribución)</td><td>Lo que queda del ingreso después de los costos variables</td><td>El 45 % del escenario: de cada US$42 de ARPU, US$18,90</td></tr><tr><td><b>Cobro</b> (caja)</td><td>El dinero que de verdad entró</td><td>La factura vence 15 días después del corte, y un cliente que no paga genera ingreso reconocido pero no cobro</td></tr><tr><td><b>Capital de trabajo</b></td><td>El dinero que el operador adelanta mientras espera cobrar</td><td>Instalar una casa nueva cuesta hoy y se recupera en meses de facturas pagadas</td></tr></tbody></table></div><p>Un agente de ventas que acelera las altas mejora el ingreso reconocido antes que la caja; un agente de ingresos que encuentra un cargo omitido mejora el ingreso y, hasta que el cliente pague, no la caja. Por eso la metodología de atribución es de Finanzas: el programa propone y la gerencia de finanzas aprueba, antes del piloto, seis decisiones.</p><ol class="steps"><li><span><b>La definición de cada fórmula</b> (MRR, ARPU, altas netas, margen incremental, CAC incremental), con una sola versión.</span></li><li><span><b>El margen que se usa</b> y qué costos variables entran.</span></li><li><span><b>El horizonte</b>: cuántos meses de permanencia se cuentan por cada cliente retenido o captado (en este curso, seis, y otro valor solo si lo respalda la supervivencia observada).</span></li><li><span><b>El dueño de cada beneficio</b>, con la cadena causal que lo justifica.</span></li><li><span><b>El momento en que se cuenta</b>: una venta cuenta cuando está activada y facturando; un hallazgo de ingresos, cuando está cobrado.</span></li><li><span><b>El grupo de control</b> de cada agente y cómo se mide.</span></li></ol></div><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta la casa) de la región presentó el primer informe de su piloto de retención con una cifra de ingresos «salvados» muy por encima de lo que la gerencia de finanzas encontró en la facturación. No había mala fe. Cada equipo había contado desde su sistema: marketing, los clientes que aceptaron una oferta; atención, los que no se dieron de baja después de una llamada; ventas, los que subieron de plan. Un mismo cliente aparecía hasta en tres listas, y nadie había descontado a los que se habrían quedado igual. El segundo informe, con un dueño por beneficio, un grupo de control y la definición de Finanzas, mostró una cifra más pequeña y mucho más defendible. El comité aprobó la ampliación con esa cifra, no con la primera.</p></div><div class="ml"><b>En la práctica</b><p>Antes de que un agente trabaje, cada área tiene una pregunta que hacer. <b>Finanzas</b>: ¿cuál es la definición de MRR y de margen que vamos a usar? <b>Comercial</b>: ¿en qué hoja del árbol está este agente y cuál es su dueño? <b>Atención y ventas</b>: ¿qué cliente cuenta para quién cuando hay dos agentes en el mismo caso? <b>Datos</b>: ¿dónde está el grupo de control y qué cohortes vamos a medir? <b>Sistemas</b>: ¿de qué sistema sale cada número? Responderlas toma una tarde; no responderlas toma un trimestre de discusión sobre qué quiso decir cada cifra.</p></div><div class="prose"><p>El capítulo 3 sigue con la decisión que cuida el margen de cada oferta, y los capítulos 4 a 8 vuelven a este árbol: cada agente dice en qué hoja pega y con qué fórmula se mide. La regla con la que Fibra Ejemplo trabaja, y con la que termina este capítulo: <b>cada agente se justifica con una rama del árbol y una fórmula que Finanzas aprueba antes del piloto.</b></p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las cuatro ramas del árbol de resultados y cuál de ellas resta?</summary><p>Más margen recurrente, menos ingresos no realizados, ingresos recuperados y menor costo por resultado. La cuarta resta: descuentos, costo de captar o retener y costo de operar los agentes.</p></details><details><summary>Fibra Ejemplo tiene 100.000 clientes, un ARPU de US$42 y un margen del 45 %. ¿Cuánto vale bajar el churn 0,10 puntos en una cohorte mensual, si los clientes retenidos se quedan seis meses?</summary><p>100 bajas evitadas × 42 × 6 = US$25.200 de ingreso y, con el 45 %, US$11.340 de contribución, antes de descuentos y del costo del agente.</p></details><details><summary>¿Por qué no se puede multiplicar por doce el valor de una cohorte mensual?</summary><p>Porque cada cohorte llega en un mes distinto y aporta solo los meses que le quedan en el año (la suma de una escalera, 78 cohortes-mes en vez de 144), porque los clientes retenidos también se van (supervivencia) y porque parte de ellos habría sido reemplazada por una venta.</p></details><details><summary>Un agente destraba un pedido y la primera factura sale doce días antes. ¿Cuánto del beneficio es suyo?</summary><p>Solo los doce días: lo que adelantó, no la factura completa, porque la venta ya la contó el agente de ventas y se habría activado de todas formas.</p></details><details><summary>Retención y oferta reclaman el mismo cliente retenido que subió de plan. ¿Qué regla evita contar dos veces?</summary><p>Un beneficio, un dueño: la cadena causal decide quién lo reclama y Finanzas lo aprueba antes de medir; la retención se queda con el cliente que sigue, y la oferta, solo con el aumento de la mejora.</p></details><details><summary>¿Qué diferencia hay entre ingreso reconocido y cobro?</summary><p>El ingreso reconocido es lo que se anota como ganado cuando el servicio se presta; el cobro es el dinero que de verdad entró. Un cliente que no paga genera ingreso reconocido pero no cobro.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el valor de vida del cliente (<i>customer lifetime value</i>) y en qué se parece y se diferencia de la cuenta por cohortes de este capítulo?<small>Pista: busca «customer lifetime value formula churn».</small></li><li>¿Qué es una curva de supervivencia y cómo se estima con datos reales de clientes?<small>Pista: busca «análisis de supervivencia Kaplan-Meier».</small></li><li>¿Cuáles son los cinco pasos de la IFRS 15 para reconocer un ingreso y en cuál cae un servicio que se factura cada mes?<small>Pista: busca «IFRS 15 five-step model».</small></li><li>¿En qué se diferencia el EBITDA del flujo de caja, y por qué un operador de fibra, que invierte mucho en planta, puede tener un EBITDA sano y poca caja?<small>Pista: busca «EBITDA vs free cash flow telecom capex».</small></li><li>¿Qué es el valor presente neto y por qué un ingreso que llega dentro de seis meses vale menos que uno de hoy?<small>Pista: busca «net present value explained».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/arboles-de-valor/" target="_blank" rel="noopener">Árboles de valor: del tablero al árbol <small>curso</small></a><a class="vid" href="https://aaramirez.github.io/analitica-de-negocio/" target="_blank" rel="noopener">Analítica de datos para el negocio: pruebas A/B desde cero <small>curso</small></a><a class="vid" href="https://aaramirez.github.io/bss/11-aseguramiento-de-ingresos.html" target="_blank" rel="noopener">Aseguramiento de ingresos en el BSS <small>lectura</small></a><a class="vid" href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/" target="_blank" rel="noopener">NIIF 15 / IFRS 15: ingresos de contratos con clientes (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const N=100000, ARPU=42, M=.45, H=6, PED=2000, F0=.10, COSTO=25000, DESC=54;
+  const f0=(x,d)=>x.toLocaleString('de-DE',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});
+  const usd=x=>(x<0?'−':'')+'US$'+f0(Math.abs(x));
+  function calc(){
+    const dch=+$('#a21-ch').value, cv=+$('#a21-cv').value/100, fa=+$('#a21-fa').value/100,
+          me=+$('#a21-me').value, au=+$('#a21-au').value, re=+$('#a21-re').value, de=+$('#a21-de').value/100;
+    $('#a21-chv').textContent=f0(dch,2);$('#a21-cvv').textContent=f0(cv*100)+' %';$('#a21-fav').textContent=f0(fa*100,1)+' %';
+    $('#a21-mev').textContent=f0(me);$('#a21-auv').textContent='US$'+f0(au);$('#a21-rev').textContent=usd(re);$('#a21-dev').textContent=f0(de*100)+' %';
+    const val=ARPU*H*M;                       // 113,40 por cliente nuevo o retenido
+    const evit=N*dch/100;
+    const altasVenta=PED*cv*(1-F0);
+    const ped1=PED*(1+cv), altasFall=ped1*(F0-fa);
+    const L=[
+      {r:'A',t:'Menor pérdida de base',s:'bajas evitadas × 42 × 6 × 45 %',v:evit*val,x:f0(evit)+' bajas evitadas'},
+      {r:'A',t:'Altas netas por conversión',s:'altas extra × 42 × 6 × 45 %',v:altasVenta*val,x:f0(altasVenta)+' altas extra'},
+      {r:'A',t:'Mayor margen por cliente',s:'aceptan × aumento × 6 × 45 %',v:me*au*H*M,x:f0(me)+' clientes'},
+      {r:'B',t:'Pedidos que ya no se atascan',s:'altas destrabadas × 42 × 6 × 45 %',v:altasFall*val,x:f0(altasFall)+' altas destrabadas'},
+      {r:'C',t:'Cobros recuperados',s:'MRR recuperado × 6 × 45 %',v:re*H*M,x:usd(re)+' de MRR'},
+      {r:'D',t:'Descuentos de retención',s:'retenidos con descuento × 54',v:-evit*de*DESC,x:f0(evit*de)+' descuentos'},
+      {r:'D',t:'Costo de operar el programa',s:'supuesto del curso por mes',v:-COSTO,x:'US$25.000 al mes'}
+    ];
+    const BR={A:{n:'Más margen recurrente'},B:{n:'Menos ingresos no realizados'},C:{n:'Ingresos recuperados'},D:{n:'Menor costo por resultado'}};
+    Object.keys(BR).forEach(k=>BR[k].v=L.filter(l=>l.r===k).reduce((a,l)=>a+l.v,0));
+    const total=Object.values(BR).reduce((a,b)=>a+b.v,0);
+    // dibujo
+    const rows=L.length, RY=58, Y0=14, maxA=Math.max(30000,...L.map(l=>Math.abs(l.v)));
+    let h='';
+    const pos={};let i=0;
+    ['A','B','C','D'].forEach(k=>{const idx=L.map((l,j)=>l.r===k?j:-1).filter(j=>j>=0);pos[k]=(Y0+idx[0]*RY+Y0+idx[idx.length-1]*RY+44)/2;});
+    const ry=(pos.A+pos.D)/2;
+    h+='<rect x="8" y="'+(ry-40)+'" width="132" height="80" rx="10" class="a21-root"/>'+
+       '<text x="74" y="'+(ry-14)+'" text-anchor="middle" class="a21-s">Contribución de</text><text x="74" y="'+(ry+2)+'" text-anchor="middle" class="a21-s">una cohorte a 6 meses</text>'+
+       '<text x="74" y="'+(ry+26)+'" text-anchor="middle" class="a21-v" style="font-size:15px;fill:'+(total>=0?'var(--good)':'var(--warm)')+'">'+usd(total)+'</text>';
+    ['A','B','C','D'].forEach(k=>{
+      const b=BR[k], y=pos[k];
+      h+='<path d="M140 '+ry+' C165 '+ry+' 165 '+y+' 190 '+y+'" class="a21-ln"/>'+
+         '<rect x="190" y="'+(y-26)+'" width="150" height="52" rx="9" class="a21-br'+(b.v<0?' neg':'')+'"/>'+
+         '<text x="265" y="'+(y-5)+'" text-anchor="middle" class="a21-n">'+BR[k].n.split(' ').slice(0,2).join(' ')+'</text>'+
+         '<text x="265" y="'+(y+8)+'" text-anchor="middle" class="a21-n">'+BR[k].n.split(' ').slice(2).join(' ')+'</text>'+
+         '<text x="265" y="'+(y+21)+'" text-anchor="middle" class="a21-v" style="fill:'+(b.v>=0?'var(--good)':'var(--warm)')+'">'+usd(b.v)+'</text>';
+    });
+    L.forEach((l,j)=>{
+      const y=Y0+j*RY, cy=y+22, by=pos[l.r];
+      h+='<path d="M340 '+by+' C355 '+by+' 355 '+cy+' 370 '+cy+'" class="a21-ln" style="stroke-width:1.2"/>'+
+         '<rect x="370" y="'+y+'" width="322" height="44" rx="7" class="a21-lf"/>'+
+         '<text x="380" y="'+(y+18)+'" class="a21-n">'+l.t+'</text><text x="380" y="'+(y+35)+'" class="a21-s">'+l.x+'</text>';
+      const w=Math.min(1,Math.abs(l.v)/maxA)*160;
+      h+='<rect x="524" y="'+(y+26)+'" width="'+w+'" height="9" rx="3" class="'+(l.v>=0?'a21-pos':'a21-neg')+'"/>'+
+         '<text x="684" y="'+(y+17)+'" text-anchor="end" class="a21-v">'+usd(l.v)+'</text>';
+    });
+    $('#a21-svg').innerHTML=h;
+    // lectura
+    const nuevos=evit+altasVenta+altasFall, mrrExtra=nuevos*ARPU+me*au+re;
+    const arpuNuevo=(N*ARPU+mrrExtra)/(N+nuevos);
+    const netas0=PED*(1-F0)-1500, netas1=PED*(1+cv)*(1-fa)-(1500-evit);
+    const dom=L.slice().sort((a,b)=>Math.abs(b.v)-Math.abs(a.v))[0];
+    $('#a21-out').innerHTML=
+      '<span class="'+(total>=0?'big':'warn')+'">Contribución de la cohorte: '+usd(total)+' a seis meses'+(total<0?' · las ramas no alcanzan a pagar el costo del programa':'')+'</span>'+
+      '<span>Altas netas del mes: '+f0(netas0)+' hoy y '+f0(netas1)+' con los agentes. ARPU: US$42,00 hoy y US$'+f0(arpuNuevo,2)+' después.</span>'+
+      '<span>La hoja que más pesa es «'+dom.t.toLowerCase()+'» ('+usd(dom.v)+'). Sin la hoja de retención, el resto del árbol vale '+usd(L.reduce((a,l)=>a+l.v,0)-L[0].v)+'.</span>'+
+      '<span>Fíjate en la interacción: las altas que el agente de ventas agrega también pueden atascarse, así que la mejora de conversión y la de fallout no se suman sin más.</span>';
+  }
+  ['#a21-ch','#a21-cv','#a21-fa','#a21-me','#a21-au','#a21-re','#a21-de'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const ARPU=42, M=.45;
+  const f0=(x,d)=>x.toLocaleString('de-DE',{maximumFractionDigits:d||0,minimumFractionDigits:d||0});
+  const usd=x=>'US$'+f0(x);
+  function calc(){
+    const B=+$('#a22-b').value, ch=+$('#a22-s').value/100, r=+$('#a22-r').value/100, s=1-ch;
+    $('#a22-bv').textContent=f0(B);$('#a22-sv').textContent=f0(ch*100,1)+' %';$('#a22-rv').textContent=f0(r*100)+' %';
+    const mes=[];let tot=0;
+    for(let t=1;t<=12;t++){let v=0;for(let k=1;k<=t;k++)v+=B*ARPU*Math.pow(s,t-k);v*=(1-r);mes.push(v);tot+=v;}
+    const naive=B*12*ARPU*12, flat=B*12*ARPU;
+    const X0=70,Y0=240,W=610,Hh=200, top=flat*1.08, y=v=>Y0-v/top*Hh;
+    let h='<line x1="'+X0+'" y1="'+Y0+'" x2="'+(X0+W)+'" y2="'+Y0+'" class="a22-eje"/>';
+    [0,.25,.5,.75,1].forEach(q=>{const v=flat*q;h+='<line x1="'+X0+'" y1="'+y(v)+'" x2="'+(X0+W)+'" y2="'+y(v)+'" class="a22-eje" style="stroke-dasharray:2 4"/><text x="'+(X0-6)+'" y="'+(y(v)+4)+'" text-anchor="end" class="a22-t">'+f0(v)+'</text>';});
+    mes.forEach((v,i)=>{const x=X0+8+i*(W-8)/12, w=(W-8)/12-8;
+      h+='<rect x="'+x+'" y="'+y(flat)+'" width="'+w+'" height="'+(y(v)-y(flat))+'" class="a22-sob"/>'+
+         '<rect x="'+x+'" y="'+y(v)+'" width="'+w+'" height="'+(Y0-y(v))+'" rx="2" class="a22-bar"/>'+
+         '<text x="'+(x+w/2)+'" y="'+(Y0+15)+'" text-anchor="middle" class="a22-t">'+(i+1)+'</text>';});
+    h+='<line x1="'+X0+'" y1="'+y(flat)+'" x2="'+(X0+W)+'" y2="'+y(flat)+'" class="a22-ing"/>'+
+       '<text x="'+(X0+8)+'" y="'+(y(flat)-8)+'" class="a22-l">Cuenta ingenua: '+usd(flat)+' al mes × 12 = '+usd(naive)+'</text>'+
+       '<text x="'+(X0+8)+'" y="'+(Y0+36)+'" class="a22-b">Por cohortes: '+usd(tot)+' en el año</text>'+
+       '<text x="6" y="14" class="a22-t">US$ de ingreso al mes</text><text x="'+(X0+W)+'" y="'+(Y0+36)+'" text-anchor="end" class="a22-t">mes del año</text>';
+    $('#a22-svg').innerHTML=h;
+    const pct=tot/naive*100, sobra=naive-tot;
+    $('#a22-out').innerHTML=
+      '<span class="'+(pct<60?'warn':'big')+'">Por cohortes el año vale '+usd(tot)+' de ingreso, el '+f0(pct)+' % de la cuenta por doce ('+usd(naive)+')</span>'+
+      '<span>Sobran '+usd(sobra)+' de ingreso que la cuenta ingenua cuenta y no existe. En contribución (45 %): '+usd(tot*M)+' frente a '+usd(naive*M)+'.</span>'+
+      '<span>La escalera sola (sin supervivencia ni reemplazo) ya baja el resultado al 54 %; cada punto de churn de los retenidos y cada punto de reemplazo lo bajan más.</span>'+
+      '<span>Al final del año quedan unos '+f0(B*(1-r)*(s===1?12:(1-Math.pow(s,12))/(1-s)))+' clientes retenidos de las 12 cohortes, no '+f0(B*12)+'.</span>';
+  }
+  ['#a22-b','#a22-s','#a22-r'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const AG=['ret','ven','ofe','act','ing'];
+  const R=[
+    {t:'Héctor (casa 118) se queda tras la reparación',v:81.00,def:['ret'],due:'ret',why:'Héctor paga Hogar 200 (US$30): 30 × 6 × 45 %. Lo causó la reparación y el diagnóstico: es de retención.'},
+    {t:'Héctor, ya retenido, sube a 500 (+US$15)',v:40.50,def:['ret','ofe'],due:'ofe',why:'Solo la mejora es de la oferta; el cliente ya lo contó retención.'},
+    {t:'Elena (48211) sube a 500 con «Sube a 500»',v:40.50,def:['ofe'],due:'ofe',why:'Cliente que no estaba en riesgo: es solo de la oferta.'},
+    {t:'Consulta de Las Acacias con puerto libre, Hogar 500',v:121.50,def:['ven'],due:'ven',why:'Venta que se cierra, instala y factura: de ventas.'},
+    {t:'Casa 238: la venta del pedido PC-49238',v:121.50,def:['ven','act'],due:'ven',why:'La venta ya fue un alta de ventas; activaciones solo adelantó la factura.'},
+    {t:'Casa 238: 12 días de primera factura adelantada',v:8.10,def:['act'],due:'act',why:'Lo único incremental de activaciones: 45 ÷ 30 × 12 × 45 %.'},
+    {t:'Diego Fuentes (48221) empieza a pagar su servicio',v:121.50,def:['ing'],due:'ing',why:'Servicio activo sin cargo que ahora se cobra: de ingresos.'},
+    {t:'Nora Vidal (48203): se le devuelven dos facturas cobradas de más (2 × US$45)',v:-90.00,def:['ing'],due:'ing',why:'Un ajuste a favor de la clienta también cuenta, y resta.'}
+  ];
+  const NOM={ret:'retención',ven:'ventas',ofe:'oferta',act:'activaciones',ing:'ingresos'};
+  const claim=R.map(r=>new Set(r.def));
+  const f2=x=>x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const usd=x=>(x<0?'−':'')+'US$'+f2(Math.abs(x));
+  const tb=document.querySelector('#a23-tab tbody');
+  function armar(){
+    tb.innerHTML='';
+    R.forEach((r,i)=>{
+      const tr=document.createElement('tr');
+      let h='<td>'+r.t+'<div class="a23-due">Dueño por la cadena causal: '+NOM[r.due]+'. '+r.why+'</div></td>';
+      AG.forEach(a=>{h+='<td class="c"><input type="checkbox" data-i="'+i+'" data-a="'+a+'" aria-label="'+a+' reclama: '+r.t.replace(/"/g,'')+'"'+(claim[i].has(a)?' checked':'')+'></td>';});
+      h+='<td class="v">'+usd(r.v)+'</td>';
+      tr.innerHTML=h;tb.appendChild(tr);
+    });
+    tb.querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{const s=claim[+c.dataset.i];c.checked?s.add(c.dataset.a):s.delete(c.dataset.a);calc();}));
+  }
+  function calc(){
+    let rep=0, uni=0, dup=0;
+    R.forEach((r,i)=>{const n=claim[i].size;rep+=r.v*n;if(n>0)uni+=r.v;if(n>1)dup++;tb.rows[i].classList.toggle('dup',n>1);});
+    const sob=rep-uni, mx=Math.max(rep,uni,1);
+    const bar=(y,l,v,c)=>'<text x="6" y="'+(y+14)+'" class="a23-t">'+l+'</text><rect x="6" y="'+(y+20)+'" width="'+Math.max(0,Math.abs(v)/mx*500)+'" height="14" rx="3" style="fill:'+c+'"/><text x="'+(Math.max(0,Math.abs(v)/mx*500)+14)+'" y="'+(y+32)+'" class="a23-v">'+usd(v)+'</text>';
+    $('#a23-svg').innerHTML=bar(0,'Lo que suman los informes de los agentes',rep,'var(--warm)')+bar(50,'Lo que vale, contado una sola vez',uni,'var(--good)')+bar(100,'Sobrecuenta',sob,'var(--accent)');
+    const sinDue=R.some((r,i)=>claim[i].size===0&&r.v>0);
+    $('#a23-out').innerHTML=
+      '<span class="'+(sob>0.005?'warn':'ok')+'">'+(sob>0.005?'Los informes suman '+usd(rep)+' pero el valor real es '+usd(uni)+': sobran '+usd(sob)+' ('+f2(rep?sob/rep*100:0)+' % de lo reportado), en '+dup+' beneficio'+(dup>1?'s':'')+' reclamado'+(dup>1?'s':'')+' por más de un agente.':'Sin sobrecuenta: cada beneficio lo reclama un solo agente y lo reportado coincide con lo que vale.')+'</span>'+
+      (sinDue?'<span class="warn">Hay un beneficio que nadie reclama: se está perdiendo de los informes.</span>':'')+
+      '<span>Con la regla del dueño único, el valor es '+usd(R.reduce((a,r)=>a+r.v,0))+' y no cambia: la regla no inventa ni borra dinero, solo evita contarlo dos veces.</span>';
+  }
+  $('#a23-due').addEventListener('click',()=>{R.forEach((r,i)=>{claim[i]=new Set([r.due]);});armar();calc();});
+  $('#a23-res').addEventListener('click',()=>{R.forEach((r,i)=>{claim[i]=new Set(r.def);});armar();calc();});
+  armar();calc();
+})();
+</script>
+</body>
+</html>

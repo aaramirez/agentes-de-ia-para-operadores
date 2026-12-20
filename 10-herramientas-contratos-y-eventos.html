@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Herramientas y eventos · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="herramientas-contratos-y-eventos">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 17</span><h1>Herramientas, contratos y eventos: cómo un agente toca el CRM, el BSS y el OSS</h1><p class="lede">Un agente que habla bien pero no puede tocar nada no vende ni retiene. Uno que toca todo sin control es un riesgo. Este capítulo arma la puerta por la que pasa cada acción: el contrato de cada herramienta, la clave que evita los duplicados, los traductores hacia los sistemas reales y los eventos que avisan lo ocurrido, a veces dos veces.</p><p class="descargas"><a href="10-herramientas-contratos-y-eventos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Un lunes a las 10:14, Nicolás Mena, el administrador del <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con clientes) de Fibra Ejemplo, revisa el registro de una prueba. El <code>agente-ventas</code> le creó un pedido a un prospecto de la casa 220 de Las Acacias. El <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio: precios, pedidos y facturas) tardó ocho segundos en contestar, el agente creyó que había fallado y lo intentó de nuevo. El BSS, que sí había creado el primer pedido, creó un segundo. Resultado: dos pedidos, dos órdenes de instalación y dos visitas de técnico para la misma casa. Nadie perdió dinero porque era una prueba; en producción habría pasado en silencio.</p><p>La solución no es «un agente más cuidadoso». Es una puerta que sepa que ese segundo intento es el mismo primero. Este capítulo construye esa puerta, los contratos que la gobiernan y los eventos que, desde los sistemas, cuentan qué ocurrió. Si la arquitectura del capítulo 9 es el plano de una casa, este es su cerradura y su timbre.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el mostrador de un banco. Tú no entras a la bóveda: llenas un formulario y se lo das a un cajero. El cajero comprueba que el formulario esté completo, que seas tú y que tengas permiso para mover esa cuenta y ese monto; hace la operación y te entrega un recibo con un número. Si la fila se atasca y vuelves a presentar el mismo formulario con el mismo número, el cajero ve que ya lo procesó y te da el mismo recibo, en lugar de pagarte dos veces. Y al final del día, otro empleado compara los recibos con los libros. La puerta de herramientas es el cajero; el contrato es el formulario; la clave de idempotencia es el número del formulario; el empleado que cuadra los recibos con los libros al final del día es la comprobación final.</p></div></section>
+<section><h2>La puerta de herramientas</h2><div class="prose"><p>Una <b>herramienta</b> (<i>tool</i>) es una acción con nombre que un agente puede pedir: <code>check_coverage</code> consulta la cobertura de una dirección, <code>get_price_quote</code> calcula una cotización, <code>create_product_order</code> crea un pedido. Una <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) es la puerta por la que un sistema ofrece sus funciones a otros programas. La <b>puerta de herramientas</b> (<i>tool gateway</i>) es el único camino entre un agente y las APIs de los sistemas. Cada llamada pasa por cinco comprobaciones, en este orden:</p><ol class="steps"><li><span><b>El contrato.</b> ¿La llamada tiene todos sus campos, del tipo correcto y con valores válidos? Si no, se rechaza antes de molestar a nadie.</span></li><li><span><b>La autorización por operación y por objeto.</b> ¿Este agente puede usar esta herramienta (operación)? ¿Y puede usarla sobre esta cuenta de este cliente (objeto)? Tener permiso sobre «ajustar facturas» no da permiso sobre la cuenta de cualquiera. Para quien conoce el término, son los permisos (<i>scopes</i>) del agente, más una regla sobre qué objetos toca.</span></li><li><span><b>La cuota</b> (<i>quota</i>, el máximo de llamadas permitido en un periodo). ¿No se pasó de llamadas? Por ejemplo, 30 lecturas por minuto y 5 escrituras por caso (números de ejemplo). Un agente atrapado en un ciclo se frena solo.</span></li><li><span><b>El límite económico.</b> ¿El monto está dentro de lo permitido? El agente de retención no puede acreditar más de US$54 por cliente (el 20 % de Hogar 500 durante seis meses), sin importar lo que le diga un ticket.</span></li><li><span><b>La auditoría.</b> Cada llamada, aceptada o rechazada, queda registrada con quién, qué, sobre qué cliente, con qué finalidad y con qué resultado.</span></li></ol><p>Mira un caso. Nora Vidal (cliente 48203) fue dada de baja en la red y siguió facturada. El <code>agente-ingresos</code> propone devolverle US$30. La puerta comprueba el contrato (¿cuenta <code>CF-48203</code>, monto, motivo?), la operación (ese agente puede proponer ajustes), el objeto (la cuenta pertenece al cliente 48203 del caso) y el límite. Si el agente hubiera escrito por error <code>CF-48221</code>, la cuenta de Diego Fuentes, la puerta rechaza la llamada («la cuenta no pertenece al cliente del caso») y el BSS nunca se entera.</p></div><figure class="fig fig-flujo" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 520" role="img" aria-label="Flujo de una llamada por la puerta de herramientas: el agente de ventas pide crear un pedido; la puerta valida el contrato, autoriza por operación y por objeto, revisa la cuota y el límite económico y registra la llamada; el adaptador traduce la petición a la API de pedidos TMF622 del BSS; el BSS responde con el pedido creado; la puerta devuelve un recibo al agente. Si falta un permiso, la puerta responde con un rechazo y el sistema nunca se entera">
+  <defs>
+    <marker id="a101-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="a101-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a101-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="10" y="10" width="150" height="50" rx="10" class="c-apl"/><text x="85" y="40" text-anchor="middle" class="t t-b">agente-ventas</text>
+  <rect x="215" y="10" width="150" height="50" rx="10" class="c-tra"/><text x="290" y="40" text-anchor="middle" class="t t-b">Puerta</text>
+  <rect x="420" y="10" width="150" height="50" rx="10" class="d-oper"/><text x="495" y="40" text-anchor="middle" class="t t-b">Adaptador</text>
+  <rect x="610" y="10" width="140" height="50" rx="10" class="d-sis"/><text x="680" y="40" text-anchor="middle" class="t t-b">BSS</text>
+  <line x1="85" y1="60" x2="85" y2="505" class="vida"/><line x1="290" y1="60" x2="290" y2="505" class="vida"/><line x1="495" y1="60" x2="495" y2="505" class="vida"/><line x1="680" y1="60" x2="680" y2="505" class="vida"/>
+  <line x1="87" y1="90" x2="288" y2="90" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a101-apl)"/>
+  <text x="95" y="82" class="t">① create_product_order</text>
+  <rect x="220" y="104" width="140" height="150" rx="8" class="c-tra"/>
+  <text x="290" y="126" text-anchor="middle" class="t t-b">La puerta revisa</text>
+  <text x="290" y="150" text-anchor="middle" class="t">el contrato</text><text x="290" y="170" text-anchor="middle" class="t">operación y objeto</text><text x="290" y="190" text-anchor="middle" class="t">cuota de llamadas</text><text x="290" y="210" text-anchor="middle" class="t">límite económico</text><text x="290" y="230" text-anchor="middle" class="t">y deja auditoría</text>
+  <line x1="292" y1="282" x2="87" y2="282" class="ln" style="stroke:var(--warm);stroke-width:2.4;stroke-dasharray:6 4" marker-end="url(#a101-w)"/>
+  <text x="98" y="274" class="t" style="fill:var(--warm);font-weight:700">✗ sin permiso: rechazo</text>
+  <text x="98" y="302" class="t t-m">el sistema nunca se entera</text>
+  <line x1="292" y1="336" x2="493" y2="336" class="ln" style="stroke-width:2" marker-end="url(#a101-oper)"/>
+  <text x="302" y="328" class="t">② pedido canónico</text>
+  <line x1="497" y1="372" x2="678" y2="372" class="ln" style="stroke-width:2" marker-end="url(#a101-oper)"/>
+  <text x="506" y="364" class="t">③ TMF622</text>
+  <line x1="678" y1="408" x2="497" y2="408" class="ln" style="stroke-width:2" marker-end="url(#a101-oper)"/>
+  <text x="520" y="400" class="t">④ 201 y PC-…</text>
+  <line x1="493" y1="440" x2="292" y2="440" class="ln" style="stroke-width:2" marker-end="url(#a101-oper)"/>
+  <text x="302" y="432" class="t">⑤ estado normalizado</text>
+  <line x1="288" y1="480" x2="87" y2="480" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a101-apl)"/>
+  <text x="98" y="472" class="t">⑥ recibo de ejecución</text>
+</svg></div><figcaption><b>Una llamada por la puerta de herramientas.</b> Cuatro participantes: el agente de ventas, la puerta, el adaptador y el BSS. ① El agente pide <code>create_product_order</code>. En la puerta, un recuadro lista lo que revisa: el contrato, la operación y el objeto, la cuota, el límite económico, y deja auditoría. Si falta un permiso, la puerta responde con un rechazo (línea punteada naranja) y el sistema nunca se entera. Si todo está bien: ② la puerta entrega un pedido canónico al adaptador, ③ que lo traduce a la API TMF622 del BSS; ④ el BSS responde con el pedido creado y su identificador; ⑤ el adaptador normaliza el estado y ⑥ la puerta devuelve un recibo al agente.</figcaption></figure><div class="prose"><p>Esta puerta es la misma que la plataforma interna de IA ofrece a todos sus agentes, con protocolos como <b>MCP</b> (<i>Model Context Protocol</i>, protocolo de contexto de modelos: una forma estándar de ofrecer herramientas a un modelo); ese lado está en <a href="https://aaramirez.github.io/plataforma-agentica-empresarial/10-herramientas-y-mcp.html" target="_blank" rel="noopener">«Plataforma agéntica empresarial»</a>. Lo propio de este curso es el contrato de cada herramienta comercial.</p></div></section>
+<section><h2>El contrato canónico de una herramienta</h2><div class="prose"><p>Un <b>contrato</b> (<i>contract</i>) es el acuerdo escrito de qué entra y qué sale de una herramienta. <b>Canónico</b> (<i>canonical</i>) quiere decir que es el mismo para todos los agentes y no depende del sistema que hay detrás: el agente pide <code>check_coverage</code> igual, aunque mañana el <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte de operaciones: la red y sus órdenes) cambie de proveedor. El contrato tiene cuatro partes.</p><p><b>La entrada</b> (<i>input</i>): lo que se pregunta, con campos y tipos fijos. La dirección no es «calle Los Sauces 14, por el parque»: es un identificador normalizado como <code>DIR-ACA-14-220</code>. Así el agente no puede mandar texto libre donde el sistema espera un código.</p><p><b>El contexto de ejecución</b> (<i>execution context</i>): quién y para qué.</p><ul><li><code>correlation_id</code>: el hilo que une todo lo de un caso, de la conversación a la factura.</li><li><code>actor_id</code>: qué agente llama, por ejemplo <code>agente-ventas</code>.</li><li><code>customer_subject_id</code>: de qué cliente o prospecto se trata.</li><li><code>purpose</code>: la <b>finalidad</b> (<i>purpose</i>), el motivo declarado de la llamada, como <code>new_service_sale</code> o <code>revenue_assurance</code>. Limita qué datos se devuelven.</li><li><code>consent_reference</code>: la referencia al <b>consentimiento</b> registrado, cuando la finalidad es comercial.</li></ul><p><b>La respuesta</b> (<i>response</i>): no solo el dato, también su <b>evidencia</b>: <code>status</code>, <code>evidence_source</code> (qué sistema lo dijo), <code>data_freshness_seconds</code> (qué tan fresco es) y <code>conditions</code> (lo que falta cumplir). Un agente que recibe «elegible» sin saber de dónde salió ni de cuándo es, no tiene cómo decidir si fiarse.</p><p><b>La identidad de la herramienta</b>: nombre, versión y <code>operation_type</code> (<code>read</code> o <code>write</code>). La versión permite cambiar el contrato sin romper a los agentes viejos.</p><p>Así se ve un contrato de lectura, escrito en <b>JSON</b> (<i>JavaScript Object Notation</i>, notación de objetos de JavaScript: texto con pares «campo: valor» que cualquier lenguaje lee). Los nombres de los campos van en inglés porque son los del contrato; sus valores de negocio, en español:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "tool_name": "check_coverage",</span>
+<span class="ln">  "version": "1.0.0",</span>
+<span class="ln">  "operation_type": "read",</span>
+<span class="ln">  "input": {</span>
+<span class="ln">    "normalized_address_id": "DIR-ACA-14-220",</span>
+<span class="ln">    "requested_product_id": "hogar_500"</span>
+<span class="ln">  },</span>
+<span class="ln">  "execution_context": {</span>
+<span class="ln">    "correlation_id": "corr-20261221-0042",</span>
+<span class="ln">    "actor_id": "agente-ventas",</span>
+<span class="ln">    "customer_subject_id": "prospect-0042",</span>
+<span class="ln">    "purpose": "new_service_sale",</span>
+<span class="ln">    "consent_reference": "cons-7731"</span>
+<span class="ln">  },</span>
+<span class="ln">  "response": {</span>
+<span class="ln">    "status": "eligible",</span>
+<span class="ln">    "evidence_source": "factibilidad",</span>
+<span class="ln">    "data_freshness_seconds": 25,</span>
+<span class="ln">    "offer_ids": ["hogar_500_12m"],</span>
+<span class="ln">    "conditions": ["instalacion_con_tecnico"]</span>
+<span class="ln">  }</span>
+<span class="ln">}</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Este formato lo diseñó el curso para enseñar; TM Forum y los proveedores publican los suyos, distintos. La forma exacta de describirlo es un <b>esquema JSON</b> (<i>JSON Schema</i>): un vocabulario con el que se declara qué campos tiene un JSON, de qué tipo y cuáles son obligatorios. La puerta usa ese esquema para rechazar lo que no lo cumple.</p><p>Compara dos consultas. La de la casa 220 de Las Acacias contesta <code>eligible</code> con 25 segundos de antigüedad. La de Clara Vargas (<code>DIR-ROB-03-045</code>, Los Robles) contesta <code>not_covered</code>. En el contrato, ese «no» es un resultado tan válido como un «sí»: el agente, en lugar de inventar una fecha de instalación, registra a Clara en la lista de espera <code>LE-0089</code> y le avisa cuando haya factibilidad. La evidencia (<code>evidence_source: factibilidad</code>) es lo que le permite decir «no» con seguridad.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Anatomía de un contrato de herramienta. A la izquierda, el contrato de una lectura con cinco bloques: nombre y versión, tipo de operación, entrada, contexto de ejecución (correlación, actor, sujeto, finalidad y referencia de consentimiento) y respuesta con estado, fuente de la evidencia y frescura de los datos. A la derecha, lo que agrega una escritura: clave de idempotencia, referencia de aprobación, versión de la política, precondiciones, vencimiento, compensación y recibo">
+  <text x="10" y="20" class="t t-xs t-b t-m">UNA LECTURA LLEVA</text>
+  <text x="400" y="20" class="t t-xs t-b k-red">UNA ESCRITURA AGREGA</text>
+  <rect x="10" y="30" width="360" height="52" rx="8" class="c-apl"/><text x="24" y="52" class="t t-b">Identidad de la herramienta</text><text x="24" y="72" class="t t-mono">tool_name · version · operation_type</text>
+  <rect x="10" y="92" width="360" height="52" rx="8" class="c-tra"/><text x="24" y="114" class="t t-b">Entrada</text><text x="24" y="134" class="t t-mono">input: dirección y producto pedido</text>
+  <rect x="10" y="154" width="360" height="142" rx="8" class="c-red"/><text x="24" y="176" class="t t-b">Contexto de ejecución</text>
+  <text x="24" y="200" class="t t-mono">correlation_id   un hilo por caso</text><text x="24" y="222" class="t t-mono">actor_id         agente-ventas</text><text x="24" y="244" class="t t-mono">customer_subject_id</text><text x="24" y="266" class="t t-mono">purpose          finalidad</text><text x="24" y="288" class="t t-mono">consent_reference</text>
+  <rect x="10" y="306" width="360" height="144" rx="8" class="c-enl"/><text x="24" y="328" class="t t-b">Respuesta</text>
+  <text x="24" y="352" class="t t-mono">status            eligible</text><text x="24" y="374" class="t t-mono">evidence_source   quién lo dijo</text><text x="24" y="396" class="t t-mono">data_freshness_seconds</text><text x="24" y="418" class="t t-mono">conditions        lo que falta</text>
+  <rect x="400" y="30" width="350" height="420" rx="10" class="caja" style="stroke:var(--warm);stroke-width:2;stroke-dasharray:6 5"/>
+  <text x="418" y="58" class="t t-mono t-b">idempotency_key</text><text x="418" y="78" class="t t-m">la misma clave, el mismo efecto</text>
+  <text x="418" y="112" class="t t-mono t-b">approval_reference</text><text x="418" y="132" class="t t-m">quién aprobó y cuándo</text>
+  <text x="418" y="166" class="t t-mono t-b">policy_version</text><text x="418" y="186" class="t t-m">con qué reglas se decidió</text>
+  <text x="418" y="220" class="t t-mono t-b">preconditions</text><text x="418" y="240" class="t t-m">lo que debe seguir cierto</text>
+  <text x="418" y="274" class="t t-mono t-b">expires_at</text><text x="418" y="294" class="t t-m">después de esto, se pide de nuevo</text>
+  <text x="418" y="328" class="t t-mono t-b">compensation</text><text x="418" y="348" class="t t-m">cómo se deshace si algo falla</text>
+  <text x="418" y="382" class="t t-mono t-b">receipt</text><text x="418" y="402" class="t t-m">recibo: qué se hizo y con qué identificador</text>
+  <text x="418" y="436" class="t t-m">Cada campo cierra un riesgo del capítulo 14.</text>
+</svg></div><figcaption><b>Anatomía de un contrato.</b> A la izquierda, lo que lleva una lectura, en cuatro bloques: identidad de la herramienta (nombre, versión, tipo de operación), entrada, contexto de ejecución (correlación, actor, sujeto, finalidad y consentimiento) y respuesta (estado, fuente de la evidencia, frescura y condiciones). A la derecha, con borde punteado, lo que agrega una escritura: la clave de idempotencia, la referencia de aprobación, la versión de la política, las precondiciones, el vencimiento, la compensación y el recibo.</figcaption></figure><div class="prose"><p>Edita tú mismo una llamada y mira qué hace la puerta.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Valida un contrato</h3></div><p class="hint">Elige una llamada de ejemplo y edita el JSON: borra el consentimiento, cambia una dirección por texto libre, cambia el agente, quita la clave de idempotencia o cambia la cuenta de otro cliente. La puerta lista cada hallazgo con su código y el motivo por el que existe esa regla, y dice si deja pasar la llamada o la rechaza.</p><style>
+[id="10-lab-1"] .a10a-ed{width:100%;box-sizing:border-box;min-height:330px;font:500 .78rem/1.45 var(--f-mono);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical;tab-size:2}
+[id="10-lab-1"] .a10a-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+[id="10-lab-1"] .a10a-lista{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+[id="10-lab-1"] .a10a-lista li{border-left:4px solid var(--warm);background:var(--paper);border-radius:6px;padding:7px 10px;font-size:.86rem}
+[id="10-lab-1"] .a10a-lista code{font-family:var(--f-mono);font-size:.82rem;color:var(--accent)}
+[id="10-lab-1"] .a10a-lista .por{display:block;color:var(--muted);margin-top:2px}
+[id="10-lab-1"] .a10a-veredicto{padding:10px 12px;border-radius:8px;font-weight:700;margin-bottom:10px}
+[id="10-lab-1"] .a10a-veredicto.si{background:var(--good-soft);color:var(--good)}
+[id="10-lab-1"] .a10a-veredicto.no{background:var(--warm-soft);color:var(--warm)}
+@media (max-width:640px){[id="10-lab-1"] .a10a-cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="opciones">
+  <label>Llamada de ejemplo
+    <select id="a10a-pre"></select></label>
+</div>
+<div class="a10a-cols">
+  <div><label for="a10a-ed" class="hint">Llamada a la herramienta (JSON): edítala.</label>
+    <textarea id="a10a-ed" class="a10a-ed" spellcheck="false" aria-describedby="a10a-ay"></textarea>
+    <p class="hint" id="a10a-ay">La puerta valida al escribir. «Ahora» en estas pruebas es el 21 de diciembre de 2026 a las 10:00.</p></div>
+  <div><div id="a10a-ver" class="a10a-veredicto"></div><ul class="a10a-lista" id="a10a-lis"></ul></div>
+</div>
+<div class="readout texto" id="a10a-out" aria-live="polite"></div></div></section>
+<section><h2>Lo que agrega una herramienta de escritura</h2><div class="prose"><p>Leer es seguro; escribir cambia el mundo. Una herramienta de escritura (<code>operation_type: "write"</code>) lleva, además del contrato de lectura, siete campos que cierran riesgos concretos:</p><div class="tbl"><table><thead><tr><th>Campo</th><th>Qué es</th><th>Qué riesgo cierra</th></tr></thead><tbody><tr><td><code>idempotency_key</code></td><td>Una clave única por intento: la misma clave, el mismo efecto</td><td>Pedidos y ajustes duplicados</td></tr><tr><td><code>approval_reference</code></td><td>Quién aprobó la acción y cuándo (una persona o una regla)</td><td>Escrituras sin autorización</td></tr><tr><td><code>policy_version</code></td><td>Con qué versión de las reglas se decidió</td><td>No poder explicar una decisión meses después</td></tr><tr><td><code>preconditions</code></td><td>Lo que debe seguir siendo cierto (el servicio sigue inactivo, la cotización sigue vigente)</td><td>Actuar con datos que cambiaron</td></tr><tr><td><code>expires_at</code></td><td>Hasta cuándo vale esta orden</td><td>Una aprobación vieja usada tarde</td></tr><tr><td><code>compensation</code></td><td>La acción que deshace esta (por ejemplo, cancelar el pedido)</td><td>Quedar a medias si algo falla después</td></tr><tr><td><code>receipt</code></td><td>El recibo: qué se hizo y con qué identificador</td><td>No poder demostrar lo ocurrido</td></tr></tbody></table></div><h3>Idempotencia: el botón del ascensor</h3><p>Una operación es <b>idempotente</b> (<i>idempotent</i>) cuando repetirla da el mismo resultado que hacerla una vez. Apretar el botón del ascensor diez veces no hace venir diez ascensores. En una red, las repeticiones son inevitables: una respuesta se pierde, un tiempo se agota, un agente reintenta. Sin idempotencia, cada reintento es un cobro, un pedido o una visita de más.</p><p>El mecanismo es sencillo. El agente (o la puerta, en su nombre) genera una <b>clave de idempotencia</b> (<i>idempotency key</i>) para cada intención, por ejemplo <code>corr-20261221-0042-create-1</code>: el caso, la acción y su número. La puerta guarda cada clave con su recibo. Si llega una segunda llamada con la misma clave, <b>no vuelve a llamar al BSS</b>: devuelve el recibo guardado. En el caso de Nicolás, el segundo intento habría recibido el mismo pedido <code>PC-49220</code> y habría quedado un solo pedido. El mismo mecanismo existe en muchas APIs de pagos (Stripe lo documenta con el encabezado <code>Idempotency-Key</code>); no está en TMF622, así que lo agrega la puerta.</p><p>Un detalle: la clave es <b>del intento</b>, no del cliente. Otro pedido para otra casa es otra intención, con otra clave; y si se reusa una clave con datos distintos, la puerta rechaza: es un error del agente.</p></div><figure class="fig fig-flujo" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Idempotencia en una escritura. El agente pide crear un pedido con la clave k1. La puerta lo manda al BSS, que crea el pedido PC-49220, pero la respuesta se pierde por un tiempo agotado. El agente reintenta con la misma clave k1. La puerta reconoce la clave, no vuelve a llamar al BSS y devuelve el mismo recibo con el mismo pedido. Resultado: un solo pedido">
+  <defs>
+    <marker id="a103-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="a103-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a103-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="40" y="10" width="170" height="50" rx="10" class="c-apl"/><text x="125" y="40" text-anchor="middle" class="t t-b">agente-ventas</text>
+  <rect x="295" y="10" width="170" height="50" rx="10" class="c-tra"/><text x="380" y="40" text-anchor="middle" class="t t-b">Puerta</text>
+  <rect x="550" y="10" width="170" height="50" rx="10" class="d-sis"/><text x="635" y="40" text-anchor="middle" class="t t-b">BSS</text>
+  <line x1="125" y1="60" x2="125" y2="455" class="vida"/><line x1="380" y1="60" x2="380" y2="455" class="vida"/><line x1="635" y1="60" x2="635" y2="455" class="vida"/>
+  <text x="10" y="92" class="t t-xs t-b t-m">PRIMER INTENTO</text>
+  <line x1="127" y1="116" x2="378" y2="116" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a103-apl)"/>
+  <text x="137" y="108" class="t">① crear pedido · clave k1</text>
+  <line x1="382" y1="150" x2="633" y2="150" class="ln" style="stroke-width:2" marker-end="url(#a103-g)"/>
+  <text x="392" y="142" class="t">② crear pedido</text>
+  <rect x="540" y="160" width="190" height="34" rx="6" class="d-sis"/><text x="635" y="182" text-anchor="middle" class="t">pedido PC-49220 creado</text>
+  <line x1="633" y1="216" x2="430" y2="216" class="ln" style="stroke:var(--warm);stroke-width:2.4;stroke-dasharray:6 4"/>
+  <text x="404" y="222" class="t" style="fill:var(--warm);font-weight:700">✗</text>
+  <text x="392" y="244" class="t" style="fill:var(--warm);font-weight:700">③ la respuesta se pierde</text>
+  <text x="137" y="270" class="t t-m">tiempo agotado: ¿se creó o no?</text>
+  <text x="10" y="306" class="t t-xs t-b t-m">REINTENTO, MISMA CLAVE</text>
+  <line x1="127" y1="330" x2="378" y2="330" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a103-apl)"/>
+  <text x="137" y="322" class="t">④ crear pedido · clave k1</text>
+  <rect x="290" y="346" width="180" height="48" rx="6" class="c-tra"/><text x="380" y="367" text-anchor="middle" class="t">k1 ya existe:</text><text x="380" y="385" text-anchor="middle" class="t">no llama al BSS</text>
+  <line x1="378" y1="424" x2="127" y2="424" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a103-apl)"/>
+  <text x="137" y="416" class="t">⑤ el mismo recibo: PC-49220</text>
+  <text x="400" y="448" class="t t-b">Un solo pedido, aunque la llamada se repitió.</text>
+</svg></div><figcaption><b>Un reintento sin efecto doble.</b> Tres participantes: el agente de ventas, la puerta y el BSS. Primer intento: ① el agente pide crear el pedido con la clave <code>k1</code>; ② la puerta lo manda al BSS, que crea el pedido <code>PC-49220</code>; ③ la respuesta se pierde (cruz naranja) y el agente no sabe si se creó. Reintento con la misma clave: ④ el agente repite la llamada con <code>k1</code>; la puerta reconoce la clave y no vuelve a llamar al BSS; ⑤ devuelve el mismo recibo con el pedido <code>PC-49220</code>. Resultado: un solo pedido, aunque la llamada se repitió.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Llama a un simulador de la puerta de herramientas: primero una lectura y luego una escritura sin aprobación</h3></div><p>Vas a ejecutar una puerta de herramientas simulada de Fibra Ejemplo, escrita en Python (unas 90 líneas), que valida contratos con <b>JSON Schema</b> y guarda los recibos de idempotencia. Hace cinco llamadas: dos lecturas de cobertura (Las Acacias y Los Robles), una escritura sin aprobación, la misma con aprobación y la misma otra vez. No usa claves, redes ni sistemas reales: el «BSS» es una lista en memoria. Necesitas Python 3.8 o más nuevo. Crea una carpeta, guarda el código como <code>puerta.py</code> y abre una terminal ahí.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import json</span>
+<span class="ln">from jsonschema import Draft202012Validator</span>
+<span class="ln"></span>
+<span class="ln"># Cada herramienta declara su tipo, quién puede llamarla y la forma de su entrada.</span>
+<span class="ln">HERRAMIENTAS = {</span>
+<span class="ln">    "check_coverage": {</span>
+<span class="ln">        "tipo": "read",</span>
+<span class="ln">        "actores": ["agente-ventas", "agente-activaciones"],</span>
+<span class="ln">        "entrada": {</span>
+<span class="ln">            "type": "object",</span>
+<span class="ln">            "required": ["normalized_address_id"],</span>
+<span class="ln">            "additionalProperties": False,</span>
+<span class="ln">            "properties": {</span>
+<span class="ln">                "normalized_address_id": {"type": "string", "pattern": "^DIR-(ACA|ROB)-[0-9]{2}-[0-9]{3}$"}</span>
+<span class="ln">            },</span>
+<span class="ln">        },</span>
+<span class="ln">    },</span>
+<span class="ln">    "request_billing_adjustment": {</span>
+<span class="ln">        "tipo": "write",</span>
+<span class="ln">        "actores": ["agente-retencion", "agente-ingresos"],</span>
+<span class="ln">        "entrada": {</span>
+<span class="ln">            "type": "object",</span>
+<span class="ln">            "required": ["billing_account", "amount_usd", "reason"],</span>
+<span class="ln">            "additionalProperties": False,</span>
+<span class="ln">            "properties": {</span>
+<span class="ln">                "billing_account": {"type": "string", "pattern": "^CF-[0-9]+$"},</span>
+<span class="ln">                "amount_usd": {"type": "number", "exclusiveMinimum": 0},</span>
+<span class="ln">                "reason": {"enum": ["baja_facturada", "tarifa_incorrecta"]},</span>
+<span class="ln">            },</span>
+<span class="ln">        },</span>
+<span class="ln">    },</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"># El sistema de registro simulado: lo que el agente nunca toca directamente.</span>
+<span class="ln">COBERTURA = {"DIR-ACA-14-220": "eligible", "DIR-ROB-03-045": "not_covered"}</span>
+<span class="ln">LIBRO_DE_AJUSTES = []   # el "BSS" donde quedan los ajustes</span>
+<span class="ln">RECIBOS = {}            # clave de idempotencia -&gt; recibo ya entregado</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def rechazar(codigo, detalle):</span>
+<span class="ln">    return {"status": "rejected", "code": codigo, "detail": detalle}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def llamar(c):</span>
+<span class="ln">    h = HERRAMIENTAS.get(c.get("tool_name"))</span>
+<span class="ln">    if not h:</span>
+<span class="ln">        return rechazar("unknown_tool", "la herramienta no está en el catálogo")</span>
+<span class="ln">    ctx = c.get("execution_context", {})</span>
+<span class="ln">    if ctx.get("actor_id") not in h["actores"]:</span>
+<span class="ln">        return rechazar("permission_denied", ctx.get("actor_id", "?") + " no puede usar " + c["tool_name"])</span>
+<span class="ln">    errores = [e.message for e in Draft202012Validator(h["entrada"]).iter_errors(c.get("input", {}))]</span>
+<span class="ln">    if errores:</span>
+<span class="ln">        return rechazar("invalid_input", errores)</span>
+<span class="ln">    if h["tipo"] == "write":</span>
+<span class="ln">        if not c.get("idempotency_key"):</span>
+<span class="ln">            return rechazar("missing_idempotency_key", "toda escritura lleva clave")</span>
+<span class="ln">        if not c.get("approval_reference"):</span>
+<span class="ln">            return rechazar("approval_required", "falta la referencia de aprobación")</span>
+<span class="ln">        clave = c["idempotency_key"]</span>
+<span class="ln">        if clave in RECIBOS:                      # el mismo intento otra vez</span>
+<span class="ln">            return dict(RECIBOS[clave], replayed=True)</span>
+<span class="ln">        LIBRO_DE_AJUSTES.append(c["input"])       # el efecto, una sola vez</span>
+<span class="ln">        RECIBOS[clave] = {"status": "done", "receipt": "REC-%04d" % len(LIBRO_DE_AJUSTES)}</span>
+<span class="ln">        return RECIBOS[clave]</span>
+<span class="ln">    # lectura</span>
+<span class="ln">    estado = COBERTURA.get(c["input"]["normalized_address_id"], "unknown")</span>
+<span class="ln">    return {"status": estado, "evidence_source": "factibilidad", "data_freshness_seconds": 25}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def mostrar(titulo, respuesta):</span>
+<span class="ln">    print(titulo)</span>
+<span class="ln">    print("  ", json.dumps(respuesta, ensure_ascii=False))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">lectura = {</span>
+<span class="ln">    "tool_name": "check_coverage",</span>
+<span class="ln">    "execution_context": {"actor_id": "agente-ventas", "correlation_id": "corr-1"},</span>
+<span class="ln">    "input": {"normalized_address_id": "DIR-ACA-14-220"},</span>
+<span class="ln">}</span>
+<span class="ln">mostrar("1. Lectura, Las Acacias", llamar(lectura))</span>
+<span class="ln">lectura["input"]["normalized_address_id"] = "DIR-ROB-03-045"</span>
+<span class="ln">mostrar("2. Lectura, Los Robles", llamar(lectura))</span>
+<span class="ln"></span>
+<span class="ln">ajuste = {</span>
+<span class="ln">    "tool_name": "request_billing_adjustment",</span>
+<span class="ln">    "execution_context": {"actor_id": "agente-ingresos", "correlation_id": "corr-2"},</span>
+<span class="ln">    "input": {"billing_account": "CF-48203", "amount_usd": 30, "reason": "baja_facturada"},</span>
+<span class="ln">    "idempotency_key": "corr-2-adjust-1",</span>
+<span class="ln">}</span>
+<span class="ln">mostrar("3. Escritura sin aprobación", llamar(ajuste))</span>
+<span class="ln">ajuste["approval_reference"] = "apr-fin-2210"</span>
+<span class="ln">mostrar("4. Escritura con aprobación", llamar(ajuste))</span>
+<span class="ln">mostrar("5. El mismo intento otra vez", llamar(ajuste))</span>
+<span class="ln">print("Ajustes en el libro:", len(LIBRO_DE_AJUSTES))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 94 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\python -m pip install jsonschema</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\python -X utf8 puerta.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv/bin/python -m pip install jsonschema</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv/bin/python puerta.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> las lecturas devuelven el estado con su fuente y su frescura: Las Acacias es <code>eligible</code> y Los Robles, <code>not_covered</code> (Clara Vargas va a la lista de espera, no a una fecha inventada). La escritura sin aprobación se rechaza con <code>approval_required</code> y el libro queda vacío. Con aprobación se ejecuta y devuelve un recibo; el quinto intento, idéntico, devuelve <b>el mismo recibo</b> con <code>replayed: true</code> y el libro sigue con un solo ajuste: eso es idempotencia. Pruébalo: cambia <code>CF-48203</code> por <code>48203</code> o <code>agente-ingresos</code> por <code>agente-ventas</code>.</p></div></section>
+<section><h2>Las APIs abiertas de TM Forum como referencia</h2><div class="prose"><p>Cada sistema habla a su manera. Para no inventar un contrato por cada uno, la industria tiene un vocabulario común: el <b>TM Forum</b> es una asociación de operadores y proveedores de telecomunicaciones, y sus <b>Open APIs</b> son más de cincuenta especificaciones publicadas como archivos <b>OpenAPI</b> (un formato estándar para describir APIs), cada una con un número que empieza con <code>TMF</code>. Ellas dicen qué campos tiene un «pedido» o una «cotización» y cómo se llama cada uno.</p><p>Estas son las que sirven de referencia para las herramientas de este curso, con la herramienta del contrato canónico que se apoya en cada una (los nombres de las APIs son los oficiales; el detalle de cómo se usan en un operador está en <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/11-tm-forum-y-contratos.html" target="_blank" rel="noopener">«Arquitectura de los sistemas de un telco»</a>):</p><div class="tbl"><table><thead><tr><th>Capacidad</th><th>API de referencia</th><th>Herramienta del contrato canónico</th></tr></thead><tbody><tr><td>Cliente</td><td>TMF629 <i>Customer Management</i> y TMF717 <i>Customer360 Management</i></td><td><code>get_customer_profile</code></td></tr><tr><td>Catálogo de productos</td><td>TMF620 <i>Product Catalog Management</i></td><td><code>get_catalog</code></td></tr><tr><td>Elegibilidad comercial de una oferta</td><td>TMF679 <i>Product Offering Qualification</i></td><td><code>qualify_offerings</code></td></tr><tr><td>Factibilidad técnica del servicio</td><td>TMF645 <i>Service Qualification Management</i></td><td><code>check_coverage</code></td></tr><tr><td>Citas de instalación</td><td>TMF646 <i>Appointment</i></td><td><code>get_installation_slots</code> (leer turnos), <code>schedule_technical_visit</code> (reservar)</td></tr><tr><td>Cotizaciones</td><td>TMF648 <i>Quote Management</i></td><td><code>get_price_quote</code></td></tr><tr><td>Pedidos comerciales</td><td>TMF622 <i>Product Ordering Management</i></td><td><code>create_product_order</code> (crear), <code>get_order_status</code> (seguir)</td></tr><tr><td>Pedidos técnicos (órdenes de servicio)</td><td>TMF641 <i>Service Ordering Management</i></td><td><code>get_service_order</code></td></tr><tr><td>Activación y configuración</td><td>TMF640 <i>Service Activation and Configuration</i></td><td>ninguna: el agente no activa servicios</td></tr><tr><td>Inventario de productos y de servicios</td><td>TMF637 y TMF638</td><td><code>get_service_inventory</code></td></tr><tr><td>Problemas del servicio y pruebas</td><td>TMF656 <i>Service Problem Management</i> y TMF653 <i>Service Test Management</i></td><td><code>get_service_diagnosis</code></td></tr><tr><td>Facturas y pagos</td><td>TMF678 <i>Customer Bill Management</i> y TMF676 <i>Payment Management</i></td><td><code>get_bill_details</code>, <code>request_billing_adjustment</code></td></tr><tr><td>Reglas y acciones propias del operador</td><td>ninguna de TM Forum</td><td><code>get_eligible_retention_actions</code> (acciones que el motor permite al guardián), <code>submit_approved_offer</code>, <code>cancel_contract</code> (siempre con una persona), <code>record_activation</code></td></tr></tbody></table></div><p>La figura une esa tabla con las herramientas de los agentes.</p></div><figure class="fig fig-comparacion" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 570" role="img" aria-label="De la pregunta del agente a la API abierta de TM Forum que sirve de referencia y a la herramienta del contrato canónico: cobertura con TMF645 y check_coverage; ofertas con TMF679 y qualify_offerings; precio con TMF620 y TMF648 y get_price_quote; turnos con TMF646, get_installation_slots y schedule_technical_visit; pedido con TMF622, create_product_order y get_order_status; orden técnica con TMF641 y get_service_order; servicio activo con TMF638 y TMF637 y get_service_inventory; causa de una falla con TMF656 y TMF653 y get_service_diagnosis; factura con TMF678 y get_bill_details. Debajo, cuatro herramientas propias sin API de TM Forum: get_eligible_retention_actions, submit_approved_offer, cancel_contract y record_activation. Son una referencia para normalizar, no una promesa de que el sistema del operador la implemente">
+  <text x="10" y="18" class="t t-xs t-b t-m">LA PREGUNTA DEL AGENTE</text><text x="290" y="18" class="t t-xs t-b k-tra">API ABIERTA DE REFERENCIA</text><text x="540" y="18" class="t t-xs t-b k-apl">HERRAMIENTA DEL CONTRATO</text>
+  <rect x="10" y="28" width="262" height="38" rx="8" class="caja"/><text x="20" y="52" class="t">¿Hay cobertura en la dirección?</text>
+  <rect x="284" y="28" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="45" class="t t-b">TMF645</text><text x="294" y="61" class="t t-m" style="font-size:12.5px">Service Qualification</text>
+  <rect x="538" y="28" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="52" class="t t-mono">check_coverage</text>
+  <rect x="10" y="72" width="262" height="38" rx="8" class="caja"/><text x="20" y="96" class="t">¿Qué ofertas puede comprar?</text>
+  <rect x="284" y="72" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="89" class="t t-b">TMF679</text><text x="294" y="105" class="t t-m" style="font-size:12.5px">Product Offering Qualification</text>
+  <rect x="538" y="72" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="96" class="t t-mono">qualify_offerings</text>
+  <rect x="10" y="116" width="262" height="38" rx="8" class="caja"/><text x="20" y="140" class="t">¿Qué precio y condiciones tiene?</text>
+  <rect x="284" y="116" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="133" class="t t-b">TMF620 · TMF648</text><text x="294" y="149" class="t t-m" style="font-size:12.5px">Product Catalog · Quote</text>
+  <rect x="538" y="116" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="140" class="t t-mono">get_price_quote</text>
+  <rect x="10" y="160" width="262" height="38" rx="8" class="caja"/><text x="20" y="184" class="t">¿Hay turno para la visita?</text>
+  <rect x="284" y="160" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="177" class="t t-b">TMF646</text><text x="294" y="193" class="t t-m" style="font-size:12.5px">Appointment</text>
+  <rect x="538" y="160" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="176" class="t t-mono" style="font-size:12px">get_installation_slots</text><text x="548" y="192" class="t t-mono" style="font-size:12px">schedule_technical_visit</text>
+  <rect x="10" y="204" width="262" height="38" rx="8" class="caja"/><text x="20" y="228" class="t">Crear y seguir el pedido</text>
+  <rect x="284" y="204" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="221" class="t t-b">TMF622</text><text x="294" y="237" class="t t-m" style="font-size:12.5px">Product Ordering</text>
+  <rect x="538" y="204" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="220" class="t t-mono" style="font-size:12px">create_product_order</text><text x="548" y="236" class="t t-mono" style="font-size:12px">get_order_status</text>
+  <rect x="10" y="248" width="262" height="38" rx="8" class="caja"/><text x="20" y="272" class="t">¿Cómo va la orden técnica?</text>
+  <rect x="284" y="248" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="265" class="t t-b">TMF641</text><text x="294" y="281" class="t t-m" style="font-size:12.5px">Service Ordering</text>
+  <rect x="538" y="248" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="272" class="t t-mono">get_service_order</text>
+  <rect x="10" y="292" width="262" height="38" rx="8" class="caja"/><text x="20" y="316" class="t">¿Qué servicio quedó activo?</text>
+  <rect x="284" y="292" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="309" class="t t-b">TMF638 · TMF637</text><text x="294" y="325" class="t t-m" style="font-size:12.5px">Service · Product Inventory</text>
+  <rect x="538" y="292" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="316" class="t t-mono">get_service_inventory</text>
+  <rect x="10" y="336" width="262" height="38" rx="8" class="caja"/><text x="20" y="360" class="t">¿Cuál es la causa de la falla?</text>
+  <rect x="284" y="336" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="353" class="t t-b">TMF656 · TMF653</text><text x="294" y="369" class="t t-m" style="font-size:12.5px">Service Problem · Test</text>
+  <rect x="538" y="336" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="360" class="t t-mono">get_service_diagnosis</text>
+  <rect x="10" y="380" width="262" height="38" rx="8" class="caja"/><text x="20" y="404" class="t">¿Qué dice la factura?</text>
+  <rect x="284" y="380" width="242" height="38" rx="8" class="c-tra"/><text x="294" y="397" class="t t-b">TMF678</text><text x="294" y="413" class="t t-m" style="font-size:12.5px">Customer Bill Management</text>
+  <rect x="538" y="380" width="212" height="38" rx="8" class="c-apl"/><text x="548" y="404" class="t t-mono">get_bill_details</text>
+  <rect x="10" y="428" width="740" height="92" rx="10" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="22" y="448" class="t t-b">Sin API de TM Forum que las defina: reglas y acciones propias del operador</text>
+  <rect x="22" y="458" width="350" height="26" rx="6" class="c-apl"/><text x="32" y="476" class="t t-mono" style="font-size:13px">get_eligible_retention_actions</text>
+  <rect x="388" y="458" width="350" height="26" rx="6" class="c-apl"/><text x="398" y="476" class="t t-mono" style="font-size:13px">submit_approved_offer</text>
+  <rect x="22" y="490" width="350" height="26" rx="6" class="c-apl"/><text x="32" y="508" class="t t-mono" style="font-size:13px">cancel_contract</text>
+  <rect x="388" y="490" width="350" height="26" rx="6" class="c-apl"/><text x="398" y="508" class="t t-mono" style="font-size:13px">record_activation</text>
+  <text x="10" y="550" class="t t-m">Referencia para normalizar, no una promesa de que cada sistema la implemente.</text>
+</svg></div><figcaption><b>De la pregunta del agente a la API de referencia.</b> Tres columnas y nueve filas: la pregunta del agente (cobertura, ofertas, precio, turno, pedido, orden técnica, servicio activo, causa de una falla, factura), la API abierta de TM Forum que sirve de referencia y la herramienta del contrato canónico; en el turno y en el pedido hay dos, una de lectura y otra de escritura. Un bloque al pie reúne las cuatro herramientas propias, sin API de TM Forum. Al final, la advertencia: es una referencia para normalizar, no una promesa de que cada sistema la implemente.</figcaption></figure><div class="prose"><p><b>Referencia para normalizar, no una promesa.</b> Que TM Forum tenga una API de pedidos no significa que el BSS de Fibra Ejemplo la implemente, ni en la misma versión, ni sin extensiones. Un contrato de TM Forum describe la <b>forma</b> (un pedido tiene líneas y cada línea una acción); el catálogo lo define cada operador. Si el sistema real implementa la API, el adaptador es casi directo; si no, traduce, y el agente no se entera. Antes de depender de una API, se confirma qué versión implementa el proveedor.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Lee la especificación pública de TMF622 con unas pocas líneas de Python</h3></div><p>Vas a descargar de GitHub la especificación de TM Forum para TMF622, versión 4.0.0 (un archivo JSON público) y leer de ella lo que dice un pedido: qué es obligatorio, qué estados tiene y qué eventos publica. No instala nada: usa la biblioteca estándar de Python. Necesitas Python 3.8 o más nuevo y conexión a Internet. Guarda el código como <code>tmf.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import json</span>
+<span class="ln">import urllib.request</span>
+<span class="ln"></span>
+<span class="ln">URL = "https://raw.githubusercontent.com/tmforum-apis/TMF622_ProductOrder/main/TMF622-ProductOrder-v4.0.0.swagger.json"</span>
+<span class="ln">d = json.load(urllib.request.urlopen(URL))</span>
+<span class="ln">print(d["info"]["title"], d["info"]["version"])</span>
+<span class="ln">print("Obligatorio al crear un pedido:", d["definitions"]["ProductOrder_Create"]["required"])</span>
+<span class="ln">print("Obligatorio en cada línea:", d["definitions"]["ProductOrderItem"]["required"])</span>
+<span class="ln">print("Estados del pedido:", d["definitions"]["ProductOrderStateType"]["enum"])</span>
+<span class="ln">print("Eventos:", [k for k in d["definitions"] if k.endswith("Event")])</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py -X utf8 tmf.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 tmf.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> lo obligatorio es muy poco: una lista de líneas y, en cada una, un <code>id</code> y una <code>action</code>; el resto (cliente, cuenta de facturación, canal, fecha pedida) es opcional. Cuenta los once estados y piensa cuáles necesita de verdad un agente: «¿va bien, atascado o terminado?». Ese recorte es trabajo del adaptador. Si el repositorio cambia de nombre o de versión, busca «TMF622 Product Ordering» en el <a href="https://github.com/tmforum-apis/TMF622_ProductOrder" target="_blank" rel="noopener">repositorio de TM Forum en GitHub</a>.</p></div></section>
+<section><h2>Los adaptadores propios</h2><div class="prose"><p>Las APIs de TM Forum cubren los sistemas de negocio. En un operador de fibra hay otros que casi nadie estandarizó; para cada uno hay un <b>adaptador</b> (<i>adapter</i>) propio, que traduce al contrato canónico:</p><div class="tbl"><table><thead><tr><th>Adaptador</th><th>Qué entrega</th><th>Regla para el agente</th></tr></thead><tbody><tr><td><b>GIS</b> (<i>Geographic Information System</i>, sistema de información geográfica)</td><td>Dónde pasa la fibra y qué casas «están pasadas» (<i>homes passed</i>)</td><td>Solo lectura. Una casa pasada no es una casa vendible hasta que hay factibilidad y puerto libre</td></tr><tr><td><b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica, el equipo de la central) y <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica, el equipo de la casa), vía el <a href="https://aaramirez.github.io/gestores-de-olt/temario.html" target="_blank" rel="noopener">gestor de OLT</a></td><td>Estado de la ONT, potencia óptica, tareas de alta</td><td>Diagnóstico de solo lectura; cambiar la OLT solo por operaciones autorizadas, nunca desde el agente de ventas</td></tr><tr><td><b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración que administra los routers a distancia), vía <a href="https://aaramirez.github.io/gestion-remota-de-equipos/temario.html" target="_blank" rel="noopener">gestión remota de equipos</a></td><td>Estado del router de la casa, Wi-Fi, firmware</td><td>Leer para diagnosticar; el reinicio remoto es una escritura con aprobación</td></tr><tr><td><b>AAA</b> (<i>Authentication, Authorization and Accounting</i>, autenticación, autorización y contabilidad) y <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, el protocolo con que la red pregunta si una cuenta puede conectarse), vía <a href="https://aaramirez.github.io/radius-y-aaa/temario.html" target="_blank" rel="noopener">RADIUS y AAA</a></td><td>Si la cuenta tiene sesión y qué plan aplica</td><td>Solo lectura; el agente nunca corta ni reconecta</td></tr><tr><td><b>Sistemas heredados</b> (<i>legacy</i>)</td><td>Datos que solo viven en un sistema viejo</td><td>Con más desconfianza: se marcan como «de origen heredado» y se <b>concilian</b> (<i>reconcile</i>: se comparan con el sistema de registro hasta que cuadren)</td></tr><tr><td><b>Agenda de campo</b> (<b>FSM</b>, <i>Field Service Management</i>, gestión de servicio en campo), vía <a href="https://aaramirez.github.io/gestion-de-servicio-en-campo/temario.html" target="_blank" rel="noopener">gestión de servicio en campo</a></td><td>Turnos reales de las cuadrillas</td><td>La visita se ofrece solo con un turno confirmado</td></tr></tbody></table></div><p>La idea de fondo se repite: <b>el agente no sabe cómo se habla con la OLT</b>; pide <code>get_ont_status</code> y recibe un estado canónico con su frescura. Si el operador cambia de marca de OLT, se reescribe el adaptador. Dos reglas valen para todos: <b>solo lectura salvo permiso explícito</b>, y ningún secreto en el agente: las credenciales viven en la puerta.</p></div></section>
+<section><h2>Un error que se traduce, no que se esconde</h2><div class="prose"><p>Los sistemas fallan de maneras raras: <code>task timeout</code>, <code>9002 internal error</code>, <code>ERR 17</code>. Con un «error genérico», el agente queda ciego: no sabe si esperar, reintentar, preguntar al cliente o llamar a una persona. Con el error crudo, le dice al cliente «error 9002», que no le sirve a nadie.</p><p>Un adaptador bien hecho <b>traduce</b>: convierte cada error en un código canónico y dice si <b>se puede reintentar</b> y <b>qué hacer</b>.</p><ul><li><code>upstream_timeout</code>: el sistema no contestó a tiempo. Reintentable, con la misma clave y un poco de espera.</li><li><code>device_unreachable</code>: el equipo de la casa no responde. No se reintenta: se deriva a soporte técnico.</li><li><code>address_not_found</code>: la dirección no está en el GIS. No se reintenta: se le pide otra dirección al cliente.</li><li><code>conflict_in_legacy</code>: el sistema viejo ya tiene ese dato. No se reintenta: se escala a una persona.</li></ul><p>El reintento tiene límites. Tras un número de fallos seguidos (por ejemplo, tres), un <b>cortacircuitos</b> (<i>circuit breaker</i>) deja de llamar al sistema un rato, como el interruptor de una casa, para no empeorar la situación ni gastar cuota. La tarea de alta de la casa 238, que murió en el gestor de OLT y dejó atascados el pedido <code>PC-49238</code> y la orden <code>OS-95238</code> (capítulo 7), solo se decide bien si el adaptador dice <code>upstream_timeout</code> (reintentar un par de veces) y no un mensaje mudo.</p></div><figure class="fig fig-comparacion" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Los adaptadores traducen y no esconden. A la izquierda, cuatro sistemas con su error crudo: la gestión de OLT responde task timeout; el ACS responde 9002 internal error; el GIS responde 404 sin geometría; el sistema heredado responde ERR 17. En el centro, el adaptador. A la derecha, el error canónico que recibe el agente, con código, si se puede reintentar y qué hacer: upstream_timeout reintentable, device_unreachable no reintentable con ruta a soporte, address_not_found pedir otra dirección, conflict_in_legacy escalar a una persona">
+  <defs>
+    <marker id="a105-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="10" y="18" class="t t-xs t-b t-m">LO QUE DICE EL SISTEMA</text><text x="285" y="18" class="t t-xs t-b k-tra">EL ADAPTADOR</text><text x="470" y="18" class="t t-xs t-b k-apl">LO QUE RECIBE EL AGENTE</text>
+  <rect x="10" y="30" width="240" height="84" rx="8" class="d-oper"/><text x="22" y="54" class="t t-b">Gestor de OLT</text><text x="22" y="76" class="t t-mono">task timeout</text><text x="22" y="98" class="t t-m">tarea sin respuesta</text>
+  <rect x="10" y="126" width="240" height="84" rx="8" class="d-oper"/><text x="22" y="150" class="t t-b">ACS</text><text x="22" y="172" class="t t-mono">9002 internal error</text><text x="22" y="194" class="t t-m">equipo sin llamar</text>
+  <rect x="10" y="222" width="240" height="84" rx="8" class="d-oper"/><text x="22" y="246" class="t t-b">GIS</text><text x="22" y="268" class="t t-mono">404 sin geometría</text><text x="22" y="290" class="t t-m">dirección no ubicada</text>
+  <rect x="10" y="318" width="240" height="84" rx="8" class="d-oper"/><text x="22" y="342" class="t t-b">Sistema heredado</text><text x="22" y="364" class="t t-mono">ERR 17</text><text x="22" y="386" class="t t-m">clave duplicada</text>
+  <rect x="285" y="30" width="150" height="372" rx="10" class="c-tra"/>
+  <text x="360" y="200" text-anchor="middle" class="t t-b">traduce</text><text x="360" y="222" text-anchor="middle" class="t">código, estado</text><text x="360" y="242" text-anchor="middle" class="t">y qué hacer</text>
+  <line x1="252" y1="72" x2="283" y2="72" class="ln" style="stroke-width:2" marker-end="url(#a105-fl)"/>
+  <line x1="252" y1="168" x2="283" y2="168" class="ln" style="stroke-width:2" marker-end="url(#a105-fl)"/>
+  <line x1="252" y1="264" x2="283" y2="264" class="ln" style="stroke-width:2" marker-end="url(#a105-fl)"/>
+  <line x1="252" y1="360" x2="283" y2="360" class="ln" style="stroke-width:2" marker-end="url(#a105-fl)"/>
+  <line x1="437" y1="72" x2="468" y2="72" class="ln" style="stroke-width:2" marker-end="url(#a105-fl)"/>
+  <line x1="437" y1="168" x2="468" y2="168" class="ln" style="stroke-width:2" marker-end="url(#a105-fl)"/>
+  <line x1="437" y1="264" x2="468" y2="264" class="ln" style="stroke-width:2" marker-end="url(#a105-fl)"/>
+  <line x1="437" y1="360" x2="468" y2="360" class="ln" style="stroke-width:2" marker-end="url(#a105-fl)"/>
+  <rect x="470" y="30" width="280" height="84" rx="8" class="c-apl"/><text x="482" y="54" class="t t-mono t-b">upstream_timeout</text><text x="482" y="76" class="t">reintentable: sí</text><text x="482" y="98" class="t t-m">esperar y reintentar con la misma clave</text>
+  <rect x="470" y="126" width="280" height="84" rx="8" class="c-apl"/><text x="482" y="150" class="t t-mono t-b">device_unreachable</text><text x="482" y="172" class="t">reintentable: no</text><text x="482" y="194" class="t t-m">derivar a soporte técnico</text>
+  <rect x="470" y="222" width="280" height="84" rx="8" class="c-apl"/><text x="482" y="246" class="t t-mono t-b">address_not_found</text><text x="482" y="268" class="t">reintentable: no</text><text x="482" y="290" class="t t-m">pedir otra dirección al cliente</text>
+  <rect x="470" y="318" width="280" height="84" rx="8" class="c-apl"/><text x="482" y="342" class="t t-mono t-b">conflict_in_legacy</text><text x="482" y="364" class="t">reintentable: no</text><text x="482" y="386" class="t t-m">escalar a una persona, sin reintentos</text>
+  <text x="10" y="430" class="t t-m">Un «error genérico» le impediría al agente decidir entre esperar, preguntar o escalar.</text>
+</svg></div><figcaption><b>Traducir un error, no esconderlo.</b> A la izquierda, cuatro sistemas con su error crudo: el gestor de OLT dice <code>task timeout</code>; el ACS, <code>9002 internal error</code>; el GIS, <code>404 sin geometría</code>; el sistema heredado, <code>ERR 17</code>. En el centro, el adaptador, que traduce código, estado y qué hacer. A la derecha, lo que recibe el agente: <code>upstream_timeout</code> (reintentable: esperar y reintentar con la misma clave), <code>device_unreachable</code> (no reintentable: derivar a soporte técnico), <code>address_not_found</code> (no reintentable: pedir otra dirección) y <code>conflict_in_legacy</code> (no reintentable: escalar a una persona).</figcaption></figure></section>
+<section><h2>Los eventos del negocio</h2><div class="prose"><p>Hasta aquí, el agente <b>pregunta</b>. Pero muchas cosas pasan sin que nadie pregunte: un pedido se atasca, un servicio se activa. Para eso están los <b>eventos</b> (<i>events</i>): avisos breves que un sistema publica cuando algo ocurre y que otros reciben. Se publican en el <b>bus de eventos</b> (<i>event bus</i>), el cartero común de los sistemas, que <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/09-apis-eventos-y-buses.html" target="_blank" rel="noopener">«Arquitectura de los sistemas de un telco»</a> presenta a fondo en su capítulo 9. Un evento dice «esto pasó», no «haz esto».</p><p>Los eventos mínimos de este curso son once, en el orden aproximado de la vida de una venta: <code>lead.created</code> (nació un prospecto), <code>coverage.qualified</code> (se confirmó o negó la cobertura), <code>quote.accepted</code>, <code>product_order.created</code>, <code>appointment.confirmed</code>, <code>service_order.failed</code>, <code>service.activated</code>, <code>billing.started</code>, <code>retention.case_opened</code>, <code>offer.accepted</code> e <code>invoice.reconciled</code>. La figura de abajo los ordena y los colorea según quién los emite.</p><p>Cada evento lleva un <b>sobre</b> (<i>envelope</i>) con los mismos datos de control, para que cualquier consumidor sepa qué hacer con él sin leerlo entero. El formato exacto es propio del curso (existen estándares, como <b>CloudEvents</b>, que definen un sobre común):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "event_id": "evt-act-7741",</span>
+<span class="ln">  "event_type": "service.activated",</span>
+<span class="ln">  "event_version": "1.0",</span>
+<span class="ln">  "occurred_at": "2026-12-10T10:41:07-05:00",</span>
+<span class="ln">  "source": "gestor-de-ordenes",</span>
+<span class="ln">  "sequence": 7,</span>
+<span class="ln">  "correlation_id": "corr-20261210-0238",</span>
+<span class="ln">  "subject": {"customer_id": "48238", "order_id": "OS-95238"},</span>
+<span class="ln">  "sensitivity": "internal",</span>
+<span class="ln">  "dedup_key": "OS-95238:service.activated:7"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Son versión, hora, identificador del cliente y de la orden, origen, <b>secuencia</b> (un número que crece con cada evento de una misma orden), correlación, clasificación de sensibilidad y una huella de <b>deduplicación</b> (<i>deduplication</i>), la marca que permite reconocer el mismo evento recibido dos veces.</p></div></section>
+<section><h2>Entrega al menos una vez, duplicados y eventos tardíos</h2><div class="prose"><p>Aquí viene la parte incómoda. Un bus de eventos suele ofrecer <b>entrega al menos una vez</b> (<i>at-least-once delivery</i>): garantiza que el evento llega, pero no que llega <b>una sola vez</b>. Funciona así: el bus entrega el evento al consumidor y espera una confirmación (<i>ack</i>, de <i>acknowledgement</i>). Si el consumidor se cae a la mitad, o la confirmación se pierde, el bus lo vuelve a entregar. Es mejor recibir un aviso dos veces que no recibirlo, pero obliga a tres cosas.</p><p><b>Deduplicar.</b> El consumidor guarda el <code>event_id</code> (o la huella) de lo que ya procesó y descarta lo repetido. Un evento <code>invoice.reconciled</code> que llega dos veces no puede acreditar US$30 dos veces a Nora Vidal; un <code>service.activated</code> repetido no puede arrancar dos veces la facturación.</p></div><figure class="fig fig-flujo" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 570" role="img" aria-label="Entrega repetida sin efecto doble. El bus de eventos entrega service.activated al consumidor, que consulta su registro de eventos procesados, no lo encuentra, arranca la facturación y lo anota. La confirmación se pierde, así que el bus reenvía el mismo evento. El consumidor consulta el registro, ve que ya está, descarta el evento sin repetir el efecto y confirma al bus. Resultado: un solo efecto aunque el evento llegó dos veces">
+  <defs>
+    <marker id="a107-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="a107-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="25" y="10" width="150" height="48" rx="10" class="d-oper"/><text x="100" y="40" text-anchor="middle" class="t t-b">Bus de eventos</text>
+  <rect x="245" y="10" width="150" height="48" rx="10" class="c-tra"/><text x="320" y="40" text-anchor="middle" class="t t-b">Consumidor</text>
+  <rect x="465" y="10" width="150" height="48" rx="10" class="d-sis"/><text x="540" y="33" text-anchor="middle" class="t t-b" style="font-size:13px">Registro de</text><text x="540" y="50" text-anchor="middle" class="t t-b" style="font-size:13px">procesados</text>
+  <line x1="100" y1="58" x2="100" y2="518" class="vida"/><line x1="320" y1="58" x2="320" y2="518" class="vida"/><line x1="540" y1="58" x2="540" y2="518" class="vida"/>
+  <rect x="640" y="76" width="110" height="166" rx="8" class="caja"/><text x="695" y="150" text-anchor="middle" class="t t-b">Primera</text><text x="695" y="170" text-anchor="middle" class="t t-b">entrega</text>
+  <rect x="640" y="318" width="110" height="166" rx="8" class="caja"/><text x="695" y="392" text-anchor="middle" class="t t-b">Reentrega</text><text x="695" y="412" text-anchor="middle" class="t t-m">(sin ack)</text>
+  <line x1="102" y1="112" x2="318" y2="112" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a107-apl)"/>
+  <text x="112" y="104" class="t">① entrega evt-act-7741</text>
+  <line x1="322" y1="150" x2="538" y2="150" class="ln" style="stroke-width:2" marker-end="url(#a107-g)"/>
+  <text x="332" y="142" class="t">② ¿ya lo procesé?</text>
+  <rect x="450" y="162" width="180" height="30" rx="6" class="d-sis"/><text x="540" y="182" text-anchor="middle" class="t">no está: lo anota</text>
+  <rect x="215" y="204" width="210" height="30" rx="6" class="c-tra"/><text x="320" y="224" text-anchor="middle" class="t">arranca la facturación</text>
+  <line x1="318" y1="276" x2="150" y2="276" class="ln" style="stroke:var(--warm);stroke-width:2.4;stroke-dasharray:6 4"/>
+  <text x="124" y="282" class="t" style="fill:var(--warm);font-weight:700">✗</text>
+  <text x="112" y="300" class="t" style="fill:var(--warm);font-weight:700">③ confirmación perdida</text>
+  <line x1="102" y1="352" x2="318" y2="352" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a107-apl)"/>
+  <text x="112" y="344" class="t">④ sin ack: la reenvía</text>
+  <line x1="322" y1="390" x2="538" y2="390" class="ln" style="stroke-width:2" marker-end="url(#a107-g)"/>
+  <text x="332" y="382" class="t">⑤ ¿ya lo procesé?</text>
+  <rect x="450" y="402" width="180" height="30" rx="6" class="d-sis"/><text x="540" y="422" text-anchor="middle" class="t">sí: ya está</text>
+  <rect x="215" y="444" width="210" height="30" rx="6" class="c-tra"/><text x="320" y="464" text-anchor="middle" class="t">lo descarta: sin efecto</text>
+  <line x1="318" y1="508" x2="102" y2="508" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a107-apl)"/>
+  <text x="112" y="500" class="t">⑥ confirmación (ack)</text>
+  <text x="10" y="552" class="t t-b">Un solo efecto, aunque el evento llegó dos veces.</text>
+</svg></div><figcaption><b>Una entrega repetida, sin efecto doble.</b> Tres participantes: el bus de eventos, el consumidor (la facturación) y su registro de eventos procesados. ① El bus entrega <code>service.activated</code>. ② El consumidor consulta su registro: no está, así que arranca la facturación y lo anota. ③ La confirmación (<i>ack</i>) se pierde (línea naranja punteada). ④ Sin confirmación, el bus reenvía el evento. ⑤ El consumidor ve que ya está en su registro y lo descarta. ⑥ Confirma al bus. A la derecha, las dos fases.</figcaption></figure><div class="prose"><p><b>Aceptar que algunos llegan tarde y fuera de orden.</b> La red no garantiza el orden. En la casa 238, la tarea de alta murió a las 10:02 y la orden no devolvió ningún error: quedó «ejecutando». El OSS publica <code>service_order.failed</code> (secuencia 5) solo cuando vence la espera de la orden, y por una demora del bus ese aviso llega a las 10:44. Mientras tanto, tras el reintento de las 10:38, el servicio se activó a las 10:41 (<code>service.activated</code>, secuencia 7). Un consumidor ingenuo recibe primero la activación y después la falla, y deja el servicio como «fallido» cuando ya está activo. La regla: se compara la <b>secuencia</b> con la última aplicada, y el evento con secuencia menor se descarta.</p><p><b>Confirmar el estado final en el sistema de registro.</b> Un evento es una <b>pista</b>, no la verdad. Puede estar repetido, tarde, perdido o equivocado. Antes de contarle algo importante al cliente («su servicio ya está activo», «le devolvimos US$30»), el agente consulta el estado en el sistema de registro, que es el que manda (capítulo 9). Los eventos sirven para despertar al agente y a los flujos; la verdad se pregunta.</p></div><figure class="fig fig-mapa" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 480" role="img" aria-label="Eventos del negocio y su entrega. Arriba, la cadena canónica de once eventos de lead.created a invoice.reconciled en tres filas. Abajo, un ejemplo de eventos que llegan fuera de orden: el servicio de la casa 238 pasa por service_order.failed con secuencia 5, hecho a las 10:02 y publicado por el OSS al vencer la espera, y service.activated con secuencia 7 a las 10:41; el consumidor recibe primero el 7 y después el 5, a las 10:44; la regla es ignorar el que tiene secuencia menor al ya aplicado y confirmar el estado final en el sistema de registro">
+  <defs>
+    <marker id="a106-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="10" y="18" class="t t-xs t-b t-m">LA CADENA DEL NEGOCIO</text>
+  <rect x="10" y="28" width="170" height="40" rx="8" class="d-casa"/><text x="95" y="53" text-anchor="middle" class="t t-mono">lead.created</text>
+  <rect x="204" y="28" width="170" height="40" rx="8" class="d-casa"/><text x="289" y="53" text-anchor="middle" class="t t-mono" style="font-size:12px">coverage.qualified</text>
+  <rect x="398" y="28" width="170" height="40" rx="8" class="d-casa"/><text x="483" y="53" text-anchor="middle" class="t t-mono">quote.accepted</text>
+  <rect x="592" y="28" width="158" height="40" rx="8" class="d-sis"/><text x="671" y="53" text-anchor="middle" class="t t-mono" style="font-size:12px">product_order.created</text>
+  <rect x="10" y="88" width="170" height="40" rx="8" class="d-oper"/><text x="95" y="113" text-anchor="middle" class="t t-mono" style="font-size:12px">appointment.confirmed</text>
+  <rect x="204" y="88" width="170" height="40" rx="8" class="d-oper"/><text x="289" y="113" text-anchor="middle" class="t t-mono" style="font-size:12px">service_order.failed</text>
+  <rect x="398" y="88" width="170" height="40" rx="8" class="d-oper"/><text x="483" y="113" text-anchor="middle" class="t t-mono">service.activated</text>
+  <rect x="592" y="88" width="158" height="40" rx="8" class="d-sis"/><text x="671" y="113" text-anchor="middle" class="t t-mono">billing.started</text>
+  <rect x="10" y="148" width="170" height="40" rx="8" class="c-apl"/><text x="95" y="173" text-anchor="middle" class="t t-mono" style="font-size:12px">retention.case_opened</text>
+  <rect x="204" y="148" width="170" height="40" rx="8" class="c-apl"/><text x="289" y="173" text-anchor="middle" class="t t-mono">offer.accepted</text>
+  <rect x="398" y="148" width="170" height="40" rx="8" class="d-sis"/><text x="483" y="173" text-anchor="middle" class="t t-mono">invoice.reconciled</text>
+  <text x="592" y="165" class="t t-m">El color marca quién</text><text x="592" y="183" class="t t-m">emite el evento</text>
+  <line x1="10" y1="212" x2="750" y2="212" class="ln"/>
+  <text x="10" y="238" class="t t-xs t-b t-m">UN EVENTO FUERA DE ORDEN: LA CASA 238</text>
+  <rect x="10" y="256" width="200" height="56" rx="8" class="d-oper"/><text x="110" y="278" text-anchor="middle" class="t t-mono" style="font-size:12px">service_order.failed</text><text x="110" y="299" text-anchor="middle" class="t" style="font-size:13px">secuencia 5, hecho 10:02</text>
+  <rect x="280" y="256" width="200" height="56" rx="8" class="d-oper"/><text x="380" y="278" text-anchor="middle" class="t t-mono">service.activated</text><text x="380" y="299" text-anchor="middle" class="t">secuencia 7, 10:41</text>
+  <text x="10" y="334" class="t t-b">Llegan al consumidor en este orden (el 5 salió tarde del OSS):</text>
+  <rect x="10" y="346" width="200" height="40" rx="8" class="caja"/><text x="110" y="371" text-anchor="middle" class="t">1.º secuencia 7 · 10:41</text>
+  <rect x="240" y="346" width="200" height="40" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/><text x="340" y="371" text-anchor="middle" class="t">2.º secuencia 5 · 10:44</text>
+  <line x1="212" y1="366" x2="238" y2="366" class="ln" marker-end="url(#a106-fl)" style="stroke-width:2"/>
+  <rect x="470" y="346" width="280" height="40" rx="8" class="c-red"/><text x="610" y="371" text-anchor="middle" class="t">5 &lt; 7: se descarta</text>
+  <line x1="442" y1="366" x2="468" y2="366" class="ln" marker-end="url(#a106-fl)" style="stroke-width:2"/>
+  <rect x="10" y="408" width="740" height="56" rx="8" class="d-sis" style="fill-opacity:.35"/>
+  <text x="26" y="432" class="t t-b">Y aun así, el estado final se confirma en el sistema de registro.</text>
+  <text x="26" y="452" class="t">La secuencia ordena los avisos; solo el registro dice cómo quedó el servicio.</text>
+</svg></div><figcaption><b>Los eventos y su desorden.</b> Arriba, la cadena de once eventos del negocio de <code>lead.created</code> a <code>invoice.reconciled</code>, con un color por origen: canal, red, negocio o agente. Abajo, un caso de eventos fuera de orden en la casa 238: <code>service_order.failed</code> (secuencia 5, hecho a las 10:02, publicado al vencer la espera) y <code>service.activated</code> (secuencia 7, 10:41). Al consumidor llega primero el 7 y después el 5, a las 10:44. La regla: 5 es menor que 7, ya aplicado, y se descarta. Al pie, la advertencia final: aun así, el estado final se confirma en el sistema de registro.</figcaption></figure><div class="prose"><p>Entrega el mismo evento varias veces, quita y pon la idempotencia y manda un evento tardío.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El mismo evento dos veces</h3></div><p class="hint">Elige un evento (crear el pedido de la casa 220, arrancar la facturación o acreditar US$30 a Nora Vidal) y entrégalo varias veces, como haría un bus que reenvía. Con idempotencia, el consumidor descarta lo repetido; sin ella, se duplican pedidos, facturas o créditos. Después manda un evento tardío y mira si el estado del servicio retrocede, y confirma en el sistema de registro.</p><style>
+[id="10-lab-2"] .a10b-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+[id="10-lab-2"] .a10b-caja{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.88rem}
+[id="10-lab-2"] .a10b-caja h4{margin:0 0 6px;font:700 .8rem var(--f-display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+[id="10-lab-2"] .a10b-bus,[id="10-lab-2"] .a10b-reg{margin:0;padding:0;list-style:none;display:grid;gap:5px;font:500 .8rem var(--f-mono)}
+[id="10-lab-2"] .a10b-bus li{padding:4px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line)}
+[id="10-lab-2"] .a10b-bus li.dup{border-color:var(--warm)}
+[id="10-lab-2"] .a10b-reg li{padding:4px 8px;border-radius:6px;background:var(--card);border-left:4px solid var(--good)}
+[id="10-lab-2"] .a10b-reg li.mal{border-left-color:var(--warm);background:var(--warm-soft)}
+@media (max-width:640px){[id="10-lab-2"] .a10b-cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="opciones">
+  <label>Evento del bus
+    <select id="a10b-ev">
+      <option value="pedido">quote.accepted: el consumidor crea el pedido de la casa 220</option>
+      <option value="factura">service.activated: el consumidor arranca la facturación</option>
+      <option value="ajuste">invoice.reconciled: el consumidor acredita US$30 a Nora Vidal</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Modo del consumidor">
+  <button type="button" id="a10b-id" aria-pressed="true">Con idempotencia: sí</button>
+  <button type="button" id="a10b-ent" class="primary">Entregar el evento</button>
+  <button type="button" id="a10b-tar">Llega un evento tardío (secuencia 5 después de la 7)</button>
+  <button type="button" id="a10b-ver">Confirmar en el sistema de registro</button>
+  <button type="button" id="a10b-rei">Empezar de nuevo</button>
+</div>
+<div class="a10b-cols">
+  <div class="a10b-caja"><h4>Lo que llegó del bus</h4><ul class="a10b-bus" id="a10b-bus"></ul></div>
+  <div class="a10b-caja"><h4>Lo que quedó (consumidor y registro)</h4><ul class="a10b-reg" id="a10b-reg"></ul></div>
+</div>
+<div class="readout texto" id="a10b-out" aria-live="polite"></div>
+<p class="hint">El bus entrega al menos una vez: si el consumidor se cae antes de confirmar, el mismo evento vuelve. Aprieta «Entregar el evento» varias veces para simularlo.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región conectó el aviso de «servicio activado» del bus directamente con la facturación. Tras una caída breve del bus, los avisos pendientes se reenviaron todos juntos y la facturación, que no guardaba los identificadores procesados, arrancó una segunda factura para cientos de servicios. Corregirlo costó semanas de notas de crédito y llamadas de clientes confundidos. El arreglo fue triple: una clave de deduplicación en cada consumidor, la secuencia por orden para descartar avisos viejos y una consulta al sistema de registro antes de cualquier cobro. La lección: «al menos una vez» no es «una sola vez»; esa parte la pone quien consume.</p></div><div class="ml"><b>En la práctica</b><p>Si un sistema de tu trabajo reintenta (una facturación, un envío de mensajes, una carga de pedidos), pregunta a su equipo: «¿qué pasa si esto llega dos veces?». Si la respuesta es «no debería pasar», no hay idempotencia. En finanzas, pide ver el identificador único de cada cargo y de cada crédito: demuestra que un ajuste se hizo una sola vez. En atención, un aviso del sistema no es una confirmación: mira el sistema de registro antes de decirle al cliente que algo ya quedó hecho.</p></div><div class="prose"><p>Nicolás vuelve a correr su prueba con la puerta puesta. El primer intento tarda ocho segundos; el agente reintenta con la misma clave; la puerta devuelve el mismo recibo y el BSS cuenta un pedido. Está listo para que Silvana pregunte lo siguiente: ¿qué información recibe el agente para decidir bien, y qué hace si un ticket trae instrucciones escondidas? Eso es el capítulo 11.</p><p>El patrón que te llevas: el agente nunca habla directo con un sistema; pasa por una puerta que valida, deja recibo y no repite efectos.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué cinco comprobaciones hace la puerta de herramientas en cada llamada?</summary><p>El contrato, la autorización por operación y por objeto, la cuota, el límite económico y la auditoría.</p></details><details><summary>¿Por qué no basta con que un agente tenga permiso sobre la herramienta «ajustar facturas»?</summary><p>Porque la autorización también es por objeto: debe poder usarla sobre esa cuenta de ese cliente. Si no, un error o un engaño le permitiría tocar la cuenta de cualquiera.</p></details><details><summary>¿Qué es la clave de idempotencia y qué evita?</summary><p>Una clave única por intento: la puerta guarda su recibo y, si la misma clave llega otra vez, devuelve el recibo sin volver a ejecutar. Evita que un reintento cree pedidos, ajustes o cargos duplicados.</p></details><details><summary>¿Qué significa que las APIs de TM Forum sean «una referencia, no una promesa»?</summary><p>Que sirven de idioma común para normalizar contratos, pero no garantizan que el sistema del operador las implemente, ni en qué versión ni sin extensiones. El adaptador traduce lo que falte.</p></details><details><summary>Un sistema responde «ERR 17». ¿Qué debe entregarle el adaptador al agente?</summary><p>Un error canónico con un código (por ejemplo, <code>conflict_in_legacy</code>), si se puede reintentar y qué hacer (escalar a una persona), no el mensaje crudo ni un error genérico.</p></details><details><summary>Llegan primero el evento <code>service.activated</code> (secuencia 7) y después <code>service_order.failed</code> (secuencia 5) de la misma orden. ¿Qué hace el consumidor?</summary><p>Descarta el segundo, porque su secuencia es menor que la ya aplicada; y antes de informar al cliente confirma el estado en el sistema de registro.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es OAuth 2.0 y qué es un <i>scope</i> (alcance) en una autorización?<small>Pista: busca «OAuth 2.0 scopes <a href="https://www.rfc-editor.org/rfc/rfc6749" target="_blank" rel="noopener">RFC 6749</a>».</small></li><li>¿Qué diferencia hay entre OpenAPI y AsyncAPI, y para qué se usa cada una?<small>Pista: busca «OpenAPI vs AsyncAPI».</small></li><li>¿Qué es CloudEvents y qué campos obligatorios define para un evento?<small>Pista: busca «CloudEvents specification attributes».</small></li><li>¿Qué significan las familias de códigos HTTP 2xx, 4xx y 5xx, y por qué importa distinguir un 429 de un 500 al reintentar?<small>Pista: busca «códigos de estado HTTP 429 y 503».</small></li><li>¿Por qué no se puede confiar en la hora de dos computadoras para ordenar eventos, y qué son los relojes lógicos?<small>Pista: busca «Lamport clocks ordenar eventos».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://github.com/tmforum-apis/TMF622_ProductOrder" target="_blank" rel="noopener">TMF622 Product Ordering: la especificación pública en GitHub (inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis" target="_blank" rel="noopener">Open APIs de TM Forum en GitHub, con todas las especificaciones citadas (inglés) <small>referencia</small></a><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/11-tm-forum-y-contratos.html" target="_blank" rel="noopener">Arquitectura de los sistemas de un telco, capítulo 11: TM Forum y contratos <small>curso</small></a><a class="vid" href="https://json-schema.org/understanding-json-schema/" target="_blank" rel="noopener">JSON Schema: guía de comprensión (inglés) <small>referencia</small></a><a class="vid" href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener">Claves de idempotencia en una API de pagos (Stripe, inglés) <small>referencia</small></a><a class="vid" href="https://github.com/cloudevents/spec" target="_blank" rel="noopener">Especificación CloudEvents (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const AHORA=Date.parse('2026-12-21T10:00:00-05:00');
+  const AG=['agente-retencion','agente-ventas','agente-oferta','agente-activaciones','agente-ingresos'];
+  const COM=['new_service_sale','retention_offer','plan_upgrade'];
+  const PROP=['new_service_sale','retention_offer','plan_upgrade','activation_recovery','revenue_assurance'];
+  const TOOLS={
+    check_coverage:{op:'read',quien:['agente-ventas','agente-activaciones'],
+      inp:{normalized_address_id:{re:/^DIR-(ACA|ROB)-\d{2}-\d{3}$/,ej:'DIR-ACA-14-220'},requested_product_id:{en:['hogar_200','hogar_500','hogar_1000']}}},
+    create_product_order:{op:'write',quien:['agente-ventas','agente-oferta','agente-retencion','agente-activaciones'],
+      inp:{quote_id:{re:/^Q-\d{4,}$/,ej:'Q-30517'},normalized_address_id:{re:/^DIR-(ACA|ROB)-\d{2}-\d{3}$/,ej:'DIR-ACA-14-220'}}},
+    request_billing_adjustment:{op:'write',quien:['agente-retencion','agente-ingresos'],
+      inp:{billing_account:{re:/^CF-\d+$/,ej:'CF-48203'},amount_usd:{num:true},reason:{en:['baja_facturada','tarifa_incorrecta','promocion_vencida']}}}};
+  const LIMITE=54;
+  const base=()=>({tool_name:'check_coverage',version:'1.0.0',operation_type:'read',
+    input:{normalized_address_id:'DIR-ACA-14-220',requested_product_id:'hogar_500'},
+    execution_context:{correlation_id:'corr-20261221-0042',actor_id:'agente-ventas',customer_subject_id:'prospect-0042',purpose:'new_service_sale',consent_reference:'cons-7731'}});
+  const escritura=()=>({tool_name:'create_product_order',version:'1.0.0',operation_type:'write',
+    input:{quote_id:'Q-30517',normalized_address_id:'DIR-ACA-14-220'},
+    execution_context:{correlation_id:'corr-20261221-0042',actor_id:'agente-ventas',customer_subject_id:'prospect-0042',purpose:'new_service_sale',consent_reference:'cons-7731'},
+    idempotency_key:'corr-20261221-0042-create-1',approval_reference:'apr-sup-5519',policy_version:'ventas-1.4',
+    preconditions:{quote_valid_until:'2026-12-23T23:59:00-05:00'},expires_at:'2026-12-21T10:30:00-05:00',compensation:'cancel_product_order'});
+  const ajuste=()=>({tool_name:'request_billing_adjustment',version:'1.0.0',operation_type:'write',
+    input:{billing_account:'CF-48203',amount_usd:30,reason:'baja_facturada'},
+    execution_context:{correlation_id:'corr-20261221-0077',actor_id:'agente-ingresos',customer_subject_id:'48203',purpose:'revenue_assurance'},
+    idempotency_key:'corr-20261221-0077-adjust-1',approval_reference:'apr-fin-2210',policy_version:'ingresos-1.1',
+    preconditions:{service_active:false},expires_at:'2026-12-21T10:30:00-05:00',compensation:'reverse_billing_adjustment'});
+  const E=[];
+  const pre=[
+    ['Lectura válida: cobertura de una casa de Las Acacias',()=>base()],
+    ['Falta la referencia de consentimiento',()=>{const o=base();delete o.execution_context.consent_reference;return o;}],
+    ['Una dirección que no está normalizada',()=>{const o=base();o.input.normalized_address_id='Calle Los Sauces 14';return o;}],
+    ['Un agente sin permiso para la herramienta',()=>{const o=base();o.execution_context.actor_id='agente-ingresos';return o;}],
+    ['Escritura válida: crear un pedido',()=>escritura()],
+    ['Escritura sin clave de idempotencia',()=>{const o=escritura();delete o.idempotency_key;return o;}],
+    ['Escritura sin aprobación',()=>{const o=escritura();delete o.approval_reference;return o;}],
+    ['Escritura con la expiración vencida',()=>{const o=escritura();o.expires_at='2026-12-21T09:00:00-05:00';return o;}],
+    ['Ajuste válido: devolver US$30 a Nora Vidal',()=>ajuste()],
+    ['Ajuste de la cuenta de otro cliente',()=>{const o=ajuste();o.input.billing_account='CF-48221';return o;}],
+    ['Ajuste de agente-retencion por encima del límite',()=>{const o=ajuste();o.execution_context.actor_id='agente-retencion';o.execution_context.purpose='retention_offer';o.execution_context.consent_reference='cons-8120';o.input.amount_usd=243;return o;}]];
+  pre.forEach((p,i)=>{const op=document.createElement('option');op.value=i;op.textContent=p[0];$('#a10a-pre').appendChild(op);});
+  const es=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function validar(o){
+    const f=[];
+    const add=(c,campo,msg,por)=>f.push({c,campo,msg,por});
+    if(typeof o!=='object'||o===null||Array.isArray(o)){add('invalid_json','(raíz)','La llamada debe ser un objeto JSON.','La puerta no interpreta texto suelto: sin estructura no hay contrato.');return f;}
+    const T=TOOLS[o.tool_name];
+    if(!T){add('unknown_tool','tool_name','La herramienta «'+es(o.tool_name)+'» no está en el catálogo (usa check_coverage, create_product_order o request_billing_adjustment).','Un agente solo llama herramientas que la puerta publica.');return f;}
+    if(!/^1\.\d+\.\d+$/.test(String(o.version||'')))add('unsupported_version','version','La versión debe ser 1.x.y.','La puerta atiende una versión mayor del contrato; otra requiere migrar.');
+    if(o.operation_type!==T.op)add('wrong_operation_type','operation_type','Esta herramienta es de tipo «'+T.op+'».','El tipo de operación decide qué controles se aplican; no se declara a gusto del agente.');
+    const inp=o.input;
+    if(typeof inp!=='object'||inp===null)add('missing_input','input','Falta el objeto input.','');
+    else Object.keys(T.inp).forEach(k=>{
+      const r=T.inp[k],v=inp[k];
+      if(v===undefined){add('missing_field','input.'+k,'Falta el campo.','Un campo obligatorio ausente se rechaza, no se adivina.');return;}
+      if(r.re&&!r.re.test(String(v)))add('invalid_format','input.'+k,'«'+es(v)+'» no tiene el formato esperado'+(r.ej?' (por ejemplo, '+r.ej+')':'')+'.','El agente no puede mandar texto libre donde se espera un identificador del sistema de registro.');
+      if(r.en&&r.en.indexOf(v)<0)add('invalid_value','input.'+k,'«'+es(v)+'» no es uno de: '+r.en.join(', ')+'.','Las listas cerradas evitan productos o motivos inventados.');
+      if(r.num&&(typeof v!=='number'||!(v>0)))add('invalid_type','input.'+k,'Debe ser un número mayor que cero, no texto.','Un importe como texto puede interpretarse de dos maneras distintas.');
+    });
+    const c=o.execution_context||{};
+    if(!o.execution_context)add('missing_context','execution_context','Falta el contexto de ejecución.','Sin actor, sujeto y finalidad no se puede autorizar ni auditar.');
+    else{
+      ['correlation_id','actor_id','customer_subject_id','purpose'].forEach(k=>{if(!c[k])add('missing_field','execution_context.'+k,'Falta el campo.','Cada llamada debe poder atarse a un caso, un actor y una finalidad.');});
+      if(c.actor_id&&AG.indexOf(c.actor_id)<0)add('unknown_actor','execution_context.actor_id','«'+es(c.actor_id)+'» no es un agente registrado.','');
+      if(c.purpose&&PROP.indexOf(c.purpose)<0)add('invalid_purpose','execution_context.purpose','La finalidad debe ser una de: '+PROP.join(', ')+'.','La finalidad limita qué datos y qué acciones se permiten.');
+      if(COM.indexOf(c.purpose)>=0&&!c.consent_reference)add('consent_required','execution_context.consent_reference','Una finalidad comercial exige la referencia del consentimiento.','Regla de ejemplo de Fibra Ejemplo: sin consentimiento registrado no se contacta ni se ofrece.');
+      if(c.actor_id&&AG.indexOf(c.actor_id)>=0&&T.quien.indexOf(c.actor_id)<0)add('permission_denied','execution_context.actor_id',c.actor_id+' no tiene permiso para '+o.tool_name+'.','La autorización es por operación: cada agente tiene solo las herramientas de su trabajo.');
+      if(o.tool_name==='request_billing_adjustment'&&inp&&c.customer_subject_id&&/^CF-(\d+)$/.test(String(inp.billing_account||''))){
+        const n=/^CF-(\d+)$/.exec(inp.billing_account)[1];
+        if(n!==String(c.customer_subject_id))add('object_mismatch','input.billing_account','La cuenta '+es(inp.billing_account)+' no pertenece al cliente del caso ('+es(c.customer_subject_id)+').','La autorización es también por objeto: tener permiso sobre la herramienta no da permiso sobre cualquier cuenta.');
+      }
+      if(o.tool_name==='request_billing_adjustment'&&inp&&typeof inp.amount_usd==='number'&&c.actor_id==='agente-retencion'&&inp.amount_usd>LIMITE)add('financial_limit_exceeded','input.amount_usd','US$'+inp.amount_usd+' supera el límite de US$'+LIMITE+' por caso para agente-retencion.','Ejemplo: el 20 % de Hogar 500 durante seis meses son US$54. El límite económico lo aplica la puerta, no el agente.');
+    }
+    if(T.op==='write'){
+      if(!o.idempotency_key)add('missing_idempotency_key','idempotency_key','Toda escritura lleva una clave de idempotencia.','Sin clave, un reintento podría repetir el efecto.');
+      if(!o.approval_reference)add('approval_required','approval_reference','Falta la referencia de aprobación.','La escritura necesita una aprobación registrada, de una persona o de una regla.');
+      if(!o.policy_version)add('missing_policy_version','policy_version','Falta la versión de la política.','Para saber con qué reglas se decidió, meses después.');
+      if(!o.compensation)add('missing_compensation','compensation','Falta la compensación.','Cada escritura declara cómo se deshace.');
+      if(!o.expires_at)add('missing_expiry','expires_at','Falta el vencimiento.','Una aprobación sin vencimiento podría usarse semanas más tarde.');
+      else if(Date.parse(o.expires_at)<AHORA)add('expired','expires_at','La llamada venció antes de las 10:00 de hoy.','Lo aprobado ayer puede no ser cierto hoy: se vuelve a pedir.');
+    }
+    return f;
+  }
+  function corre(){
+    let o;
+    try{o=JSON.parse($('#a10a-ed').value);}catch(e){E.length=0;E.push({c:'invalid_json',campo:'(texto)',msg:'No es JSON válido: '+e.message,por:'Un JSON roto ni siquiera llega a la validación.'});mostrar(E.slice());return;}
+    mostrar(validar(o));
+  }
+  function mostrar(f){
+    const v=$('#a10a-ver');
+    if(!f.length){v.className='a10a-veredicto si';v.textContent='La puerta deja pasar la llamada (cumple el contrato).';$('#a10a-lis').innerHTML='<li style="border-left-color:var(--good)">Sin hallazgos. Para ver un rechazo, borra un campo o cambia un valor.</li>';$('#a10a-out').innerHTML='<span class="big">Pasa: 0 hallazgos</span><span>La llamada cumple el contrato y llega al sistema de registro.</span>';return;}
+    v.className='a10a-veredicto no';v.textContent='La puerta rechaza la llamada: '+f.length+' hallazgo'+(f.length>1?'s':'')+'. El sistema de registro nunca se entera.';
+    $('#a10a-out').innerHTML='<span class="big">Rechazada: '+f.length+' hallazgo'+(f.length>1?'s':'')+'</span><span>Primer motivo: <code>'+es(f[0].c)+'</code>. El sistema de registro nunca se entera.</span>';
+    $('#a10a-lis').innerHTML=f.map(x=>'<li><code>'+es(x.c)+'</code> en <code>'+es(x.campo)+'</code>: '+x.msg+(x.por?'<span class="por">Por qué: '+x.por+'</span>':'')+'</li>').join('');
+  }
+  $('#a10a-pre').addEventListener('change',()=>{$('#a10a-ed').value=JSON.stringify(pre[+$('#a10a-pre').value][1](),null,2);corre();});
+  $('#a10a-ed').addEventListener('input',corre);
+  $('#a10a-ed').value=JSON.stringify(pre[0][1](),null,2);corre();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const EV={
+    pedido:{id:'evt-quote-5530',tipo:'quote.accepted',cre:'Pedido PC-49220 (casa 220)',unidad:'pedido',costo:'dos órdenes de instalación para la misma casa',ent:'pedidos'},
+    factura:{id:'evt-act-7741',tipo:'service.activated',cre:'Factura de arranque FAC-… (US$45)',unidad:'factura',costo:'se cobra dos veces la primera factura: US$45 de más',ent:'facturas'},
+    ajuste:{id:'evt-rec-2210',tipo:'invoice.reconciled',cre:'Crédito de US$30 a CF-48203',unidad:'crédito',costo:'se acreditan US$30 de más a Nora Vidal',ent:'créditos'}};
+  let ent=0, idem=true, vistos=0, extra=0, estadoVista='activado', tardioHecho=false, verificado=false, seq=7;
+  function ev(){return EV[$('#a10b-ev').value];}
+  function reinicia(){ent=0;vistos=0;extra=0;estadoVista='activado';tardioHecho=false;verificado=false;pinta();}
+  function entrega(){
+    ent++;
+    if(idem){if(ent===1)vistos=1;}else vistos=ent;
+    verificado=false;pinta();
+  }
+  function tardio(){
+    tardioHecho=true;verificado=false;
+    estadoVista=idem?'activado':'fallido';
+    pinta();
+  }
+  function pinta(){
+    const E=ev();
+    let b='';
+    for(let i=1;i<=ent;i++){b+='<li class="'+(i>1?'dup':'')+'">'+E.tipo+' · '+E.id+(i>1?' (entrega repetida)':'')+'</li>';}
+    if(tardioHecho)b+='<li class="dup">service_order.failed · secuencia 5 · tardío (ya se había aplicado la 7)</li>';
+    if(!ent&&!tardioHecho)b='<li>Todavía no llegó nada.</li>';
+    $('#a10b-bus').innerHTML=b;
+    let r='';
+    for(let i=1;i<=vistos;i++)r+='<li class="'+(i>1?'mal':'')+'">'+E.cre+(i>1?' · duplicado':'')+'</li>';
+    if(!vistos)r='<li style="border-left-color:var(--line)">Sin cambios todavía.</li>';
+    if(tardioHecho){const mal=estadoVista==='fallido'&&!verificado;r+='<li class="'+(mal?'mal':'')+'">Vista del servicio en el consumidor: '+(mal?'FALLIDO (retrocedió por un evento viejo)':verificado&&estadoVista==='fallido'?'activado (corregida con la lectura del registro)':'activado (el evento tardío se ignoró)')+'</li>';}
+    $('#a10b-reg').innerHTML=r;
+    let o='';
+    const dups=Math.max(0,vistos-1);
+    if(!ent&&!tardioHecho)o='<span class="big">Entrega el evento una vez y después repítelo.</span>';
+    else{
+      if(ent){o+=dups?'<span class="warn">Quedaron '+vistos+' '+E.ent+': '+E.costo+'.</span>':'<span class="ok">Hay un solo registro'+(ent>1?', aunque el evento llegó '+ent+' veces':'')+'.</span>';
+        o+=idem?'<span>El consumidor guarda el identificador del evento ('+E.id+') y descarta lo que ya procesó: la entrega repetida no repite el efecto.</span>':'<span>Sin idempotencia, cada entrega repite el efecto: el consumidor no recuerda lo que ya hizo.</span>';}
+      if(tardioHecho)o+=estadoVista==='fallido'?'<span class="warn">El aviso tardío dejó el servicio como «fallido», cuando ya estaba activado.</span>':'<span class="ok">La secuencia 5 es menor que la 7 ya aplicada: se ignora.</span>';
+      if(verificado)o+='<span class="big">Confirmado en el sistema de registro: el servicio está activado'+(vistos>1?' y hay '+vistos+' '+E.ent+' donde debía haber 1':'')+(estadoVista==='fallido'?'. La vista del consumidor se corrige con esta lectura':'')+'.</span>';
+    }
+    $('#a10b-out').innerHTML=o;
+    if(verificado&&estadoVista==='fallido'){estadoVista='activado';}
+  }
+  $('#a10b-ent').addEventListener('click',entrega);
+  $('#a10b-tar').addEventListener('click',tardio);
+  $('#a10b-ver').addEventListener('click',()=>{verificado=true;pinta();});
+  $('#a10b-rei').addEventListener('click',reinicia);
+  $('#a10b-ev').addEventListener('change',reinicia);
+  $('#a10b-id').addEventListener('click',()=>{idem=!idem;$('#a10b-id').setAttribute('aria-pressed',idem?'true':'false');$('#a10b-id').textContent='Con idempotencia: '+(idem?'sí':'no');reinicia();});
+  reinicia();
+})();
+</script>
+</body>
+</html>

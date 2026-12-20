@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experimentos y atribución · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="experimentos-y-atribucion">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 17</span><h1>Experimentos y atribución: demostrar que el agente causó el resultado</h1><p class="lede">Si el churn baja después de lanzar un agente, ¿fue el agente? Este capítulo enseña a averiguarlo: un grupo de control sorteado, un análisis honesto, el tamaño de muestra que hace falta y la regla para decidir si un agente escala o se detiene.</p><p class="descargas"><a href="13-experimentos-y-atribucion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Es la reunión del comité de Fibra Ejemplo, tres meses después de encender el guardián de la retención. Ciro Bermúdez, el gerente comercial, muestra una gráfica que baja: el <b>churn</b> (<i>customer churn</i>, la tasa de clientes que se dan de baja) mensual de la base pasó de 1,5 % a 1,2 %. «El agente funciona», dice. Victoria Solís, la analista de datos comerciales, levanta la mano. «¿Y si hubiera bajado igual? Ese trimestre cerramos una falla de planta, terminó la temporada de mudanzas y la competencia subió sus precios. Para saber qué hizo el agente necesito saber qué habría pasado sin él.»</p><p>Esa pregunta, <b>qué habría pasado sin el agente</b>, es lo que en estadística se llama el <b>contrafactual</b> (<i>counterfactual</i>, lo que habría ocurrido de no haber actuado). Nadie puede verlo, porque el cliente o recibió al agente o no lo recibió. Lo único que se puede hacer es construirlo con clientes parecidos que no lo recibieron. Este capítulo enseña a construirlo bien. El agente de retención ya se conoce (capítulo 4); el modelo que dice quién tiene riesgo y quién cambia por la acción, también (capítulo 12); y el dinero que vale cada baja evitada, igual (capítulo 2). Aquí está lo que falta para atreverse a decir «esto lo causó el agente».</p></div></section>
+<section><h2>Por qué sin grupo de control no hay retorno demostrable</h2><div class="analogia"><b>Imagínalo así</b><p>Un agricultor quiere saber si un fertilizante nuevo sirve. Lo echa en toda la huerta y a la cosecha obtiene más tomates que el año pasado. ¿Fue el fertilizante? Quizá llovió mejor, o el año pasado hubo plaga. Si en cambio parte la huerta en dos mitades parejas, abona una y deja la otra igual, ambas mitades tendrán el mismo clima, la misma plaga y el mismo agricultor. Lo que difiera entre ellas solo puede ser el fertilizante. La mitad sin abono es el <b>grupo de control</b> (<i>control group</i>): no recibe el cambio, y por eso muestra qué habría pasado.</p></div><div class="prose"><p>Comparar «antes y después» falla por razones que en un operador son cotidianas:</p><ul><li><b>Cambia todo a la vez.</b> La falla de planta que arreglaron, una promoción de la competencia, el fin de las vacaciones. Cualquiera de ellas mueve el churn de toda la base.</li><li><b>La estacionalidad.</b> Las mudanzas, los aumentos de precio y las fechas de pago hacen que el churn de marzo no sea el de diciembre.</li><li><b>La regresión a la media</b> (<i>regression to the mean</i>). Si se elige a los clientes de mayor riesgo en un mes malo, buena parte de ellos «mejora» al mes siguiente por sí sola, porque su mala racha era en parte azar. Un agente que actúa justo después de un pico de riesgo se lleva el crédito de una mejora que habría ocurrido de todos modos.</li></ul></div><figure class="fig fig-comparacion" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Ilustración de por qué antes y después engaña: el churn mensual de la base cae de 1,50 % al lanzar el agente. En el grupo de control cae a 1,30 % y en los tratados a 1,20 %. Comparar antes y después atribuiría 0,30 puntos al agente; comparar contra el control muestra que su efecto real es 0,10 puntos">
+  <defs>
+    <marker id="g13b-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="20" y="20" class="t t-s t-m">Churn mensual (%), ilustración</text>
+  <g class="t t-s t-m">
+    <line x1="70" y1="46" x2="720" y2="46" class="vida"/><text x="62" y="50" text-anchor="end">1,60</text>
+    <line x1="70" y1="119" x2="720" y2="119" class="vida"/><text x="62" y="123" text-anchor="end">1,40</text>
+    <line x1="70" y1="192" x2="720" y2="192" class="vida"/><text x="62" y="196" text-anchor="end">1,20</text>
+    <line x1="70" y1="265" x2="720" y2="265" class="vida"/><text x="62" y="269" text-anchor="end">1,00</text>
+  </g>
+  <line x1="370" y1="36" x2="370" y2="275" class="ln" style="stroke-width:1.6"/>
+  <text x="378" y="48" class="t t-s t-b">se lanza el agente</text>
+  <path d="M90 75 L190 82.5 L290 79 L370 82.5" class="ln" style="stroke-width:3"/>
+  <path d="M370 82.5 L470 113 L570 135 L670 155.5" class="ln s-tra" style="stroke-width:3"/>
+  <path d="M370 82.5 L470 126 L570 162.5 L670 192" class="ln s-apl" style="stroke-width:3"/>
+  <circle cx="370" cy="82.5" r="5" style="fill:var(--ink)"/>
+  <circle cx="670" cy="155.5" r="5" style="fill:var(--c-tra)"/>
+  <circle cx="670" cy="192" r="5" style="fill:var(--c-apl)"/>
+  <text x="690" y="159" class="t t-s k-tra t-b">control 1,30</text>
+  <text x="690" y="196" class="t t-s k-apl t-b">tratados 1,20</text>
+  <text x="120" y="62" class="t t-s t-m">antes: 1,50 todo el trimestre</text>
+  <g class="t t-s t-m" text-anchor="middle">
+    <text x="90" y="290">−3 meses</text><text x="290" y="290">−1</text><text x="370" y="290">0</text><text x="570" y="290">+2</text><text x="670" y="290">+3</text>
+  </g>
+  <rect x="30" y="306" width="330" height="82" rx="10" class="c-red" style="fill-opacity:.55"/>
+  <text x="195" y="328" text-anchor="middle" class="t t-b">Antes y después</text>
+  <text x="195" y="347" text-anchor="middle" class="t t-s">1,50 − 1,20 = 0,30 puntos</text>
+  <text x="195" y="365" text-anchor="middle" class="t t-s t-m">atribuye al agente hasta lo que hizo el mercado</text>
+  <rect x="400" y="306" width="330" height="82" rx="10" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="565" y="328" text-anchor="middle" class="t t-b">Tratados contra control</text>
+  <text x="565" y="347" text-anchor="middle" class="t t-s">1,30 − 1,20 = 0,10 puntos</text>
+  <text x="565" y="365" text-anchor="middle" class="t t-s t-m">solo lo que el agente causó</text>
+</svg></div><figcaption><b>Por qué «antes y después» engaña.</b> Ilustración con churn mensual en porcentaje. Durante tres meses el churn está en 1,50 %. Al lanzar el agente (línea vertical) todo baja: el grupo de control, que no recibe al agente, llega a 1,30 %, y los tratados llegan a 1,20 %. Abajo, a la izquierda, la cuenta de «antes y después» (1,50 − 1,20 = 0,30 puntos) le atribuye al agente también lo que hizo el mercado; a la derecha, la comparación entre tratados y control (1,30 − 1,20 = 0,10 puntos) deja solo lo que el agente causó.</figcaption></figure><div class="prose"><p>El <b>grupo de control</b> es entonces el instrumento que convierte «creemos que funciona» en «demostramos que funciona». Sin él, el programa no puede probar ante Finanzas que su retorno es del agente, y un programa que cuesta US$600.000 en doce meses (capítulo 16) necesita esa prueba.</p><h3>Cómo es el experimento de Fibra Ejemplo</h3><p>El piloto de retención usa un diseño sencillo, el que muestra la figura. De los clientes de alto riesgo y alto valor que cumplen los pasos de elegibilidad y consentimiento del motor de decisión (capítulo 3), se toman <b>2.000</b>. Un <b>sorteo</b> (<i>aleatorización</i>, <i>randomization</i>) asigna a cada uno, por separado, al grupo de tratamiento (80 %, o sea <b>1.600</b>) o al de control (20 %, <b>400</b>). El sorteo usa una <b>semilla fija</b> (el número inicial del generador de números al azar, que permite repetir el sorteo y comprobarlo) y se guarda <b>antes</b> de empezar, con un identificador de experimento (<code>experiment_id</code>) por cliente.</p></div><figure class="fig fig-flujo" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Diseño del experimento de retención de Fibra Ejemplo: 2.000 clientes elegibles de alto riesgo y alto valor pasan por un sorteo con semilla fija; 1.600 quedan como tratados y 400 como control; a 90 días se cuentan las bajas: 144 de 1.600 en los tratados (9,0 %) y 48 de 400 en el control (12,0 %); la diferencia es el uplift de 3,0 puntos, 48 bajas evitadas entre los tratados">
+  <defs>
+    <marker id="g13a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="190" y="10" width="380" height="50" rx="10" class="c-red"/>
+  <text x="380" y="32" text-anchor="middle" class="t t-b">2.000 clientes elegibles</text>
+  <text x="380" y="50" text-anchor="middle" class="t t-s t-m">alto riesgo y alto valor, con consentimiento</text>
+  <line x1="380" y1="60" x2="380" y2="84" class="ln" style="stroke-width:2" marker-end="url(#g13a-fl)"/>
+  <rect x="190" y="86" width="380" height="50" rx="10" class="caja"/>
+  <text x="380" y="108" text-anchor="middle" class="t t-b">Sorteo por cliente, 80 % y 20 %</text>
+  <text x="380" y="126" text-anchor="middle" class="t t-s t-m">semilla fija, guardado antes de empezar</text>
+  <path d="M300 136 L190 168" class="ln" style="stroke-width:2" marker-end="url(#g13a-fl)"/>
+  <path d="M460 136 L570 168" class="ln" style="stroke-width:2" marker-end="url(#g13a-fl)"/>
+  <rect x="30" y="170" width="320" height="72" rx="10" class="c-apl"/>
+  <text x="190" y="194" text-anchor="middle" class="t t-b">1.600 tratados</text>
+  <text x="190" y="212" text-anchor="middle" class="t t-s">el guardián de la retención actúa</text>
+  <text x="190" y="228" text-anchor="middle" class="t t-s t-m">con las reglas del motor de decisión</text>
+  <rect x="410" y="170" width="320" height="72" rx="10" class="c-tra"/>
+  <text x="570" y="194" text-anchor="middle" class="t t-b">400 control</text>
+  <text x="570" y="212" text-anchor="middle" class="t t-s">atención de siempre</text>
+  <text x="570" y="228" text-anchor="middle" class="t t-s t-m">sin el agente, sin dejar de atender</text>
+  <line x1="190" y1="242" x2="190" y2="274" class="ln" style="stroke-width:2" marker-end="url(#g13a-fl)"/>
+  <line x1="570" y1="242" x2="570" y2="274" class="ln" style="stroke-width:2" marker-end="url(#g13a-fl)"/>
+  <text x="200" y="262" class="t t-xs t-m">90 DÍAS</text>
+  <text x="580" y="262" class="t t-xs t-m">90 DÍAS</text>
+  <text x="30" y="294" class="t t-b">Bajas a 90 días</text>
+  <rect x="30" y="306" width="320" height="26" rx="4" class="caja"/>
+  <rect x="30" y="306" width="240" height="26" rx="4" class="c-apl"/>
+  <text x="40" y="324" class="t t-s t-b">144 de 1.600 = 9,0 %</text>
+  <rect x="410" y="306" width="320" height="26" rx="4" class="caja"/>
+  <rect x="410" y="306" width="320" height="26" rx="4" class="c-tra"/>
+  <text x="420" y="324" class="t t-s t-b">48 de 400 = 12,0 %</text>
+  <text x="350" y="350" text-anchor="end" class="t t-xs t-m">ESCALA: 12 % = BARRA COMPLETA</text>
+  <rect x="150" y="364" width="460" height="46" rx="10" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="380" y="384" text-anchor="middle" class="t t-b">Uplift: 12,0 − 9,0 = 3,0 puntos</text>
+  <text x="380" y="401" text-anchor="middle" class="t t-s">3,0 % de 1.600 tratados = 48 bajas evitadas</text>
+</svg></div><figcaption><b>El experimento de retención de Fibra Ejemplo.</b> De arriba hacia abajo: 2.000 clientes elegibles pasan por un sorteo con semilla fija, que deja 1.600 tratados (el guardián actúa) y 400 de control (atención de siempre, sin el agente). A los 90 días se cuentan las bajas. Entre los tratados fueron 144 de 1.600 (9,0 %) y en el control 48 de 400 (12,0 %). La diferencia, 3,0 puntos, es el uplift; aplicada a los 1.600 tratados son 48 bajas evitadas.</figcaption></figure><div class="prose"><p>Tres detalles del diseño importan más de lo que parecen:</p><ol class="steps"><li><span><b>El control no es «nada».</b> Los 400 clientes siguen recibiendo la atención de siempre: si llaman para darse de baja, Lucía o cualquier agente de la cola los atiende como hoy. Lo que el control no recibe es lo que aporta el agente. Un control que se deja sin atención mide otra cosa.</span></li><li><span><b>Los grupos quedan fijos.</b> Un cliente sorteado al control se queda ahí durante el experimento aunque cambie su riesgo, llame veinte veces o pida un descuento. Quitarlo contamina la comparación.</span></li><li><span><b>El sorteo se guarda.</b> Cada decisión del agente lleva el <code>experiment_id</code> y el grupo (la traza del capítulo 15 los une al caso y al pedido). Sin ese registro, nadie puede reconstruir después quién era control.</span></li></ol><p>Así se mide el <b>uplift</b> (<i>incremento causal</i>, la diferencia de resultado entre tratados y control, que ya conoces del capítulo 12): 12,0 % − 9,0 % = <b>3,0 puntos</b>, y 3,0 % de 1.600 tratados son <b>48 bajas evitadas</b>. Más adelante verás qué tan firme es ese número.</p></div></section>
+<section><h2>Aleatorizar por cliente, por prospecto o por zona</h2><div class="prose"><p>La pregunta de diseño es qué se sortea, la <b>unidad de aleatorización</b> (<i>unit of randomization</i>). Lo natural es el cliente, pero cada agente tiene una unidad que le conviene:</p><div class="tbl"><table><thead><tr><th>Agente</th><th>Unidad que se sortea</th><th>Por qué</th></tr></thead><tbody><tr><td>Guardián de la retención</td><td>Cliente (el titular de la cuenta)</td><td>La intención de baja es individual</td></tr><tr><td>Cerrador de ventas</td><td>Prospecto, después de fusionar duplicados</td><td>Una persona no debe caer en los dos grupos</td></tr><tr><td>Siguiente mejor oferta</td><td>Cliente, o manzana si hay contagio</td><td>Los vecinos comentan las ofertas</td></tr><tr><td>Recuperación de activaciones</td><td>Pedido</td><td>El problema vive en el pedido</td></tr><tr><td>Aseguramiento de ingresos</td><td>Cuenta o lote de cuentas</td><td>Un hallazgo toca una cuenta</td></tr></tbody></table></div><p>Dos cuidados:</p><p><b>Duplicados.</b> En el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de relaciones con clientes) de Fibra Ejemplo, Carmen Díaz aparece como dos prospectos, <code>OP-10412</code> y <code>OP-10413</code>, porque llegó primero por un anuncio y semanas después por una búsqueda. Si el sorteo se hace por prospecto, Carmen puede quedar en tratamiento con una ficha y en control con la otra, y el agente la atenderá según cuál ficha abra. Por eso se <b>fusiona primero</b> (a la persona, no a la ficha) y se sortea después. Lo mismo con un titular que tiene varias cuentas, como Esteban Molina: una sola unidad.</p><p><b>Contaminación.</b> Hay <b>contaminación</b> (<i>contamination</i>, o <i>spillover</i>, contagio) cuando el tratamiento llega a alguien del grupo de control. Los casos típicos: vecinos de una misma manzana de Las Acacias que se cuentan la oferta «Sube a 500»; una agente como Lucía que, al ver en pantalla el descuento que el agente dio a un cliente, se lo da por su cuenta a uno del control; dos titulares de una misma casa en grupos distintos. Cuando el contagio es probable, se sortean <b>zonas completas</b> en lugar de personas: es la <b>aleatorización por conglomerados</b> (<i>cluster randomization</i>). En Las Acacias, la manzana de 16 casas es un conglomerado natural: 32 manzanas, 16 tratadas y 16 de control.</p></div><figure class="fig fig-comparacion" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Dos formas de sortear. A la izquierda, por cliente: en una manzana de Las Acacias con 16 casas hay vecinos tratados y de control mezclados, y los tratados comentan la oferta con los de control, que así quedan contaminados. A la derecha, por zona: se sortean manzanas enteras, 16 tratadas y 16 de control, y los vecinos de una manzana comparten grupo; a cambio se necesitan más clientes porque el efecto de diseño con 16 casas y correlación 0,05 es 1,75">
+  <defs>
+    <marker id="g13c-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="10" y="10" width="360" height="330" rx="12" class="d-casa" style="fill-opacity:.3"/>
+  <text x="26" y="34" class="t t-xs t-b k-casa">SORTEO POR CLIENTE</text>
+  <text x="26" y="54" class="t t-s">Una manzana de Las Acacias: 16 casas</text>
+  
+  <g>
+    <rect x="40" y="76" width="50" height="40" rx="6" class="c-apl"/><rect x="100" y="76" width="50" height="40" rx="6" class="c-tra"/><rect x="160" y="76" width="50" height="40" rx="6" class="c-apl"/><rect x="220" y="76" width="50" height="40" rx="6" class="c-apl"/>
+    <rect x="40" y="126" width="50" height="40" rx="6" class="c-tra"/><rect x="100" y="126" width="50" height="40" rx="6" class="c-apl"/><rect x="160" y="126" width="50" height="40" rx="6" class="c-apl"/><rect x="220" y="126" width="50" height="40" rx="6" class="c-tra"/>
+    <rect x="40" y="176" width="50" height="40" rx="6" class="c-apl"/><rect x="100" y="176" width="50" height="40" rx="6" class="c-apl"/><rect x="160" y="176" width="50" height="40" rx="6" class="c-tra"/><rect x="220" y="176" width="50" height="40" rx="6" class="c-apl"/>
+    <rect x="40" y="226" width="50" height="40" rx="6" class="c-apl"/><rect x="100" y="226" width="50" height="40" rx="6" class="c-tra"/><rect x="160" y="226" width="50" height="40" rx="6" class="c-apl"/><rect x="220" y="226" width="50" height="40" rx="6" class="c-apl"/>
+  </g>
+  <path d="M65 116 Q82 121 100 130" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#g13c-fl)"/>
+  <path d="M185 176 Q175 160 160 150" class="ln" style="stroke:var(--warm);stroke-width:2" marker-end="url(#g13c-fl)"/>
+  <text x="285" y="104" class="t t-s k-warm t-b">«¿a ti también</text>
+  <text x="285" y="120" class="t t-s k-warm t-b">te ofrecieron?»</text>
+  <text x="26" y="296" class="t t-s">Rosado: tratada. Violeta: control.</text>
+  <text x="26" y="314" class="t t-s">Los comentarios entre vecinos contaminan al control.</text>
+  <text x="26" y="332" class="t t-s t-m">Ventaja: la muestra más pequeña.</text>
+  <rect x="390" y="10" width="360" height="330" rx="12" class="d-oper" style="fill-opacity:.3"/>
+  <text x="406" y="34" class="t t-xs t-b k-oper">SORTEO POR ZONA</text>
+  <text x="406" y="54" class="t t-s">Las Acacias: 32 manzanas, se sortean enteras</text>
+  <g id="g13c-zona">
+    <rect x="406" y="70" width="38" height="38" rx="4" class="c-apl"/><rect x="450" y="70" width="38" height="38" rx="4" class="c-tra"/><rect x="494" y="70" width="38" height="38" rx="4" class="c-tra"/><rect x="538" y="70" width="38" height="38" rx="4" class="c-apl"/><rect x="582" y="70" width="38" height="38" rx="4" class="c-apl"/><rect x="626" y="70" width="38" height="38" rx="4" class="c-tra"/><rect x="670" y="70" width="38" height="38" rx="4" class="c-apl"/><rect x="714" y="70" width="26" height="38" rx="4" class="c-tra"/>
+    <rect x="406" y="114" width="38" height="38" rx="4" class="c-tra"/><rect x="450" y="114" width="38" height="38" rx="4" class="c-apl"/><rect x="494" y="114" width="38" height="38" rx="4" class="c-apl"/><rect x="538" y="114" width="38" height="38" rx="4" class="c-tra"/><rect x="582" y="114" width="38" height="38" rx="4" class="c-tra"/><rect x="626" y="114" width="38" height="38" rx="4" class="c-apl"/><rect x="670" y="114" width="38" height="38" rx="4" class="c-tra"/><rect x="714" y="114" width="26" height="38" rx="4" class="c-apl"/>
+    <rect x="406" y="158" width="38" height="38" rx="4" class="c-apl"/><rect x="450" y="158" width="38" height="38" rx="4" class="c-tra"/><rect x="494" y="158" width="38" height="38" rx="4" class="c-apl"/><rect x="538" y="158" width="38" height="38" rx="4" class="c-apl"/><rect x="582" y="158" width="38" height="38" rx="4" class="c-tra"/><rect x="626" y="158" width="38" height="38" rx="4" class="c-tra"/><rect x="670" y="158" width="38" height="38" rx="4" class="c-apl"/><rect x="714" y="158" width="26" height="38" rx="4" class="c-tra"/>
+    <rect x="406" y="202" width="38" height="38" rx="4" class="c-tra"/><rect x="450" y="202" width="38" height="38" rx="4" class="c-apl"/><rect x="494" y="202" width="38" height="38" rx="4" class="c-tra"/><rect x="538" y="202" width="38" height="38" rx="4" class="c-apl"/><rect x="582" y="202" width="38" height="38" rx="4" class="c-apl"/><rect x="626" y="202" width="38" height="38" rx="4" class="c-tra"/><rect x="670" y="202" width="38" height="38" rx="4" class="c-tra"/><rect x="714" y="202" width="26" height="38" rx="4" class="c-apl"/>
+  </g>
+  <text x="406" y="266" class="t t-s">Cada cuadro es una manzana de 16 casas.</text>
+  <text x="406" y="284" class="t t-s">Los vecinos comparten grupo: no hay comentarios cruzados.</text>
+  <text x="406" y="302" class="t t-s t-m">Costo: los clientes de una manzana se parecen,</text>
+  <text x="406" y="320" class="t t-s t-m">así que cada uno aporta menos información.</text>
+  <rect x="10" y="356" width="740" height="76" rx="12" class="caja"/>
+  <text x="26" y="380" class="t t-b">Efecto de diseño = 1 + (casas por manzana − 1) × correlación</text>
+  <text x="26" y="402" class="t t-s">Con 16 casas y una correlación de 0,05 (supuesto de ejemplo): 1 + 15 × 0,05 = 1,75.</text>
+  <text x="26" y="420" class="t t-s">Hace falta 1,75 veces la muestra del sorteo por cliente para ver el mismo efecto.</text>
+</svg></div><figcaption><b>Sortear por cliente o por zona.</b> A la izquierda, una manzana de Las Acacias con sus 16 casas: los clientes tratados (rosado) y de control (violeta) están mezclados, y las flechas muestran los comentarios entre vecinos que contaminan al control. A la derecha, las 32 manzanas del barrio se sortean enteras y los vecinos comparten grupo. El precio de sortear por zona está abajo: con 16 casas por manzana y una correlación de 0,05 entre vecinos (supuesto de ejemplo), el efecto de diseño es 1 + 15 × 0,05 = 1,75, y hace falta 1,75 veces la muestra.</figcaption></figure><div class="prose"><p>Ese precio es el <b>efecto de diseño</b> (<i>design effect</i>): como los vecinos de una manzana se parecen, cada cliente adicional de la misma manzana aporta menos información que uno de otra zona. Por eso se sortea por zona solo cuando el contagio sería peor que la pérdida de muestra.</p><p>Un último refinamiento, que Victoria aplica siempre: el sorteo se hace <b>por estratos</b> (<i>stratified randomization</i>). Se separan los clientes por zona, plan y nivel de riesgo, y se sortea dentro de cada grupo. Así los dos grupos salen parecidos en lo que importa. Después del sorteo se verifica el <b>balance</b>: tratados y control deben tener promedios casi iguales de antigüedad, <b>ARPU</b> (<i>Average Revenue Per User</i>, ingreso medio por usuario), tickets del último mes y riesgo. Si no los tienen, se sospecha de un error en el sorteo antes de mirar un solo resultado.</p></div></section>
+<section><h2>Intención de tratar como análisis principal</h2><div class="prose"><p>Aquí aparece una de las ideas menos intuitivas y más importantes del capítulo. Supón que de los 1.600 clientes sorteados al tratamiento, el agente solo logró contactar a 1.280 (un 80 %; cifra de ejemplo): los otros no contestaron, tenían el WhatsApp apagado o no dieron el consentimiento a tiempo. ¿A quién comparas con el control?</p><p>El <b>análisis por intención de tratar</b> (<i>intention-to-treat</i>, <b>ITT</b>) responde: a los <b>1.600</b>, todos, tal como fueron sorteados, hayan sido contactados o no. Es contraintuitivo, porque incluye a clientes que el agente nunca tocó, pero es el único análisis que conserva la igualdad que produjo el sorteo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un estudio de una pastilla asigna a mil personas a tomarla y a otras mil a no tomarla. Algunas de las primeras olvidan tomarla. Si el análisis solo cuenta a quienes sí la tomaron, está comparando a las personas disciplinadas, que además cuidan su alimentación, contra todas las demás. La comparación honesta es «asignados a la pastilla» contra «asignados a nada», aunque algunos no la hayan tomado: así se mide lo que pasa en el mundo real, donde no todos cumplen.</p></div><div class="prose"><p>La trampa tentadora es comparar solo a los <b>contactados</b> contra el control. Quien contesta el teléfono o responde un mensaje ya es un cliente más comprometido, y por eso se queda más. Esa comparación mezcla el efecto del agente con una diferencia previa entre los clientes, y exagera. El <b>efecto por exposición</b> (<i>per-protocol</i> o efecto sobre los contactados) sí se puede estimar, pero como análisis <b>secundario</b>, con una cuenta específica y con una condición: que el agente solo pueda influir en quienes contactó. Con los números de ejemplo, un ITT de 3,0 puntos y una exposición del 80 % darían, dividiendo, un efecto de 3,75 puntos sobre los contactados. Es un dato útil para diseñar el agente (si contacta a más gente, el efecto total sube), pero la decisión de escalar se toma con el ITT.</p></div></section>
+<section><h2>Tamaño de muestra y potencia: por qué noventa días pueden no alcanzar</h2><div class="prose"><p>Un experimento pequeño puede equivocarse sin culpa de nadie, porque el azar mueve los resultados de cada grupo. Dos números gobiernan ese riesgo:</p><ul><li>El <b>nivel de confianza</b> (<i>confidence level</i>, usualmente 95 %): cuánto cuidado se pone en no declarar un efecto que no existe.</li><li>La <b>potencia estadística</b> (<i>statistical power</i>, usualmente 80 %): la probabilidad de <b>detectar</b> el efecto cuando sí existe. Una potencia de 80 % significa que, si el agente de verdad baja el churn en 3,0 puntos, el experimento lo verá 8 de cada 10 veces.</li></ul><p>La cuenta que une todo, con los dos grupos del mismo tamaño, es:</p><p><b>clientes por grupo ≈ (1,96 + 0,84)² × [p₁(1 − p₁) + p₂(1 − p₂)] ÷ (p₁ − p₂)²</b></p><p>donde p₁ y p₂ son las tasas de baja esperadas del control y de los tratados. El efecto aparece <b>al cuadrado, abajo</b>: si el efecto se reduce a la mitad, la muestra se cuadruplica. Y las dos tasas de baja determinan el «ruido» de arriba: cuanto más cerca del 50 %, más muestra.</p><p>Con esta fórmula, dos escenarios de Fibra Ejemplo:</p><ul><li><b>Toda la base, un efecto pequeño.</b> Se quiere ver que el agente baja el churn mensual de 1,5 % a 1,4 % (la décima de punto del capítulo 2). Hacen falta unos <b>224.000 clientes por grupo</b>, más del doble de toda la base. Por eso la décima de punto no se mide con una prueba sobre todos los clientes, sino sobre un segmento donde el efecto es mayor (alto riesgo y alto valor) y después se extrapola con el modelo de cohortes del capítulo 2.</li><li><b>El segmento del piloto.</b> Para ver 12,0 % frente a 9,0 % hacen falta <b>1.633 clientes por grupo</b>, 3.267 en total con un reparto 50/50. El piloto tiene 2.000, repartidos 1.600 y 400. Con ese reparto, su potencia es de apenas <b>39 %</b>: si el agente funciona justo como se esperaba, el experimento lo detectaría poco más de una de cada tres veces.</li></ul><p>¿Por qué se reparte 80/20? Porque el negocio no quiere dejar a muchos clientes sin el agente. El reparto cuesta muestra: con 80/20 harían falta unos 5.500 clientes (4.400 tratados y 1.100 de control) en lugar de 3.267. Esa es una decisión de negocio, no estadística: el comité decide cuánto está dispuesto a pagar en tiempo para tener una respuesta firme.</p><p>Y el reloj también cuenta. Si el resultado es la permanencia a <b>90 días</b>, el último cliente que entra al experimento no tiene su respuesta hasta noventa días después de entrar. Un piloto de 90 días no alcanza para ver ese resultado: solo para un <b>avance preliminar</b> con indicadores tempranos (30 y 60 días), y la respuesta firme llega unos meses después. Es un error frecuente prometerle al comité «resultados a los 90 días» sobre una métrica que se mide a 90 días del último cliente.</p></div><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calculadora de potencia</h3></div><p class="hint">Mueve las bajas del control, el efecto que esperas, el reparto entre tratados y control, los clientes del piloto y cuántos elegibles entran por mes. Mira la curva de potencia y cuántos clientes y cuántos meses hacen falta para ver la diferencia. Prueba bajar el efecto a la mitad.</p><style>
+[id="13-lab-1"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="13-lab-1"] svg .p13-eje{stroke:var(--line);stroke-width:1}
+[id="13-lab-1"] svg .p13-tx{fill:var(--muted);font-size:12px}
+[id="13-lab-1"] svg .p13-tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="13-lab-1"] svg .p13-cur{fill:none;stroke:var(--accent);stroke-width:3}
+[id="13-lab-1"] svg .p13-meta{stroke:var(--good);stroke-width:2;stroke-dasharray:6 4}
+[id="13-lab-1"] svg .p13-mt{fill:var(--good);font-size:11px;font-weight:600}
+[id="13-lab-1"] svg .p13-pt{fill:var(--warm)}
+[id="13-lab-1"] svg .p13-pt.ok{fill:var(--good)}
+[id="13-lab-1"] svg .p13-nec{stroke:var(--accent);stroke-width:2;stroke-dasharray:2 4}
+</style>
+<div class="ctls">
+  <label class="ctl">Bajas a 90 días del control <output id="p13-bv">12 %</output><input type="range" id="p13-b" min="2" max="25" step="0.5" value="12" aria-label="Porcentaje de bajas a 90 días en el grupo de control"></label>
+  <label class="ctl">Efecto esperado (puntos) <output id="p13-ev">3,0</output><input type="range" id="p13-e" min="0.5" max="8" step="0.5" value="3" aria-label="Puntos de churn que baja el agente"></label>
+  <label class="ctl">Parte que queda de control <output id="p13-sv">20 %</output><input type="range" id="p13-s" min="10" max="50" step="5" value="20" aria-label="Porcentaje de clientes que queda en el grupo de control"></label>
+  <label class="ctl">Clientes en el piloto <output id="p13-nv">2.000</output><input type="range" id="p13-n" min="500" max="10000" step="100" value="2000" aria-label="Número total de clientes del piloto"></label>
+  <label class="ctl">Elegibles que entran por mes <output id="p13-rv">500</output><input type="range" id="p13-r" min="100" max="3000" step="100" value="500" aria-label="Clientes elegibles que entran al experimento cada mes"></label>
+</div>
+<div class="lab-desliza"><svg id="p13-svg" viewBox="0 0 640 250" role="img" aria-label="Potencia del experimento según el número de clientes del piloto"></svg></div>
+<div class="readout texto" id="p13-out" aria-live="polite"></div>
+<p class="hint">Confianza del 95 % y potencia objetivo del 80 %, con la fórmula del capítulo. El sorteo se hace por cliente. «Meses hasta la respuesta» suma el tiempo de entrada de los clientes más 3 meses de observación.</p></div></section>
+<section><h2>Medir después de instalar y de cobrar, con intervalos de confianza</h2><div class="prose"><p>Un experimento mide un resultado que debe ser <b>el que paga</b>, no el que está a mano. La regla es medir <b>después</b> del hecho económico:</p><div class="tbl"><table><thead><tr><th>Agente</th><th>No se mide</th><th>Se mide</th></tr></thead><tbody><tr><td>Retención</td><td>«Aceptó el descuento»</td><td>Sigue siendo cliente a 30, 60 y 90 días, con su margen</td></tr><tr><td>Ventas</td><td>«Se creó el pedido»</td><td>La alta quedó <b>instalada, activada y facturada</b>, y la primera factura se cobró</td></tr><tr><td>Siguiente mejor oferta</td><td>«Aceptó subir a 500»</td><td>Margen a 90 días, descontadas reversas y reclamos</td></tr><tr><td>Recuperación de activaciones</td><td>«Se reintentó el paso»</td><td>El pedido quedó activo y con primera factura</td></tr><tr><td>Aseguramiento de ingresos</td><td>«Se detectó una diferencia»</td><td>Lo recuperado y <b>cobrado</b>, menos lo devuelto</td></tr></tbody></table></div><p>Medir el pedido en lugar de la primera factura es el origen de la mayoría de los éxitos falsos: el pedido sube y, tres semanas después, la mitad se cayó por falta de puerto o de pago.</p><h3>El resultado no es un número: es un intervalo</h3><p>El uplift de 3,0 puntos sale de una muestra, y otra muestra habría dado otra cifra. El <b>intervalo de confianza</b> (<i>confidence interval</i>, IC) dice entre qué valores razonables está el efecto real. Con 144 bajas en 1.600 y 48 en 400, el IC de 95 % del uplift es de <b>−0,5 a 6,5 puntos</b>. Traducido a bajas evitadas entre los tratados: <b>de −8 a 104</b>. Y a dinero, usando los US$113,40 de contribución que deja cada baja evitada (US$42 × 6 meses × 45 %): de unos −US$870 a US$11.800, con US$5.440 como mejor estimación.</p></div><figure class="fig fig-comparacion" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Intervalos de confianza del uplift sobre un eje de puntos de churn. El piloto actual, con 400 de control y 1.600 tratados, da 3,0 puntos con un intervalo de −0,5 a 6,5, que cruza el cero. Si el piloto se amplía a 1.100 de control y 4.400 tratados y el efecto se mantiene, el intervalo sería de 0,9 a 5,1 y quedaría a la derecha del cero">
+  <defs>
+    <marker id="g13d-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="60" y="30" width="145" height="200" class="c-red" style="fill-opacity:.35;stroke:none"/>
+  <rect x="205" y="30" width="495" height="200" style="fill:var(--good-soft);fill-opacity:.55;stroke:none"/>
+  <line x1="205" y1="30" x2="205" y2="240" class="ln" style="stroke-width:2.4"/>
+  <text x="205" y="22" text-anchor="middle" class="t t-s t-b">0: sin efecto</text>
+  <text x="132" y="50" text-anchor="middle" class="t t-s t-m">el agente</text><text x="132" y="64" text-anchor="middle" class="t t-s t-m">no ayuda o daña</text>
+  <text x="452" y="50" text-anchor="middle" class="t t-s t-m">el agente baja el churn</text>
+  <g class="t t-s t-m" text-anchor="middle">
+    <line x1="60" y1="240" x2="700" y2="240" class="ln"/>
+    <text x="60" y="258">−2</text><text x="132" y="258">−1</text><text x="205" y="258">0</text><text x="277" y="258">1</text><text x="350" y="258">2</text><text x="422" y="258">3</text><text x="495" y="258">4</text><text x="567" y="258">5</text><text x="640" y="258">6</text><text x="700" y="258">7</text>
+  </g>
+  <text x="380" y="280" text-anchor="middle" class="t t-s">Uplift en puntos de churn a 90 días</text>
+  
+  <line x1="168.6" y1="112" x2="677" y2="112" class="ln s-apl" style="stroke-width:5"/>
+  <line x1="168.6" y1="102" x2="168.6" y2="122" class="ln s-apl" style="stroke-width:3"/><line x1="677" y1="102" x2="677" y2="122" class="ln s-apl" style="stroke-width:3"/>
+  <circle cx="422" cy="112" r="8" style="fill:var(--c-apl)"/>
+  <text x="422" y="92" text-anchor="middle" class="t t-s t-b">Piloto actual: 3,0 (−0,5 a 6,5)</text>
+  <text x="422" y="136" text-anchor="middle" class="t t-s t-m">400 de control y 1.600 tratados</text>
+  
+  <line x1="270.5" y1="190" x2="575" y2="190" class="ln s-enl" style="stroke-width:5"/>
+  <line x1="270.5" y1="180" x2="270.5" y2="200" class="ln s-enl" style="stroke-width:3"/><line x1="575" y1="180" x2="575" y2="200" class="ln s-enl" style="stroke-width:3"/>
+  <circle cx="422" cy="190" r="8" style="fill:var(--c-enl)"/>
+  <text x="422" y="170" text-anchor="middle" class="t t-s t-b">Ampliado: 3,0 (0,9 a 5,1)</text>
+  <text x="422" y="214" text-anchor="middle" class="t t-s t-m">1.100 de control y 4.400 tratados, si el efecto se mantiene</text>
+  <rect x="60" y="294" width="640" height="30" rx="8" class="caja"/>
+  <text x="380" y="314" text-anchor="middle" class="t t-s">Más clientes no cambian el efecto: estrechan el intervalo hasta dejar el cero fuera.</text>
+</svg></div><figcaption><b>El intervalo del uplift cruza el cero.</b> Eje horizontal en puntos de churn. A la izquierda del cero, el agente no ayuda o daña; a la derecha, baja el churn. El piloto actual (400 de control, 1.600 tratados) da 3,0 con un intervalo de −0,5 a 6,5: el cero cabe dentro. Si el piloto se amplía a 1.100 de control y 4.400 tratados y el efecto se mantiene en 3,0, el intervalo se estrecha a 0,9–5,1 y deja el cero fuera.</figcaption></figure><div class="prose"><p>Esta lectura es la parte difícil de aceptar para quien quiere celebrar. El piloto <b>no demuestra que el agente funciona</b> y tampoco que no funciona. Dice que la mejor estimación es favorable (3,0 puntos), pero que con tan pocos clientes un efecto nulo o ligeramente negativo todavía es compatible con lo observado: la prueba de la diferencia da un <b>valor p</b> (<i>p-value</i>, la probabilidad de ver una diferencia así de grande por puro azar si el agente no hiciera nada) cercano a 0,09, y se acostumbra pedir menos de 0,05. La respuesta correcta no es esconder el intervalo ni declarar victoria: es ampliar el piloto.</p><p>El mismo análisis se corre en Python en la práctica siguiente.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Analiza el piloto de retención con intervalo de confianza</h3></div><p>Vas a escribir un programa corto que calcula el uplift del piloto, su intervalo de confianza, un <b>remuestreo</b> (<i>bootstrap</i>, repetir el experimento miles de veces en la computadora con las mismas tasas para ver cuánto varía el resultado solo por azar), el valor de las bajas evitadas, los clientes que hacían falta y la decisión. Necesitas Python 3.10 o más reciente y la biblioteca <code>numpy</code>. Primero prepara un entorno virtual (una carpeta aislada para no tocar el Python del sistema):</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python -m venv entorno</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>entorno\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv entorno</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source entorno/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este código como <code>analizar_piloto.py</code> en esa carpeta. Los datos son los del capítulo y los supuestos de dinero están en el propio código:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln">import math</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln"># Resultados del piloto del guardián de la retención (los del capítulo)</span>
+<span class="ln">n_t, bajas_t = 1600, 144   # tratados</span>
+<span class="ln">n_c, bajas_c = 400, 48     # control</span>
+<span class="ln"></span>
+<span class="ln">p_t, p_c = bajas_t / n_t, bajas_c / n_c</span>
+<span class="ln">uplift = p_c - p_t                       # puntos de churn que baja el agente</span>
+<span class="ln">error = math.sqrt(p_c * (1 - p_c) / n_c + p_t * (1 - p_t) / n_t)</span>
+<span class="ln">ic = (uplift - 1.96 * error, uplift + 1.96 * error)</span>
+<span class="ln">z = uplift / error</span>
+<span class="ln">p_valor = math.erfc(abs(z) / math.sqrt(2))   # dos colas</span>
+<span class="ln"></span>
+<span class="ln">print(f"Bajas a 90 días: tratados {p_t:.1%}, control {p_c:.1%}")</span>
+<span class="ln">print(f"Uplift: {uplift * 100:.1f} puntos, IC 95 %: {ic[0] * 100:.1f} a {ic[1] * 100:.1f} puntos (p = {p_valor:.3f})")</span>
+<span class="ln">print(f"Bajas evitadas entre los tratados: {uplift * n_t:.0f} (de {ic[0] * n_t:.0f} a {ic[1] * n_t:.0f})")</span>
+<span class="ln"></span>
+<span class="ln"># Remuestreo: repetir el experimento 10.000 veces con las mismas tasas</span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln">dif = rng.binomial(n_c, p_c, 10000) / n_c - rng.binomial(n_t, p_t, 10000) / n_t</span>
+<span class="ln">print(f"Remuestreo: el uplift fue positivo en {np.mean(dif &gt; 0):.1%} de las repeticiones")</span>
+<span class="ln"></span>
+<span class="ln"># Dinero (supuestos del curso: ARPU 42, margen 45 %, 6 meses más, agente a US$1,50 por cliente tratado)</span>
+<span class="ln">valor_por_cliente = 42 * 0.45 * 6</span>
+<span class="ln">costo_piloto = 1.5 * n_t</span>
+<span class="ln">print(f"Valor por baja evitada: US${valor_por_cliente:.2f}")</span>
+<span class="ln">print(f"Costo del agente por retención (sin descuentos): US${costo_piloto / (uplift * n_t):.2f}")</span>
+<span class="ln">print(f"Contribución atribuible: US${uplift * n_t * valor_por_cliente:,.0f} (límite bajo del IC: US${ic[0] * n_t * valor_por_cliente:,.0f})")</span>
+<span class="ln"></span>
+<span class="ln"># ¿Cuántos clientes hacían falta para ver este efecto?</span>
+<span class="ln">za, zb = 1.96, 0.84   # 95 % de confianza y 80 % de potencia</span>
+<span class="ln">por_grupo = (za + zb) ** 2 * (p_c * (1 - p_c) + p_t * (1 - p_t)) / (p_c - p_t) ** 2</span>
+<span class="ln">print(f"Clientes por grupo para 80 % de potencia con 50/50: {por_grupo:,.0f} ({2 * por_grupo:,.0f} en total)")</span>
+<span class="ln"></span>
+<span class="ln"># Decisión</span>
+<span class="ln">if ic[0] &gt; 0 and uplift * n_t * valor_por_cliente &gt; costo_piloto:</span>
+<span class="ln">    print("Decisión: ESCALAR")</span>
+<span class="ln">elif uplift &gt; 0:</span>
+<span class="ln">    print("Decisión: AMPLIAR EL PILOTO (señal positiva, pero el intervalo incluye el cero)")</span>
+<span class="ln">else:</span>
+<span class="ln">    print("Decisión: DETENER")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 44 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><p class="cmd-nota">Windows, macOS y Linux</p><div class="cmd-l"><code>python analizar_piloto.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Ejecútalo y anota el intervalo y la decisión.</span></li><li><span>Cambia <code>n_c, bajas_c = 400, 48</code> por <code>1100, 132</code> y <code>n_t, bajas_t = 1600, 144</code> por <code>4400, 396</code>: son las mismas tasas (12,0 % y 9,0 %) con el piloto ampliado. Vuelve a ejecutar.</span></li><li><span>Vuelve a los datos originales y cambia solo las bajas de los tratados a <code>160</code>.</span></li></ol><p><b>Qué observar:</b> con el piloto original, el intervalo va de −0,5 a 6,5 puntos y la decisión es ampliar; el límite bajo del dinero es negativo. Con el piloto ampliado y las mismas tasas, el intervalo se estrecha y queda por encima de cero: la decisión pasa a escalar sin que cambie el efecto, solo la cantidad de evidencia. En el paso 3 (160 bajas, 10,0 %), el uplift es de 2,0 puntos y el intervalo cruza el cero con claridad. El costo del agente (US$1,50 por cliente tratado, o sea US$2.400 en el piloto original, unos US$50 por retención efectiva: el costo del agente solo, sin los descuentos que se otorgan; con ellos, el costo por retención del capítulo 2 es de US$86), el ARPU, el margen y los seis meses son los supuestos del escenario del curso. Al terminar, borra la carpeta <code>entorno</code>.</p></div></section>
+<section><h2>Las trampas que inflan un experimento</h2><div class="prose"><p>Un experimento bien sorteado todavía se puede arruinar al ejecutarlo. Las cuatro trampas más comunes:</p><p><b>1. Tratar solo a los fáciles.</b> El equipo, con buena intención, elige para el agente a los clientes «con los que sí se puede»: los que ya muestran interés o los que parecen a punto de quedarse. Los fáciles son justamente los que se habrían quedado igual, y el control, formado por los demás, sale peor. La diferencia se infla sin que el agente haya hecho nada. El sorteo existe para quitarle esa decisión al equipo.</p></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elegir a los fáciles</h3></div><p class="hint">Compara un piloto aleatorio con uno en el que el equipo elige a quién tratar. Sube el porcentaje de tratados que escoge el equipo entre los clientes de menor riesgo y mira cuánto se infla la diferencia, cuántas bajas evitadas se le atribuirían al agente y cuántas causó de verdad.</p><style>
+[id="13-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="13-lab-2"] svg .e13-eje{stroke:var(--line);stroke-width:1}
+[id="13-lab-2"] svg .e13-tx{fill:var(--muted);font-size:12px}
+[id="13-lab-2"] svg .e13-tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="13-lab-2"] svg .e13-bc{fill:var(--c-tra)}
+[id="13-lab-2"] svg .e13-bt{fill:var(--c-apl)}
+[id="13-lab-2"] svg .e13-bz{fill:var(--good)}
+[id="13-lab-2"] svg .e13-hist{fill:var(--grid)}
+[id="13-lab-2"] svg .e13-hl{fill:var(--c-apl);fill-opacity:.7}
+</style>
+<div class="ctls">
+  <label class="ctl">Cuánto elige el equipo <output id="e13-sv">0 %</output><input type="range" id="e13-s" min="0" max="100" step="10" value="0" aria-label="Porcentaje de los tratados que elige el equipo entre los clientes más fáciles"></label>
+  <label class="ctl">Efecto real del agente <output id="e13-ev">25 %</output><input type="range" id="e13-e" min="0" max="50" step="5" value="25" aria-label="Reducción relativa real de la probabilidad de baja"></label>
+</div>
+<div class="btns"><button type="button" id="e13-alea" aria-pressed="true">Piloto aleatorio</button><button type="button" id="e13-eq" aria-pressed="false">El equipo elige a los fáciles</button></div>
+<div class="lab-desliza"><svg id="e13-svg" viewBox="0 0 640 330" role="img" aria-label="Riesgo de baja de los 2.000 clientes ordenados de menor a mayor, con la parte que el equipo eligió como tratados, y debajo las bajas observadas en control y tratados frente a las que habría con un sorteo"></svg></div>
+<div class="readout texto" id="e13-out" aria-live="polite"></div>
+<p class="hint">Los 2.000 clientes del piloto tienen un riesgo de baja a 90 días entre 3 % y 30 % (12 % en promedio). Los «fáciles» son los de menor riesgo: se iban a quedar igual. El efecto real se reparte proporcionalmente: con 25 % baja de 12,0 % a 9,0 %, como en el capítulo.</p></div><div class="prose"><p><b>2. Cambiar los grupos a mitad de camino.</b> Un cliente del control se queja y alguien lo «pasa» al tratamiento; el equipo ve que el agente va mal y saca del tratamiento a los casos difíciles. Cada movimiento rompe la igualdad del sorteo. Si un cliente de control necesita ayuda urgente, se le atiende por el canal normal y se <b>sigue contando como control</b>.</p><p><b>3. Mirar cada semana y parar cuando sale bien.</b> Con muestras que crecen, el resultado sube y baja. Si se revisa todos los días y se detiene el experimento el día en que el intervalo deja de cruzar el cero, la probabilidad de declarar un efecto que no existe se multiplica. La regla es fijar antes la <b>fecha de lectura</b> (o el tamaño final) y respetarla; los métodos de lectura intermedia existen, pero se planean desde el diseño.</p><p><b>4. Medir mal la exposición.</b> Si el registro de «quién fue contactado» sale del sistema de mensajería y no del registro del propio agente, faltarán casos o se contarán dos veces. Por eso cada acción del agente pasa por la puerta de herramientas y deja un registro con el cliente, el grupo y el <code>experiment_id</code> (capítulo 10): la exposición se lee de ahí. Una regla emparentada: no medir muchas cosas y cantar victoria en la que salió bien. Se declara antes <b>una</b> métrica principal.</p><p>Una quinta trampa es de contabilidad: no se cuenta dos veces el mismo beneficio entre dos agentes (el cliente retenido que además sube de plan, capítulo 2). Cada beneficio se asigna a un agente en la metodología que aprueba Finanzas.</p></div><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) de la región lanzó un agente de ofertas y, a los dos meses, su informe mostraba que el ingreso medio por cliente de quienes recibieron la oferta había subido casi un 4 %. El equipo festejó. Cuando Finanzas pidió el mismo número para un grupo de clientes parecidos que no la recibieron, casi toda la subida estaba también ahí: un ajuste de precios que había entrado ese mes. El efecto del agente, bien medido, era una fracción pequeña de lo informado, y todavía con un intervalo que incluía el cero. El programa no se canceló: se ajustó el agente y se repitió la prueba con un grupo de control sorteado antes de empezar.</p></div></section>
+<section><h2>El criterio para escalar</h2><div class="prose"><p>El momento más peligroso de un piloto es el día en que se mira el resultado, porque entonces cualquiera encuentra una razón para decidir lo que ya quería. Por eso el criterio se <b>fija antes</b> y por escrito. En Fibra Ejemplo, la regla tiene tres preguntas, en este orden:</p><ol class="steps"><li><span><b>Seguridad.</b> ¿Hubo incidentes críticos? Se cuentan, entre otros, una escritura sin autorización, una operación duplicada que llegó a facturarse o un dato personal mostrado a quien no debía (capítulos 14 y 15). Un solo incidente de esos detiene la decisión: es <b>rojo</b>.</span></li><li><span><b>Evidencia.</b> ¿El intervalo de confianza del uplift económico queda por encima de cero? Si no, pero el efecto estimado es positivo, la decisión es <b>amarilla</b>: ampliar el piloto con el mismo control y la misma regla. Si el efecto es cero o negativo, <b>rojo</b>.</span></li><li><span><b>Dinero.</b> ¿El costo por resultado (por retención efectiva, por alta activada, por pedido recuperado) es menor que el valor atribuible? Si sí, <b>verde</b>: se escala. Si no, rojo.</span></li></ol></div><figure class="fig fig-flujo" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Criterio para escalar un agente en tres preguntas. Primera: ¿hubo incidentes críticos? Si sí, se detiene. Segunda: ¿el intervalo de confianza del uplift económico queda por encima de cero? Si no pero el efecto es positivo, se amplía el piloto con el mismo control. Tercera: ¿el costo por resultado es menor que el valor atribuible? Si sí, se escala. El piloto de retención de Fibra Ejemplo cae en ampliar">
+  <defs>
+    <marker id="g13e-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="20" y="16" width="300" height="70" rx="10" class="caja"/>
+  <text x="170" y="40" text-anchor="middle" class="t t-xs t-b t-m">PREGUNTA 1 · SEGURIDAD</text>
+  <text x="170" y="60" text-anchor="middle" class="t t-b">¿Hubo incidentes críticos?</text>
+  <text x="170" y="77" text-anchor="middle" class="t t-s t-m">escritura sin autorización, duplicado facturable</text>
+  <rect x="20" y="146" width="300" height="70" rx="10" class="caja"/>
+  <text x="170" y="170" text-anchor="middle" class="t t-xs t-b t-m">PREGUNTA 2 · EVIDENCIA</text>
+  <text x="170" y="190" text-anchor="middle" class="t t-b">¿El intervalo del uplift</text>
+  <text x="170" y="207" text-anchor="middle" class="t t-b">queda por encima de cero?</text>
+  <rect x="20" y="276" width="300" height="70" rx="10" class="caja"/>
+  <text x="170" y="300" text-anchor="middle" class="t t-xs t-b t-m">PREGUNTA 3 · DINERO</text>
+  <text x="170" y="320" text-anchor="middle" class="t t-b">¿Costo por resultado menor</text>
+  <text x="170" y="337" text-anchor="middle" class="t t-b">que el valor atribuible?</text>
+  <line x1="170" y1="86" x2="170" y2="144" class="ln" style="stroke-width:2" marker-end="url(#g13e-fl)"/><text x="180" y="120" class="t t-s t-b">no</text>
+  <line x1="170" y1="216" x2="170" y2="274" class="ln" style="stroke-width:2" marker-end="url(#g13e-fl)"/><text x="180" y="250" class="t t-s t-b">sí</text>
+  <line x1="320" y1="51" x2="440" y2="51" class="ln" style="stroke-width:2" marker-end="url(#g13e-fl)"/><text x="330" y="44" class="t t-s t-b">sí</text>
+  <line x1="320" y1="181" x2="440" y2="181" class="ln" style="stroke-width:2" marker-end="url(#g13e-fl)"/><text x="330" y="174" class="t t-s t-b">no</text>
+  <line x1="320" y1="311" x2="440" y2="311" class="ln" style="stroke-width:2" marker-end="url(#g13e-fl)"/><text x="330" y="304" class="t t-s t-b">sí</text>
+  <rect x="442" y="16" width="300" height="70" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+  <text x="592" y="42" text-anchor="middle" class="t t-b k-warm">ROJO · Detener o rediseñar</text>
+  <text x="592" y="62" text-anchor="middle" class="t t-s">se apaga el agente y se revisa la causa</text>
+  <rect x="442" y="146" width="300" height="70" rx="10" class="c-fis"/>
+  <text x="592" y="172" text-anchor="middle" class="t t-b k-fis">AMARILLO · Ampliar el piloto</text>
+  <text x="592" y="192" text-anchor="middle" class="t t-s">mismo control, más clientes, misma regla</text>
+  <text x="592" y="208" text-anchor="middle" class="t t-s t-m">si el efecto es 0 o negativo: rojo</text>
+  <rect x="442" y="276" width="300" height="70" rx="10" style="fill:var(--good-soft);stroke:var(--good)"/>
+  <text x="592" y="302" text-anchor="middle" class="t t-b" style="fill:var(--good)">VERDE · Escalar</text>
+  <text x="592" y="322" text-anchor="middle" class="t t-s">más tráfico y siguiente paso de autonomía</text>
+  <text x="592" y="338" text-anchor="middle" class="t t-s t-m">si el costo supera el valor: rojo</text>
+  <rect x="20" y="370" width="722" height="48" rx="10" class="c-red"/>
+  <text x="381" y="391" text-anchor="middle" class="t t-b">El piloto de Fibra Ejemplo: uplift 3,0 puntos, intervalo de −0,5 a 6,5</text>
+  <text x="381" y="408" text-anchor="middle" class="t t-s">sin incidentes y con efecto positivo, pero el intervalo cruza el cero: amarillo</text>
+</svg></div><figcaption><b>El criterio para escalar, en tres preguntas.</b> A la izquierda, de arriba abajo, las tres preguntas: seguridad, evidencia y dinero. Cada «no» o «sí» desvía a la derecha: un incidente crítico lleva a rojo (detener o rediseñar); un intervalo que cruza el cero con efecto positivo lleva a amarillo (ampliar el piloto con el mismo control); y solo si la evidencia es sólida y el costo por resultado es menor que el valor atribuible se llega a verde (escalar). Abajo, el piloto de retención de Fibra Ejemplo: sin incidentes, uplift de 3,0 puntos con intervalo de −0,5 a 6,5, es decir, amarillo.</figcaption></figure><div class="prose"><p>Con esa regla, el piloto de retención de Fibra Ejemplo es <b>amarillo</b>. No es una mala noticia: es la respuesta honesta. El comité decide ampliar el experimento hasta unos 3.300 clientes balanceados (o 5.500 con el reparto 80/20), sin cambiar el agente ni el sorteo, y volver a mirar en la fecha fijada. Si el efecto de 3,0 puntos se mantiene, el intervalo quedará por encima de cero y el agente pasa a verde, con el siguiente paso de autonomía y más tráfico. Quién hace qué: Victoria analiza y presenta, Ciro decide con el comité, la gerencia de finanzas aprueba la metodología y los números atribuidos, e Irene firma que no hubo incidentes de seguridad.</p></div><div class="ml"><b>En la práctica</b><p>Antes de lanzar cualquier piloto, Victoria completa una <b>ficha de experimento</b> de una página y la firma Finanzas: la hipótesis («el agente reduce las bajas a 90 días de los clientes de alto riesgo y alto valor»); la unidad que se sortea y cómo se fusionan duplicados; el reparto y la semilla; la métrica principal y la ventana (permanencia a 90 días); el tamaño de muestra y la potencia; la fecha de lectura; los incidentes que detienen el piloto; y la regla verde, amarilla y roja. Con esa ficha escrita antes, el día del resultado nadie discute la regla: solo se aplica.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué «el churn bajó después de lanzar el agente» no prueba que el agente funcione?</summary><p>Porque cambian otras cosas a la vez (planta, estacionalidad, competencia) y porque los clientes elegidos por su riesgo mejoran solos en parte (regresión a la media). Solo un grupo de control sorteado muestra qué habría pasado sin el agente.</p></details><details><summary>En el experimento de Fibra Ejemplo hubo 144 bajas en 1.600 tratados y 48 en 400 de control. ¿Cuál es el uplift y cuántas bajas evitó el agente entre los tratados?</summary><p>9,0 % frente a 12,0 %: un uplift de 3,0 puntos, que aplicado a 1.600 tratados son 48 bajas evitadas.</p></details><details><summary>De los 1.600 tratados solo se contactó a 1.280. ¿A quiénes se compara con el control en el análisis principal?</summary><p>A los 1.600, tal como fueron sorteados (intención de tratar). Comparar solo a los contactados mezcla el efecto del agente con el mayor compromiso de quien contesta.</p></details><details><summary>¿Por qué el intervalo de −0,5 a 6,5 puntos lleva a «ampliar el piloto» y no a «escalar» ni a «detener»?</summary><p>Porque el efecto estimado es positivo pero el intervalo incluye el cero: con tan pocos clientes un efecto nulo es todavía compatible con lo observado. Detener tampoco, porque lo más probable es un efecto favorable; se necesita más muestra.</p></details><details><summary>¿Qué pasa con la muestra que hace falta si el efecto que esperas se reduce a la mitad?</summary><p>Se cuadruplica, porque el efecto aparece al cuadrado en el denominador.</p></details><details><summary>Un equipo elige para el agente a los clientes «con los que sí se puede». ¿Qué pasa con el resultado?</summary><p>Se infla: los elegidos se habrían quedado de todos modos y el control queda con los clientes más difíciles, así que la diferencia mezcla el efecto del agente con la elección.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es exactamente un valor p y por qué no es la probabilidad de que el agente no funcione?<small>Pista: busca «qué es el valor p» y «declaración de la ASA sobre valores p».</small></li><li>¿Qué es la correlación intraclase y cómo se estima para saber el efecto de diseño de un sorteo por zonas?<small>Pista: busca «intraclass correlation cluster randomized trial».</small></li><li>¿Qué métodos existen para mirar un experimento antes de la fecha final sin inflar el error?<small>Pista: busca «sequential testing» y «alpha spending».</small></li><li>¿Qué es CUPED y cómo reduce el tamaño de muestra usando datos de antes del experimento?<small>Pista: busca «CUPED variance reduction».</small></li><li>¿Qué significa «remuestrear» (<i>bootstrap</i>) y cuándo es mejor que la fórmula del intervalo?<small>Pista: busca «bootstrap confidence interval».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.evanmiller.org/ab-testing/sample-size.html" target="_blank" rel="noopener">Calculadora de tamaño de muestra para pruebas A/B de Evan Miller (inglés) <small>herramienta</small></a><a class="vid" href="https://aaramirez.github.io/analitica-de-negocio/08-tamano-de-la-muestra.html" target="_blank" rel="noopener">Tamaño de la muestra, capítulo 8 de «Analítica de datos para el negocio» <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/analitica-de-negocio/12-experimentos-ab.html" target="_blank" rel="noopener">Experimentos A/B, capítulo 12 de «Analítica de datos para el negocio» <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Intention-to-treat_analysis" target="_blank" rel="noopener">Análisis por intención de tratar (Wikipedia, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const ZA=1.96, ZB=0.8416;
+  const f=(x,d)=>{const s=Math.abs(x).toFixed(d||0);const p=s.split('.');return (x<0?'−':'')+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(p[1]?','+p[1]:'');};
+  function cdf(z){ // Abramowitz y Stegun 26.2.17
+    const t=1/(1+0.2316419*Math.abs(z)), d=0.3989423*Math.exp(-z*z/2);
+    const p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+    return z>0?1-p:p;
+  }
+  function calc(){
+    const pc=+$('#p13-b').value/100, d=+$('#p13-e').value/100, s=+$('#p13-s').value/100, N=+$('#p13-n').value, R=+$('#p13-r').value;
+    const pt=Math.max(pc-d,0), dd=pc-pt;
+    $('#p13-bv').textContent=f(pc*100,1)+' %';$('#p13-ev').textContent=f(dd*100,1);$('#p13-sv').textContent=f(s*100)+' %';$('#p13-nv').textContent=f(N);$('#p13-rv').textContent=f(R);
+    const k=pc*(1-pc)/s+pt*(1-pt)/(1-s);
+    const pot=n=>{const se=Math.sqrt(k/n);return dd>0?cdf(dd/se-ZA):0.025;};
+    const Nn=Math.ceil((ZA+ZB)*(ZA+ZB)*k/(dd*dd));
+    const P=pot(N), nc=Math.round(N*s), nt=N-nc;
+    // curva
+    const X=n=>50+(n-0)/(Math.max(12000,Nn*1.1))*570, xm=Math.max(12000,Nn*1.1), Y=p=>210-p*170;
+    let h='<line x1="50" y1="210" x2="620" y2="210" class="p13-eje"/>';
+    [0,0.25,0.5,0.75,1].forEach(v=>{h+='<line x1="50" y1="'+Y(v)+'" x2="620" y2="'+Y(v)+'" class="p13-eje" style="stroke-dasharray:2 4"/><text x="44" y="'+(Y(v)+4)+'" text-anchor="end" class="p13-tx">'+f(v*100)+' %</text>';});
+    const step=xm>20000?10000:xm>8000?2000:1000;
+    for(let v=0;v<=xm;v+=step){h+='<text x="'+X(v)+'" y="228" text-anchor="middle" class="p13-tx">'+f(v)+'</text>';}
+    h+='<line x1="50" y1="'+Y(0.8)+'" x2="620" y2="'+Y(0.8)+'" class="p13-meta"/><text x="616" y="'+(Y(0.8)-6)+'" text-anchor="end" class="p13-mt">potencia objetivo 80 %</text>';
+    let pts='';for(let i=0;i<=60;i++){const n=Math.max(50,i*xm/60);pts+=(i?'L':'M')+X(n)+' '+Y(pot(n))+' ';}
+    h+='<path d="'+pts+'" class="p13-cur"/>';
+    h+='<line x1="'+X(Nn)+'" y1="40" x2="'+X(Nn)+'" y2="210" class="p13-nec"/><text x="'+(X(Nn)>500?X(Nn)-6:X(Nn)+6)+'" y="52" text-anchor="'+(X(Nn)>500?'end':'start')+'" class="p13-tx">hacen falta '+f(Nn)+'</text>';
+    const nx=Math.min(N,xm);
+    h+='<circle cx="'+X(nx)+'" cy="'+Y(P)+'" r="7" class="p13-pt'+(P>=0.8?' ok':'')+'"/><text x="'+(X(nx)>520?X(nx)-12:X(nx)+12)+'" y="'+(Y(P)+22)+'" text-anchor="'+(X(nx)>520?'end':'start')+'" class="p13-tv">'+f(N)+' clientes: '+f(P*100)+' %</text>';
+    h+='<text x="8" y="16" class="p13-tx">probabilidad de ver el efecto, si existe</text><text x="620" y="246" text-anchor="end" class="p13-tx">clientes en el piloto</text>';
+    $('#p13-svg').innerHTML=h;
+    const meses=Math.ceil(Nn/R)+3, mesesAct=Math.ceil(N/R)+3;
+    const nctl=Math.ceil(Nn*s), ntr=Nn-nctl;
+    $('#p13-out').innerHTML=
+     '<span class="'+(P>=0.8?'ok':'warn')+'">Con '+f(N)+' clientes ('+f(nt)+' tratados y '+f(nc)+' de control): potencia '+f(P*100)+' %</span>'+
+     '<span>Para llegar al 80 % hacen falta '+f(Nn)+' clientes: '+f(ntr)+' tratados y '+f(nctl)+' de control.'+(s!==0.5?' Con un reparto 50/50 bastarían '+f(Math.ceil((ZA+ZB)*(ZA+ZB)*(pc*(1-pc)+pt*(1-pt))*2/(dd*dd)))+'.':'')+'</span>'+
+     '<span>Con '+f(R)+' elegibles por mes: el piloto de '+f(N)+' clientes responde a los '+mesesAct+' meses; el necesario, a los '+meses+' meses.'+(meses>6?' Más de seis meses: conviene un efecto mayor o un segmento más grande.':'')+'</span>'+
+     (P<0.8?'<span>Lectura: si el agente sí funciona, este diseño lo detectaría solo '+f(P*100)+' de cada 100 veces. Un resultado «no significativo» aquí no significa «no funciona».</span>':'<span>Lectura: el diseño tiene potencia suficiente para el efecto elegido.</span>');
+  }
+  ['#p13-b','#p13-e','#p13-s','#p13-n','#p13-r'].forEach(x=>$(x).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const N=2000, NT=1600, NC=400, VAL=113.4;
+  const f=(x,d)=>{const s=Math.abs(x).toFixed(d||0);const p=s.split('.');return (x<0?'−':'')+p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(p[1]?','+p[1]:'');};
+  const p=[];for(let i=0;i<N;i++){const x=(i+0.5)/N;p.push(0.03+0.27*x*x);}
+  const pre=[0];for(let i=0;i<N;i++)pre.push(pre[i]+p[i]);
+  let modo='alea';
+  function calc(){
+    const e=+$('#e13-e').value/100;
+    let s=+$('#e13-s').value/100; if(modo==='alea')s=0;
+    $('#e13-sv').textContent=f(s*100)+' %';$('#e13-ev').textContent=f(e*100)+' %';
+    $('#e13-s').disabled=(modo==='alea');
+    const k=Math.round(s*NT);                      // tratados elegidos entre los de menor riesgo
+    const restoMedia=(pre[N]-pre[k])/(N-k);        // media del resto, de donde sale el sorteo
+    const baseT=(pre[k]+(NT-k)*restoMedia)/NT;     // riesgo base promedio de los tratados
+    const baseC=restoMedia;                         // riesgo base promedio del control
+    const tasaT=baseT*(1-e), tasaC=baseC;
+    const apar=(tasaC-tasaT), real=baseT*e;         // uplift visto y uplift causal sobre los mismos tratados
+    const aparMax=apar*NT, realBajas=real*NT;
+    // histograma de riesgos
+    let h='<text x="8" y="16" class="e13-tx">riesgo de baja de cada cliente (ordenados)</text><line x1="40" y1="130" x2="620" y2="130" class="e13-eje"/>';
+    const W=580/100;
+    for(let b=0;b<100;b++){const i0=b*20,v=p[i0+10],hh=v*330,sel=i0<k;h+='<rect x="'+(40+b*W)+'" y="'+(130-hh)+'" width="'+(W-0.6)+'" height="'+hh+'" class="'+(sel?'e13-hl':'e13-hist')+'"/>';}
+    h+='<text x="40" y="146" class="e13-tx">menor riesgo</text><text x="620" y="146" text-anchor="end" class="e13-tx">mayor riesgo</text>';
+    if(k>0)h+='<text x="620" y="16" text-anchor="end" class="e13-tx" style="fill:var(--c-apl)">en rosado, los '+f(k)+' elegidos por el equipo</text>';
+    // barras
+        h+='<line x1="40" y1="310" x2="620" y2="310" class="e13-eje"/>';
+    const bars=[['control',tasaC,'e13-bc',100],['tratados',tasaT,'e13-bt',260],['tratados con sorteo',(0.12*(1-e)),'e13-bz',420]];
+    bars.forEach(b=>{const hh=Math.max(b[1]*450,1);h+='<rect x="'+b[3]+'" y="'+(310-hh)+'" width="90" height="'+hh+'" rx="3" class="'+b[2]+'"/><text x="'+(b[3]+45)+'" y="'+(310-hh-6)+'" text-anchor="middle" class="e13-tv">'+f(b[1]*100,1)+' %</text><text x="'+(b[3]+45)+'" y="326" text-anchor="middle" class="e13-tx">'+b[0]+'</text>';});
+    h+='<text x="8" y="176" class="e13-tx">bajas a 90 días</text>';
+    $('#e13-svg').innerHTML=h;
+    const inflado=apar-real;
+    $('#e13-out').innerHTML=
+      '<span class="big">Diferencia que ve el equipo: '+f(apar*100,1)+' puntos ('+f(aparMax)+' bajas evitadas)</span>'+
+      '<span>Lo que el agente causó de verdad entre esos tratados: '+f(real*100,1)+' puntos ('+f(realBajas)+' bajas evitadas, unos US$'+f(realBajas*VAL)+' de contribución).</span>'+
+      (inflado>0.0005?'<span class="warn">Exageración: '+f(inflado*100,1)+' puntos. El informe diría US$'+f(aparMax*VAL)+' y la verdad es US$'+f(realBajas*VAL)+'. La diferencia no la causó el agente: la puso la elección.</span>':'<span class="ok">Sin elección, la diferencia observada coincide con el efecto real (hasta el azar del sorteo).</span>')+
+      '<span>Los tratados partían de un riesgo de '+f(baseT*100,1)+' % y el control de '+f(baseC*100,1)+' %: '+(Math.abs(baseT-baseC)<0.0005?'dos grupos parecidos, comparables.':'dos grupos distintos desde antes de empezar.')+'</span>';
+  }
+  function modoSet(m){modo=m;$('#e13-alea').setAttribute('aria-pressed',m==='alea');$('#e13-eq').setAttribute('aria-pressed',m==='eq');if(m==='eq'&&+$('#e13-s').value===0)$('#e13-s').value=60;calc();}
+  $('#e13-alea').addEventListener('click',()=>modoSet('alea'));
+  $('#e13-eq').addEventListener('click',()=>modoSet('eq'));
+  ['#e13-s','#e13-e'].forEach(x=>$(x).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

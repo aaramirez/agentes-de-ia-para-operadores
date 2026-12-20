@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recuperación de activaciones · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="recuperacion-de-activaciones">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 17</span><h1>La recuperación de activaciones: que ninguna venta muera antes de facturar</h1><p class="lede">Una venta aceptada no es un cliente hasta que el servicio funciona y llega la primera factura. Este capítulo sigue a un agente que vigila los pedidos entre la venta y esa factura, encuentra dónde se atascó cada uno y lo destraba solo cuando hacerlo es seguro.</p><p class="descargas"><a href="07-recuperacion-de-activaciones.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>El jueves 10 de diciembre, a las 9:50, la cuadrilla de Camila termina de instalar la <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica, el equipo que recibe la fibra en la casa) en la casa 238 de Las Acacias. La luz de la caja está verde. En el sistema de campo, la visita queda «completada». En el <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente), la venta figura como «ganada». En el <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio), el pedido comercial <code>PC-49238</code>, de la cuenta 48238, dice «en curso». Todo parece normal. Pero a las 10:02, cuando el sistema de órdenes le pide al gestor de <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica, el equipo de la central que atiende a un grupo de casas) que termine el alta de la ONT 17 del puerto <code>0/5/3</code>, el proceso que lleva esa tarea se cae a mitad de camino. Nadie recibe un error. La orden de servicio <code>OS-95238</code> se queda en «ejecutando», esperando una respuesta que no va a llegar.</p><p>El cliente tiene una ONT con luz verde y ningún Internet. Fibra Ejemplo tiene una venta aceptada, una instalación pagada y ninguna factura. Si nadie lo ve, el cliente lo descubrirá días después, cuando llame a Lucía enojado.</p><p>Este capítulo trata del agente que existe para que eso no pase: <b><code>agente-activaciones</code></b>, la <b>recuperación de activaciones</b> (<i>Activation Recovery</i>). Es el cuarto de los cinco agentes del portafolio (capítulo 1). Su trabajo no es vender ni retener: es lograr que lo que ya se vendió llegue a facturarse.</p></div></section>
+<section><h2>La fuga silenciosa: ventas aceptadas que nunca se activan</h2><div class="prose"><p>Los otros agentes del portafolio atacan fugas que alguien nota: el cliente que llama para irse, el prospecto que no compra. Esta es distinta. Es una <b>fuga silenciosa</b>: el cliente quiere el servicio, el operador quiere dar el servicio y, aun así, el dinero no entra porque el pedido se detuvo en un lugar donde nadie mira.</p><p>La industria le dice <b>fallout</b> (<i>fallout</i>, literalmente «lo que se cae») a un pedido que sale del camino automático y necesita que alguien lo resuelva. El curso de <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte de operaciones) lo explica a fondo, con su bandeja de órdenes caídas y su tasa de flujo directo; aquí basta recordar que <b>el fallout visible no es el problema</b>. Una orden que cae a la bandeja con un código de causa tiene dueño y se atiende. El problema es el pedido que no cae a ninguna parte: queda «en curso» en un sistema, «completado» en otro y sin dueño en el medio.</p><p>Con las cifras del ejemplo del curso (supuestos para ilustrar, no datos de un operador real), imagina un mes de Fibra Ejemplo con 2.000 pedidos de alta aceptados. Si 10 de cada 100 no llegan a activarse (fallout), son 1.800 altas activadas y 200 pedidos que no avanzan solos: ese es el universo de este agente. Cada uno vale, en promedio, el <b>ARPU</b> (<i>Average Revenue Per User</i>, ingreso medio por usuario) de US$42 al mes. Mientras un pedido espera, no factura: ese es el costo directo. El costo grande es otro: <b>un cliente que espera días termina cancelando antes de instalar</b>, y esa venta no vuelve. Cuánto de esa pérdida se le atribuye al agente es una pregunta de medición (capítulo 13), no de entusiasmo.</p></div><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 440" role="img" aria-label="El camino de un pedido de alta: venta en el CRM, pedido en el BSS, orden en el OSS, visita de campo, activación en la red y primera factura en el BSS. Siete atascos típicos cuelgan de su tramo: SLA vencido y puerto ocupado en el OSS, técnico ausente y error de inventario en campo, falla de aprovisionamiento en la red y activación sin confirmar en el BSS; el estado incompatible abarca varios sistemas. Debajo, el agente de activaciones recorre el camino entero">
+  <defs>
+    <marker id="a71-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a71-fl-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  
+  <rect x="6" y="14" width="130" height="66" rx="10" class="d-sis"/><text x="71" y="40" text-anchor="middle" class="t t-b">CRM</text><text x="71" y="58" text-anchor="middle" class="t t-s">venta ganada</text>
+  <rect x="160" y="14" width="130" height="66" rx="10" class="d-sis"/><text x="225" y="40" text-anchor="middle" class="t t-b">BSS</text><text x="225" y="58" text-anchor="middle" class="t t-s">pedido comercial</text>
+  <rect x="314" y="14" width="130" height="66" rx="10" class="d-oper"/><text x="379" y="40" text-anchor="middle" class="t t-b">OSS</text><text x="379" y="58" text-anchor="middle" class="t t-s">orden de servicio</text>
+  <rect x="468" y="14" width="130" height="66" rx="10" class="d-casa"/><text x="533" y="40" text-anchor="middle" class="t t-b">Campo</text><text x="533" y="58" text-anchor="middle" class="t t-s">visita e instalación</text>
+  <rect x="622" y="14" width="130" height="66" rx="10" class="d-oper"/><text x="687" y="40" text-anchor="middle" class="t t-b">Red</text><text x="687" y="58" text-anchor="middle" class="t t-s">activación en la OLT</text>
+  <rect x="776" y="14" width="130" height="66" rx="10" class="d-sis"/><text x="841" y="40" text-anchor="middle" class="t t-b">BSS</text><text x="841" y="58" text-anchor="middle" class="t t-s">primera factura</text>
+  <line x1="137" y1="47" x2="158" y2="47" class="ln" style="stroke-width:2" marker-end="url(#a71-fl)"/>
+  <line x1="291" y1="47" x2="312" y2="47" class="ln" style="stroke-width:2" marker-end="url(#a71-fl)"/>
+  <line x1="445" y1="47" x2="466" y2="47" class="ln" style="stroke-width:2" marker-end="url(#a71-fl)"/>
+  <line x1="599" y1="47" x2="620" y2="47" class="ln" style="stroke-width:2" marker-end="url(#a71-fl)"/>
+  <line x1="753" y1="47" x2="774" y2="47" class="ln" style="stroke-width:2" marker-end="url(#a71-fl)"/>
+
+  
+  <rect x="6" y="110" width="284" height="132" rx="10" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="148" y="150" text-anchor="middle" class="t t-s t-m">Aquí todavía no es «activación»:</text>
+  <text x="148" y="168" text-anchor="middle" class="t t-s t-m">la cobertura, el precio y el pedido</text>
+  <text x="148" y="186" text-anchor="middle" class="t t-s t-m">los cuida el agente de venta (capítulo 5)</text>
+
+  
+  <g>
+    <rect x="314" y="110" width="130" height="56" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft)"/><text x="379" y="132" text-anchor="middle" class="t t-b">SLA vencido</text><text x="379" y="152" text-anchor="middle" class="t t-s t-m">el paso tarda de más</text>
+    <rect x="314" y="180" width="130" height="62" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft)"/><text x="379" y="202" text-anchor="middle" class="t t-b">Puerto ocupado</text><text x="379" y="222" text-anchor="middle" class="t t-s t-m">dos órdenes, un puerto</text>
+    <rect x="468" y="110" width="130" height="56" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft)"/><text x="533" y="132" text-anchor="middle" class="t t-b">Técnico ausente</text><text x="533" y="152" text-anchor="middle" class="t t-s t-m">la visita no ocurrió</text>
+    <rect x="468" y="180" width="130" height="62" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft)"/><text x="533" y="202" text-anchor="middle" class="t t-b">Error de inventario</text><text x="533" y="222" text-anchor="middle" class="t t-s t-m">serie distinta</text>
+    <rect x="622" y="110" width="130" height="132" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft)"/><text x="687" y="160" text-anchor="middle" class="t t-b">Falla de</text><text x="687" y="178" text-anchor="middle" class="t t-b">aprovisionamiento</text><text x="687" y="202" text-anchor="middle" class="t t-s t-m">la tarea de alta murió</text>
+    <rect x="776" y="110" width="130" height="132" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft)"/><text x="841" y="160" text-anchor="middle" class="t t-b">Activación</text><text x="841" y="178" text-anchor="middle" class="t t-b">sin confirmar</text><text x="841" y="202" text-anchor="middle" class="t t-s t-m">navega, pero no factura</text>
+  </g>
+  <line x1="379" y1="80" x2="379" y2="108" class="ln s-warm ln-d"/><line x1="533" y1="80" x2="533" y2="108" class="ln s-warm ln-d"/><line x1="687" y1="80" x2="687" y2="108" class="ln s-warm ln-d"/><line x1="841" y1="80" x2="841" y2="108" class="ln s-warm ln-d"/>
+
+  
+  <rect x="314" y="262" width="592" height="40" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft)"/>
+  <text x="610" y="279" text-anchor="middle" class="t t-b">Estado incompatible</text>
+  <text x="610" y="295" text-anchor="middle" class="t t-s t-m">cada sistema cuenta una historia que, junta, no puede ser verdad</text>
+
+  
+  <text x="6" y="334" class="t t-xs t-b t-m">LO QUE VE CADA SISTEMA</text>
+  <g class="t t-s t-m">
+    <rect x="6" y="342" width="130" height="26" rx="6" class="caja"/><text x="71" y="359" text-anchor="middle">solo la venta</text>
+    <rect x="160" y="342" width="130" height="26" rx="6" class="caja"/><text x="225" y="359" text-anchor="middle">solo el pedido</text>
+    <rect x="314" y="342" width="130" height="26" rx="6" class="caja"/><text x="379" y="359" text-anchor="middle">solo sus pasos</text>
+    <rect x="468" y="342" width="130" height="26" rx="6" class="caja"/><text x="533" y="359" text-anchor="middle">solo la visita</text>
+    <rect x="622" y="342" width="130" height="26" rx="6" class="caja"/><text x="687" y="359" text-anchor="middle">solo la OLT</text>
+    <rect x="776" y="342" width="130" height="26" rx="6" class="caja"/><text x="841" y="359" text-anchor="middle">solo la factura</text>
+  </g>
+  
+  <rect x="6" y="388" width="900" height="40" rx="10" class="c-apl"/>
+  <text x="456" y="413" text-anchor="middle" class="t t-b">agente-activaciones: sigue el pedido de punta a punta, de la venta a la primera factura</text>
+  <line x1="456" y1="388" x2="456" y2="372" class="ln s-apl" style="stroke-width:2" marker-end="url(#a71-fl-apl)"/>
+</svg></div><figcaption><b>El camino de un pedido y los siete lugares donde se atasca.</b> Una sigla de la figura: <b>SLA</b> (<i>Service Level Agreement</i>, acuerdo de nivel de servicio), el plazo que cada etapa se compromete a cumplir. De izquierda a derecha, cinco estaciones: la venta en el CRM, el pedido comercial en el BSS, la orden de servicio en el OSS, la visita de campo y la activación en la red; al final, la confirmación en el BSS con la primera factura. Siete gotas marcan los atascos típicos y llevan el nombre de su disparador: SLA vencido, estado incompatible, falla de aprovisionamiento, técnico ausente, puerto ocupado, error de inventario y activación sin confirmar. Debajo, cada sistema ve solo su tramo: ninguno ve el camino completo, y por eso hace falta un agente que lo recorra entero.</figcaption></figure><div class="analogia"><b>Imagínalo así</b><p>Un pedido de alta se parece a un paquete que cruza cuatro empresas de mensajería. Cada empresa sabe dónde está el paquete dentro de su tramo y ninguna sabe si llegó al final. Si se pierde en el traspaso entre la segunda y la tercera, las dos juran que cumplieron. Alguien tiene que seguir el número de guía de punta a punta, y no esperar a que el destinatario llame para preguntar.</p></div></section>
+<section><h2>Los disparadores: cuándo se despierta el agente</h2><div class="prose"><p>El agente no recorre los cien mil clientes buscando problemas. <b>Escucha eventos</b> (<i>events</i>), los avisos que los sistemas publican cuando algo cambia, en un <b>bus de eventos</b> (<i>event bus</i>, el canal compartido donde los sistemas dejan sus avisos; el capítulo 10 explica cómo se entregan). Se despierta con siete disparadores, los del plan de la mejora:</p><div class="tbl"><table><thead><tr><th>Disparador</th><th>Qué dice</th><th>Ejemplo en Las Acacias</th></tr></thead><tbody><tr><td><b>SLA vencido</b></td><td>El pedido pasó el tiempo que el operador se comprometió a dar para esa etapa</td><td>La activación debía terminar 30 minutos después de enviar la tarea de alta</td></tr><tr><td><b>Estado incompatible</b></td><td>Dos sistemas cuentan historias que no pueden ser verdad a la vez</td><td>Campo dice «instalado» y el OSS dice «paso 3 de 5»</td></tr><tr><td><b>Falla de aprovisionamiento</b></td><td>La red rechazó o perdió una orden de configuración</td><td>La tarea de alta de la casa 238 murió sin avisar</td></tr><tr><td><b>Técnico ausente</b></td><td>La visita agendada no ocurrió</td><td>La cuadrilla no se presentó en el turno</td></tr><tr><td><b>Puerto ocupado</b></td><td>La orden quiere un puerto o un número que ya tiene dueño</td><td>Dos órdenes reservaron el mismo puerto de la caja</td></tr><tr><td><b>Error de inventario</b></td><td>Lo que dice el inventario no coincide con lo que hay en la calle</td><td>La serie cargada no es la de la ONT instalada</td></tr><tr><td><b>Activación sin confirmar en el BSS</b></td><td>La red ya da servicio, pero el BSS no lo sabe</td><td>El cliente navega y su pedido sigue «pendiente»</td></tr></tbody></table></div><p>El SLA es aquí un compromiso interno entre áreas, no un contrato con el cliente: «activar en 30 minutos desde que se envía el alta», «crear la orden en el OSS en 15 minutos». Cada etapa tiene el suyo, y el vencimiento de cualquiera de ellos es el disparador más común.</p><p>Un disparador no es todavía un problema. Es una <b>sospecha</b> que el agente confirma. Un pedido que espera la validación de identidad del cliente también supera el plazo de una etapa, pero no está atascado: está esperando a una persona. Por eso lo primero que hace el agente con cada disparador es preguntarse si el pedido está de verdad detenido y por quién.</p></div></section>
+<section><h2>Correlacionar el pedido entre CRM, BSS, OSS y la gestión de campo</h2><div class="prose"><p>Para saber dónde está un pedido hay que preguntarle a cuatro sistemas. <b>Correlacionar</b> (<i>correlate</i>) es armar, con las respuestas de todos, una sola historia. Cada uno guarda un pedazo:</p><ul><li>El <b>CRM</b> sabe que la venta se ganó y quién es el cliente.</li><li>El <b>BSS</b> tiene el pedido comercial (<code>PC-49238</code>), con sus precios, y es el que factura.</li><li>El <b>OSS</b> descompone el pedido en una orden de servicio (<code>OS-95238</code>) con sus pasos técnicos.</li><li>La <b>gestión de servicio en campo</b> (<i>Field Service Management</i>, FSM) sabe si el técnico fue, qué instaló y con qué serie.</li></ul><p>A ellos se suma el <b>gestor de OLT</b> (el programa que habla con las OLT del operador; tiene su propio curso), que sabe qué hay realmente configurado en la OLT. Si lo que cuenta el gestor no coincide con lo que dice el OSS, ahí está el atasco.</p><p>La clave de la correlación es un identificador que todos compartan. En Fibra Ejemplo el pedido comercial lleva a la orden de servicio, la orden lleva al servicio (<code>SRV-&lt;cliente&gt;-01</code>) y el servicio lleva a la ONT por su número de serie. Con ese hilo, el agente arma una tabla de «lo que dice cada sistema» para el mismo pedido. La casa 238, a las 10:32, se vería así:</p><div class="tbl"><table><thead><tr><th>Sistema</th><th>Lo que dice</th><th>¿Cuadra?</th></tr></thead><tbody><tr><td>CRM</td><td>Venta ganada, instalación realizada</td><td>Sí</td></tr><tr><td>BSS (pedido <code>PC-49238</code>)</td><td><code>inProgress</code>, en curso</td><td>Sí, todavía</td></tr><tr><td>FSM</td><td>Visita completada a las 9:50, ONT conectada</td><td>Sí</td></tr><tr><td>OSS (orden <code>OS-95238</code>)</td><td>Paso 3 de 5, «alta de ONT en OLT», enviado a las 10:02 sin respuesta</td><td>No: lleva 30 minutos en un paso de segundos</td></tr><tr><td>Gestor de OLT</td><td>ONT 17 de <code>0/5/3</code> vista, pero sin perfil ni <b>VLAN</b> (<i>Virtual LAN</i>, red local virtual que separa el tráfico de cada servicio)</td><td>No: el alta quedó a medias</td></tr></tbody></table></div><p>Ningún sistema está «roto». Lo roto es la <b>diferencia entre ellos</b>, y solo se ve al ponerlos lado a lado. Por eso la correlación es lo primero que construye este agente, y por eso los estados de cada sistema deben estar documentados antes de empezar (última sección).</p></div><figure class="fig fig-flujo" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 600" role="img" aria-label="Flujo del rescate de la casa 238: el OSS avisa que venció el SLA de activación; el agente lee la orden en el OSS, el pedido en el BSS y la ONT 17 en el gestor de OLT, todo en solo lectura; el gestor responde que el alta quedó a medias; el agente avisa a operaciones, reintenta el alta con una clave de idempotencia y el gestor confirma; el agente valida con el BSS que el pedido está completado y que la primera factura saldrá en el ciclo del 15">
+  <defs>
+    <marker id="a72-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a72-fl-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+    <marker id="a72-fl-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker>
+  </defs>
+  <rect x="8" y="12" width="124" height="52" rx="10" class="d-oper"/><text x="70" y="35" text-anchor="middle" class="t t-b">OSS</text><text x="70" y="52" text-anchor="middle" class="t t-s">OS-95238</text>
+  <rect x="163" y="12" width="124" height="52" rx="10" class="c-red"/><text x="225" y="35" text-anchor="middle" class="t t-b">Gestor de OLT</text><text x="225" y="52" text-anchor="middle" class="t t-s">ONT 17 de 0/5/3</text>
+  <rect x="318" y="12" width="124" height="52" rx="10" class="c-apl"/><text x="380" y="35" text-anchor="middle" class="t t-b">Agente</text><text x="380" y="52" text-anchor="middle" class="t t-s">activaciones</text>
+  <rect x="473" y="12" width="124" height="52" rx="10" class="d-sis"/><text x="535" y="35" text-anchor="middle" class="t t-b">BSS</text><text x="535" y="52" text-anchor="middle" class="t t-s">PC-49238</text>
+  <rect x="628" y="12" width="124" height="52" rx="10" class="caja"/><text x="690" y="35" text-anchor="middle" class="t t-b">Operaciones</text><text x="690" y="52" text-anchor="middle" class="t t-s t-m">personas</text>
+  <line x1="70" y1="64" x2="70" y2="592" class="vida"/><line x1="225" y1="64" x2="225" y2="592" class="vida"/><line x1="380" y1="64" x2="380" y2="592" class="vida"/><line x1="535" y1="64" x2="535" y2="592" class="vida"/><line x1="690" y1="64" x2="690" y2="592" class="vida"/>
+
+  
+  <line x1="70" y1="124" x2="377" y2="124" class="ln s-apl" style="stroke-width:2.4" marker-end="url(#a72-fl-apl)"/>
+  <text x="236" y="102" class="t t-s">① SLA de activación</text><text x="236" y="116" class="t t-s">vencido · <tspan class="t-mono t-b">OS-95238</tspan></text>
+
+  
+  <line x1="380" y1="180" x2="73" y2="180" class="ln" style="stroke-width:2" marker-end="url(#a72-fl)"/>
+  <text x="81" y="156" class="t t-s">② lee la orden: paso 3</text><text x="81" y="170" class="t t-s">sin respuesta</text>
+  <line x1="380" y1="226" x2="532" y2="226" class="ln" style="stroke-width:2" marker-end="url(#a72-fl)"/>
+  <text x="391" y="202" class="t t-s">③ lee el pedido:</text><text x="391" y="216" class="t t-s">en curso</text>
+  <line x1="380" y1="268" x2="228" y2="268" class="ln s-red" style="stroke-width:2" marker-end="url(#a72-fl-red)"/>
+  <text x="236" y="260" class="t t-s">④ lee la ONT 17</text>
+  <line x1="225" y1="308" x2="377" y2="308" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#a72-fl-red)"/>
+  <text x="236" y="300" class="t t-s">⑤ sin perfil ni VLAN</text>
+
+  
+  <line x1="380" y1="372" x2="687" y2="372" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#a72-fl-apl)"/>
+  <text x="391" y="348" class="t t-s">⑥ aviso: diagnóstico y</text><text x="391" y="362" class="t t-s">reintento a las 10:38</text>
+  <line x1="380" y1="430" x2="228" y2="430" class="ln s-red" style="stroke-width:2.6" marker-end="url(#a72-fl-red)"/>
+  <text x="236" y="406" class="t t-s">⑦ reintenta el alta</text><text x="236" y="420" class="t t-s">con clave idempotente</text>
+  <line x1="225" y1="486" x2="377" y2="486" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#a72-fl-red)"/>
+  <text x="236" y="462" class="t t-s">⑧ ok: ONT en línea</text><text x="236" y="476" class="t t-s">perfil hogar-500</text>
+
+  
+  <line x1="380" y1="536" x2="532" y2="536" class="ln s-apl" style="stroke-width:2" marker-end="url(#a72-fl-apl)"/>
+  <text x="391" y="528" class="t t-s">⑨ ¿pedido completado?</text>
+  <line x1="535" y1="576" x2="383" y2="576" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#a72-fl-apl)"/>
+  <text x="391" y="568" class="t t-s">⑩ sí; factura el 15</text>
+
+  
+  <g class="t t-xs t-b">
+    <path d="M772 108v32" class="ln s-apl" style="stroke-width:3"/><text x="782" y="120" class="k-apl">DETECCIÓN</text><text x="782" y="134" class="t-m">10:32 · 1 aviso</text>
+    <path d="M772 160v166" class="ln s-tra" style="stroke-width:3"/><text x="782" y="232" class="k-tra">DIAGNÓSTICO</text><text x="782" y="246" class="t-m">solo lectura</text><text x="782" y="260" class="t-m">3 consultas</text>
+    <path d="M772 350v150" class="ln s-red" style="stroke-width:3"/><text x="782" y="416" class="k-red">ACCIÓN</text><text x="782" y="430" class="t-m">paso permitido</text><text x="782" y="444" class="t-m">10:38 · activa 10:41</text>
+    <path d="M772 514v76" class="ln s-apl" style="stroke-width:3"/><text x="782" y="548" class="k-apl">VALIDACIÓN</text><text x="782" y="562" class="t-m">contra el BSS</text>
+  </g>
+</svg></div><figcaption><b>El rescate de la casa 238, mensaje por mensaje.</b> Cinco participantes: el OSS, el gestor de OLT, el agente de activaciones, el BSS y la persona de operaciones; el tiempo corre hacia abajo. En la detección (①), el OSS avisa que venció el SLA de activación y eso despierta al agente. En el diagnóstico (② a ⑤), el agente lee la orden, el pedido y la ONT 17, todo en modo de solo lectura, y concluye que el alta quedó a medias. En la acción (⑥ a ⑧), avisa a operaciones, reintenta el alta con una clave de idempotencia y el gestor la completa. En la validación (⑨ y ⑩), comprueba con el BSS que el pedido está completado y que la primera factura saldrá en el ciclo del 15. A la derecha, qué ocurre en cada fase.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tablero de pedidos atascados</h3></div><p class="hint">Once pedidos de Las Acacias que hoy no avanzan. Filtra por etapa y por causa, abre un pedido y mira qué dice cada sistema, el diagnóstico del agente con su confianza y el paso que propone: reintentar, reagendar, bloquear o escalar. La lectura suma cuánto ingreso mensual está en espera en lo que filtraste.</p><style>
+[id="07-lab-1"] .a7a-lista{display:grid;gap:6px;max-height:300px;overflow:auto}
+[id="07-lab-1"] .a7a-fila{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:500 .85rem var(--f-display);cursor:pointer}
+[id="07-lab-1"] .a7a-fila b{font:700 .85rem var(--f-mono)}
+[id="07-lab-1"] .a7a-fila small{grid-column:1/-1;color:var(--muted);font:500 .78rem var(--f-display)}
+[id="07-lab-1"] .a7a-fila[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="07-lab-1"] .a7a-fila .a7a-h{font:600 .78rem var(--f-mono);color:var(--muted)}
+[id="07-lab-1"] .a7a-sis{display:grid;gap:4px}
+[id="07-lab-1"] .a7a-s{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:6px 10px;border-radius:6px;background:var(--paper);border-left:4px solid var(--good);font:500 .84rem var(--f-display);color:var(--ink)}
+[id="07-lab-1"] .a7a-s.mal{border-left-color:var(--warm);background:var(--warm-soft)}
+[id="07-lab-1"] .a7a-s b{font:700 .78rem var(--f-display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+[id="07-lab-1"] .a7a-acc{display:inline-block;padding:2px 9px;border-radius:999px;font:700 .78rem var(--f-display);background:var(--accent-soft);color:var(--accent)}
+[id="07-lab-1"] .a7a-acc.b{background:var(--warm-soft);color:var(--warm)}
+[id="07-lab-1"] .a7a-acc.e{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+@media (max-width:480px){[id="07-lab-1"] .a7a-s{grid-template-columns:1fr}}
+</style>
+<div class="opciones">
+  <label>Etapa en que está
+    <select id="a7a-et"><option value="">Todas las etapas</option></select></label>
+  <label>Causa del atasco
+    <select id="a7a-ca"><option value="">Todas las causas</option></select></label>
+</div>
+<div class="a7a-lista" id="a7a-lista" role="group" aria-label="Pedidos atascados"></div>
+<div class="readout texto" id="a7a-res" aria-live="polite"></div>
+<div id="a7a-det" aria-live="polite"></div></div></section>
+<section><h2>Diagnosticar en modo de solo lectura y proponer el procedimiento</h2><div class="prose"><p>Con la historia armada, el agente <b>diagnostica</b>. Y lo hace bajo una regla que no se negocia: <b>mientras diagnostica, solo lee</b>. Consulta el pedido, la orden, la visita, el estado de la ONT, la señal óptica y el historial de intentos. No cambia nada. Es la diferencia entre un médico que examina y uno que opera sin haber mirado las radiografías.</p><p>El diagnóstico es una conclusión con tres partes: <b>qué pasó</b>, <b>con qué evidencia</b> y <b>con cuánta confianza</b>. Para la casa 238 sería:</p><blockquote><p>Alta de la ONT 17 del puerto <code>0/5/3</code> interrumpida a las 10:02. Evidencia: la orden <code>OS-95238</code> lleva 30 minutos en el paso 3; el gestor muestra la ONT sin perfil; no hay error registrado, así que la tarea no terminó ni falló. La visita cerró bien y la serie de la ONT instalada coincide con la de la orden. Confianza: alta.</p></blockquote><p>Aquí participa el modelo de lenguaje. Lee notas libres de los técnicos, mensajes de error de cada fabricante y la bitácora de la orden, y los traduce a una causa de una lista fija: <b>código de causa</b> (<i>reason code</i>). Pero la conclusión nunca depende solo de su impresión. Cada afirmación del diagnóstico se apoya en un dato leído de un sistema, y el agente la cita. Un diagnóstico sin evidencia no es diagnóstico: es una opinión.</p><p>De la causa sale la acción, y la acción sale de un <b>procedimiento</b> (<i>runbook</i>): un guion escrito por las personas que operan el sistema que dice, para cada causa conocida, qué comprobar, qué corregir y a quién llamar. «Tarea de alta sin respuesta» tiene su runbook; «puerto ocupado» tiene otro. El agente <b>no inventa procedimientos</b>: elige entre los que existen. Si una causa no tiene runbook, la respuesta correcta es escalar con el diagnóstico armado, y esa ausencia es información valiosa: indica qué procedimiento falta escribir.</p><p>Cada paso de un runbook está clasificado por el riesgo que tiene. Los de lectura corren solos. Los de escritura reversibles y repetibles pueden entrar en una lista de permitidos (siguiente sección). Los demás los hace una persona.</p></div></section>
+<section><h2>Reintentar solo pasos seguros: idempotencia, límite de reintentos y cortacircuitos</h2><div class="prose"><p>La tentación es obvia: si el alta murió, volver a mandarla. En muchos casos es lo correcto. En otros es desastroso. La diferencia está en tres ideas.</p><p><b>Idempotencia</b> (<i>idempotency</i>). Una operación es idempotente si repetirla deja el mundo igual que hacerla una sola vez. «Que la ONT 17 quede con el perfil <code>hogar-500</code>» es idempotente: pedirlo dos veces da el mismo resultado. «Agrega una ONT al puerto» no lo es: dos veces dan dos ONT, o un error de conflicto. El gestor de OLT está diseñado para recibir órdenes del primer tipo (su capítulo 10 lo cuenta). Para las escrituras del agente, el contrato de herramienta agrega una <b>clave de idempotencia</b> (<i>idempotency key</i>): una etiqueta única por intención («activar el pedido <code>PC-49238</code>, intento lógico 1»). Si la misma clave llega dos veces, el sistema responde «ya lo hice» y devuelve el recibo, sin repetir el efecto. El capítulo 10 define el contrato; aquí lo que importa es la regla: <b>un reintento sin clave de idempotencia no es un reintento seguro</b>.</p><p><b>Límite de reintentos.</b> Incluso un paso idempotente se reintenta pocas veces. Si la tarea de alta falló tres veces, una cuarta no la va a arreglar: el problema no es de suerte, es de causa. El límite (en el laboratorio de abajo lo mueves entre 1 y 6) obliga al agente a parar y escalar. Entre un intento y otro se espera cada vez más tiempo, la llamada <b>espera exponencial</b> (<i>exponential backoff</i>), para no saturar a un sistema que ya está en problemas.</p><p><b>Cortacircuitos</b> (<i>circuit breaker</i>). Como el interruptor de la casa, se dispara cuando algo anda mal para proteger todo lo demás. Si el gestor de OLT falla varias veces seguidas, el cortacircuitos del agente se <b>abre</b>: durante un rato ya no intenta ninguna alta, ni para esta casa ni para ninguna otra. Pasado ese tiempo pasa a <b>semiabierto</b>: deja pasar una sola prueba; si sale bien, se <b>cierra</b> y todo vuelve a la normalidad; si falla, se abre otra vez. Sin cortacircuitos, cien pedidos atascados contra un gestor caído se convierten en cien reintentos por minuto, y el agente se vuelve la causa del segundo incendio.</p></div><figure class="fig fig-esquema" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 600" role="img" aria-label="Árbol de decisión del agente de activaciones: sin evidencia o sin procedimiento se escala con el diagnóstico; si la serie, la cuenta o el puerto no coinciden se bloquea; si el paso no está en la lista de permitidos o no es idempotente lo hace una persona; si no quedan intentos o el cortacircuitos está abierto se escala; en otro caso se reintenta con la misma clave y se valida la activación real">
+  <defs>
+    <marker id="a73-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a73-fl-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker>
+  </defs>
+  
+  <rect x="20" y="14" width="360" height="56" rx="10" class="c-apl"/><text x="200" y="38" text-anchor="middle" class="t t-b">¿Hay evidencia y la causa</text><text x="200" y="56" text-anchor="middle" class="t t-b">tiene procedimiento?</text>
+  <rect x="20" y="132" width="360" height="56" rx="10" class="c-apl"/><text x="200" y="156" text-anchor="middle" class="t t-b">¿Serie, cuenta y puerto</text><text x="200" y="174" text-anchor="middle" class="t t-b">coinciden en todos los sistemas?</text>
+  <rect x="20" y="250" width="360" height="56" rx="10" class="c-apl"/><text x="200" y="274" text-anchor="middle" class="t t-b">¿El paso está en la lista de</text><text x="200" y="292" text-anchor="middle" class="t t-b">permitidos y es idempotente?</text>
+  <rect x="20" y="368" width="360" height="56" rx="10" class="c-apl"/><text x="200" y="392" text-anchor="middle" class="t t-b">¿Quedan intentos y el</text><text x="200" y="410" text-anchor="middle" class="t t-b">cortacircuitos está cerrado?</text>
+  <rect x="20" y="486" width="360" height="56" rx="10" class="c-apl" style="stroke-width:2.4"/><text x="200" y="510" text-anchor="middle" class="t t-b">Reintentar con la misma clave</text><text x="200" y="528" text-anchor="middle" class="t t-s">y esperar entre intentos</text>
+  
+  <line x1="200" y1="70" x2="200" y2="130" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#a73-fl-apl)"/><text x="212" y="106" class="t t-s k-apl t-b">sí</text>
+  <line x1="200" y1="188" x2="200" y2="248" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#a73-fl-apl)"/><text x="212" y="224" class="t t-s k-apl t-b">sí</text>
+  <line x1="200" y1="306" x2="200" y2="366" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#a73-fl-apl)"/><text x="212" y="342" class="t t-s k-apl t-b">sí</text>
+  <line x1="200" y1="424" x2="200" y2="484" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#a73-fl-apl)"/><text x="212" y="460" class="t t-s k-apl t-b">sí</text>
+  
+  <line x1="380" y1="42" x2="520" y2="42" class="ln s-warm" style="stroke-width:2" marker-end="url(#a73-fl)"/><text x="450" y="34" text-anchor="middle" class="t t-s k-warm t-b">no</text>
+  <line x1="380" y1="160" x2="520" y2="160" class="ln s-warm" style="stroke-width:2" marker-end="url(#a73-fl)"/><text x="450" y="152" text-anchor="middle" class="t t-s k-warm t-b">no</text>
+  <line x1="380" y1="278" x2="520" y2="278" class="ln s-warm" style="stroke-width:2" marker-end="url(#a73-fl)"/><text x="450" y="270" text-anchor="middle" class="t t-s k-warm t-b">no</text>
+  <line x1="380" y1="396" x2="520" y2="396" class="ln s-warm" style="stroke-width:2" marker-end="url(#a73-fl)"/><text x="450" y="388" text-anchor="middle" class="t t-s k-warm t-b">no</text>
+  <rect x="522" y="14" width="360" height="56" rx="10" class="caja"/><text x="702" y="38" text-anchor="middle" class="t t-b">ESCALAR</text><text x="702" y="56" text-anchor="middle" class="t t-s">con el diagnóstico armado; falta un procedimiento</text>
+  <rect x="522" y="132" width="360" height="56" rx="10" class="caja" style="stroke:var(--warm);fill:var(--warm-soft)"/><text x="702" y="156" text-anchor="middle" class="t t-b">BLOQUEAR</text><text x="702" y="174" text-anchor="middle" class="t t-s">no tocar nada; corrige quien es dueño del dato</text>
+  <rect x="522" y="250" width="360" height="56" rx="10" class="caja"/><text x="702" y="274" text-anchor="middle" class="t t-b">LO HACE UNA PERSONA</text><text x="702" y="292" text-anchor="middle" class="t t-s">el agente prepara el paso y espera la aprobación</text>
+  <rect x="522" y="368" width="360" height="56" rx="10" class="caja"/><text x="702" y="392" text-anchor="middle" class="t t-b">ESCALAR</text><text x="702" y="410" text-anchor="middle" class="t t-s">el problema es de causa, no de suerte</text>
+  
+  <line x1="380" y1="514" x2="520" y2="514" class="ln s-apl" style="stroke-width:2.2" marker-end="url(#a73-fl-apl)"/>
+  <rect x="522" y="486" width="360" height="56" rx="10" class="c-apl"/><text x="702" y="510" text-anchor="middle" class="t t-b">Validar la activación real</text><text x="702" y="528" text-anchor="middle" class="t t-s">red, sesión y BSS; si falla, vuelve a decidir</text>
+  <text x="702" y="560" text-anchor="middle" class="t t-s t-m">si falla, vuelve a la pregunta 4 con un intento menos</text>
+  <text x="450" y="590" text-anchor="middle" class="t t-s t-m">Cada «no» termina en una persona con el diagnóstico en la mano; el agente solo avanza cuando todo es «sí».</text>
+</svg></div><figcaption><b>Reintentar, bloquear o escalar.</b> Árbol de decisión de arriba hacia abajo. Primero, ¿el diagnóstico tiene evidencia y la causa tiene procedimiento? Si no, se escala con el diagnóstico armado. Segundo, ¿la serie, la cuenta y el puerto coinciden en todos los sistemas? Si no, se bloquea: no se toca nada. Tercero, ¿el paso está en la lista de permitidos y es idempotente? Si no, lo hace una persona. Cuarto, ¿quedan intentos y el cortacircuitos está cerrado? Si sí, se reintenta con la misma clave; si no, se escala. Después de cada reintento, se valida: si la activación es real, se cierra el caso; si no, se vuelve a decidir con un intento menos.</figcaption></figure><figure class="fig fig-esquema" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 440" role="img" aria-label="Los tres estados del cortacircuitos: cerrado, donde los reintentos pasan y se cuentan las fallas seguidas; abierto, donde no pasa ningún reintento mientras se espera; y semiabierto, donde se permite una sola prueba. Tres fallas seguidas llevan de cerrado a abierto; pasado el tiempo de espera se pasa a semiabierto; si la prueba sale bien vuelve a cerrado y si falla vuelve a abierto">
+  <defs>
+    <marker id="a74-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a74-fl-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker>
+    <marker id="a74-fl-mal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  
+  <rect x="25" y="14" width="250" height="62" rx="10" class="caja"/><text x="150" y="36" text-anchor="middle" class="t t-s t-m">Un pedido que llega ahora</text><text x="150" y="56" text-anchor="middle" class="t t-s t-b">se reintenta, con su límite</text>
+  <rect x="325" y="14" width="250" height="62" rx="10" class="caja"/><text x="450" y="36" text-anchor="middle" class="t t-s t-m">Un pedido que llega ahora</text><text x="450" y="56" text-anchor="middle" class="t t-s t-b">espera: no se llama al gestor</text>
+  <rect x="625" y="14" width="250" height="62" rx="10" class="caja"/><text x="750" y="36" text-anchor="middle" class="t t-s t-m">Solo el primero que llega</text><text x="750" y="56" text-anchor="middle" class="t t-s t-b">hace una prueba; los demás esperan</text>
+  <line x1="150" y1="78" x2="150" y2="128" class="ln ln-d"/><line x1="450" y1="78" x2="450" y2="128" class="ln ln-d"/><line x1="750" y1="78" x2="750" y2="128" class="ln ln-d"/>
+  
+  <circle cx="150" cy="200" r="70" class="c-apl" style="stroke-width:2.4"/><text x="150" y="196" text-anchor="middle" class="t t-b">CERRADO</text><text x="150" y="214" text-anchor="middle" class="t t-s">todo pasa</text>
+  <circle cx="450" cy="200" r="70" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4"/><text x="450" y="196" text-anchor="middle" class="t t-b">ABIERTO</text><text x="450" y="214" text-anchor="middle" class="t t-s">nada pasa</text>
+  <circle cx="750" cy="200" r="70" class="c-tra" style="stroke-width:2.4"/><text x="750" y="196" text-anchor="middle" class="t t-b">SEMIABIERTO</text><text x="750" y="214" text-anchor="middle" class="t t-s">una prueba</text>
+  
+  <line x1="219" y1="180" x2="381" y2="180" class="ln s-warm" style="stroke-width:2.2" marker-end="url(#a74-fl-mal)"/><text x="300" y="170" text-anchor="middle" class="t t-s">3 fallas seguidas</text>
+  <line x1="519" y1="180" x2="681" y2="180" class="ln" style="stroke-width:2.2" marker-end="url(#a74-fl)"/><text x="600" y="170" text-anchor="middle" class="t t-s">pasan 5 minutos</text>
+  <line x1="681" y1="222" x2="519" y2="222" class="ln s-warm" style="stroke-width:2.2" marker-end="url(#a74-fl-mal)"/><text x="600" y="244" text-anchor="middle" class="t t-s">la prueba falla</text>
+  <path d="M750 270 C750 380 150 380 150 270" class="ln" style="stroke:var(--good);stroke-width:2.2;fill:none" marker-end="url(#a74-fl-ok)"/><text x="450" y="378" text-anchor="middle" class="t t-s">la prueba sale bien: se cierra y todo vuelve a la normalidad</text>
+  <text x="450" y="426" text-anchor="middle" class="t t-s t-m">Sin cortacircuitos, cien pedidos atascados contra un gestor caído son cien reintentos por minuto.</text>
+</svg></div><figcaption><b>Los tres estados del cortacircuitos.</b> Un círculo para cada estado y flechas entre ellos. Cerrado: los reintentos pasan con normalidad y se cuentan las fallas seguidas. Cuando las fallas llegan al límite (tres en el ejemplo), pasa a abierto: no se manda ningún reintento y se espera un tiempo. Pasado el tiempo, pasa a semiabierto: se permite una sola prueba. Si la prueba sale bien, vuelve a cerrado; si falla, vuelve a abierto. Debajo de cada estado, qué le pasa a un pedido que llega en ese momento: se reintenta, se deja en espera o se hace una sola prueba.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reintentar o escalar</h3></div><p class="hint">Elige el tipo de falla, cuántos reintentos permite el agente y si el paso lleva clave de idempotencia. Aprieta «Correr» y mira cada intento: cuáles funcionan, cuáles repiten el mismo error y cuándo el reintento empeora el problema. Prueba la falla «el gestor perdió la respuesta» con y sin clave, y la «serie distinta» con cualquier número de intentos.</p><style>
+[id="07-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="07-lab-2"] svg .a7b-i{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="07-lab-2"] svg .a7b-i.ok{fill:var(--good-soft);stroke:var(--good)}
+[id="07-lab-2"] svg .a7b-i.mal,[id="07-lab-2"] svg .a7b-i.t,[id="07-lab-2"] svg .a7b-i.f{fill:var(--warm-soft);stroke:var(--warm)}
+[id="07-lab-2"] svg .a7b-i.b{fill:var(--good-soft);stroke:var(--good)}
+[id="07-lab-2"] svg .a7b-i.dan{fill:var(--warm);stroke:var(--warm)}
+[id="07-lab-2"] svg .a7b-i.cc{fill:var(--paper);stroke:var(--muted);stroke-dasharray:4 3}
+[id="07-lab-2"] svg .a7b-n{fill:var(--ink);font:700 13px var(--f-display)}
+[id="07-lab-2"] svg .a7b-t{fill:var(--muted);font-size:11px}
+[id="07-lab-2"] svg .a7b-t.dan{fill:var(--card);font-weight:700}
+[id="07-lab-2"] svg .a7b-w{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 4}
+</style>
+<div class="opciones">
+  <label>Tipo de falla
+    <select id="a7b-f">
+      <option value="perdida">El gestor aplicó el alta, pero perdió la respuesta</option>
+      <option value="caido">El gestor está caído un rato</option>
+      <option value="caidolargo">El gestor está caído mucho rato</option>
+      <option value="puerto">Puerto ocupado por otra orden</option>
+      <option value="sinsenal">La ONT no tiene luz óptica</option>
+      <option value="serie">Serie distinta a la instalada</option>
+      <option value="permiso">Permiso denegado</option>
+    </select></label>
+  <label><span><input type="checkbox" id="a7b-k" checked> El paso lleva clave de idempotencia</span></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Reintentos que permite el agente <output id="a7b-nv">3</output><input type="range" id="a7b-n" min="1" max="6" step="1" value="3" aria-label="Número máximo de intentos"></label>
+</div>
+<div class="btns"><button type="button" id="a7b-go" class="primary">Correr</button></div>
+<div class="lab-desliza"><svg id="a7b-svg" viewBox="0 0 620 150" role="img" aria-label="Los intentos del agente, uno por casilla, con su resultado"></svg></div>
+<div class="readout texto" id="a7b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un reintento con y sin clave de idempotencia</h3></div><p>Vas a correr un gestor de OLT simulado que aplica el alta de una ONT pero pierde la respuesta, y un agente que reintenta. Verás qué pasa con y sin clave de idempotencia. Solo hace falta Python 3 (sin instalar nada más) y no toca ninguna red: todo ocurre en el archivo.</p><p>Guarda este programa como <code>reintento.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">class Gestor:</span>
+<span class="ln">    """Gestor de OLT simulado: aplica el alta, pero la primera respuesta se pierde."""</span>
+<span class="ln">    def __init__(self):</span>
+<span class="ln">        self.onts, self.recibos, self.llamadas = {}, {}, 0</span>
+<span class="ln"></span>
+<span class="ln">    def alta(self, puerto, numero, perfil, clave=None):</span>
+<span class="ln">        self.llamadas += 1</span>
+<span class="ln">        if clave in self.recibos:</span>
+<span class="ln">            return "ya aplicado (recibo " + clave + ")"</span>
+<span class="ln">        if (puerto, numero) in self.onts:</span>
+<span class="ln">            raise RuntimeError("conflicto: la ONT ya existe")</span>
+<span class="ln">        self.onts[(puerto, numero)] = perfil</span>
+<span class="ln">        if clave:</span>
+<span class="ln">            self.recibos[clave] = "ok"</span>
+<span class="ln">        if self.llamadas == 1:</span>
+<span class="ln">            raise TimeoutError("sin respuesta")</span>
+<span class="ln">        return "ok"</span>
+<span class="ln"></span>
+<span class="ln">def agente(gestor, con_clave, maximo=3):</span>
+<span class="ln">    clave = "activar-PC-49238-1" if con_clave else None</span>
+<span class="ln">    for intento in range(1, maximo + 1):</span>
+<span class="ln">        try:</span>
+<span class="ln">            print("intento", intento, "-&gt;", gestor.alta("0/5/3", 17, "hogar-500", clave))</span>
+<span class="ln">            return</span>
+<span class="ln">        except TimeoutError as e:</span>
+<span class="ln">            print("intento", intento, "-&gt; falla transitoria:", e)</span>
+<span class="ln">        except RuntimeError as e:</span>
+<span class="ln">            print("intento", intento, "-&gt; ERROR NO REINTENTABLE:", e)</span>
+<span class="ln">            print("escalar a una persona; no seguir")</span>
+<span class="ln">            return</span>
+<span class="ln">    print("limite de reintentos: escalar a una persona")</span>
+<span class="ln"></span>
+<span class="ln">modo = sys.argv[1] if len(sys.argv) &gt; 1 else "con"</span>
+<span class="ln">agente(Gestor(), modo == "con")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python reintento.py sin</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python reintento.py con</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 reintento.py sin</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 reintento.py con</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Corre primero <code>sin</code> y lee las líneas que imprime.</span></li><li><span>Corre <code>con</code> y compara.</span></li><li><span>Cambia <code>maximo=3</code> por <code>maximo=1</code> y vuelve a correr los dos modos.</span></li></ol><p><b>Qué observar:</b> el alta ya se aplicó en el primer intento, aunque la respuesta se perdió. Sin clave, el segundo intento choca con una ONT que ya existe y el agente tiene que parar y escalar: un error no reintentable, causado por el propio reintento. Con clave, el segundo intento recibe «ya aplicado» y el caso se cierra bien. Con <code>maximo=1</code>, el agente escala sin saber que el alta funcionó: por eso, después de un tiempo de espera, hay que validar el estado real en el sistema de registro antes de decidir.</p></div></section>
+<section><h2>Bloquear ante una diferencia de inventario y nunca activar el servicio de otra cuenta</h2><div class="prose"><p>Hay un tipo de atasco donde <b>hacer menos es hacer lo correcto</b>: cuando lo que dicen los sistemas sobre <i>qué</i> se está activando no coincide.</p><p>En la casa 231 de Las Acacias, la ONT instalada es la <code>EJMP0002E531</code>, pero la orden de servicio se cargó con la <code>EJMP0002E351</code>: dos dígitos intercambiados al teclear. Si el agente (o un reintento ingenuo) insiste en el alta con la serie de la orden, la OLT no encuentra esa ONT. Pero hay una variante peor. Imagina que esa serie <code>E351</code> sí existe y está instalada en otra casa del mismo puerto. Un reintento «exitoso» activaría el servicio de la casa 231 sobre el equipo de un vecino: el vecino pierde Internet, la casa 231 sigue sin servicio y el sistema registra un alta correcta.</p><p>Por eso este agente tiene tres reglas de bloqueo, sin excepciones:</p><ol class="steps"><li><span><b>Si la serie, la cuenta o el puerto no coinciden entre sistemas, no se reintenta.</b> Se <b>bloquea</b> el pedido: se marca con el motivo, se dejan las evidencias y se escala a la persona que corrige el dato. No hay límite de reintentos que valga, porque reintentar un dato equivocado no lo arregla.</span></li><li><span><b>Nunca se activa un servicio que pertenece a otra cuenta.</b> Antes de cualquier escritura, el agente verifica que la ONT, el puerto y el servicio estén asignados al cliente del pedido. La autorización es por cliente y por objeto, no solo por nombre de herramienta (capítulo 14).</span></li><li><span><b>Nunca se corrige un dato maestro.</b> El agente puede proponer «la serie correcta parece ser <code>E531</code>, porque es la que el técnico escaneó al instalar», pero el cambio de inventario lo hace quien es dueño de ese inventario.</span></li></ol><p>Esta regla tiene un costo: el agente deja pedidos esperando que podría haber «arreglado». Es el costo correcto. Un pedido atascado es una pérdida pequeña y visible; un servicio activado a la cuenta equivocada es un incidente de seguridad y de confianza. El criterio de siempre: <b>ante la duda de a quién pertenece el servicio, se detiene</b>.</p></div></section>
+<section><h2>Validar la activación real y la primera factura</h2><div class="prose"><p>Reintentar con éxito no es terminar. El pedido solo está resuelto cuando el cliente tiene servicio <b>y</b> el BSS lo sabe <b>y</b> la primera factura está en camino. El agente valida las tres cosas, cada una contra su sistema de registro, no contra la respuesta del reintento:</p><ul><li><b>La red.</b> La ONT está en línea en la OLT, con su perfil, su VLAN y una potencia de recepción dentro del rango. En la casa 238, la ONT 17 del puerto <code>0/5/3</code> aparece en línea y con el perfil aplicado.</li><li><b>La sesión.</b> El servidor <b>RADIUS</b> (<i>Remote Authentication Dial-In User Service</i>, el que autentica al cliente y lo deja entrar a la red) registra la sesión del cliente y el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración de los equipos de la casa) recibió el primer aviso de la ONT. Es la prueba de que el cliente realmente navega y no solo que la configuración está escrita.</li><li><b>El BSS.</b> El pedido comercial cambió a «completado» y el producto, a «activo». Hasta que no pase esto, la facturación no conoce el servicio, y el cliente que navega sin que el BSS lo sepa es exactamente la fuga del capítulo 8.</li></ul><p>Si alguna de las tres falla, el caso sigue abierto. Un reintento «exitoso» que no se valida es un cierre falso, y los cierres falsos son los que producen clientes sin servicio con la orden marcada como terminada.</p><p>Después viene la <b>primera factura</b> (<i>first bill</i>). Fibra Ejemplo factura por ciclos con fecha de corte los días 1, 8, 15 y 22. Un cliente cuyo ciclo corta el 15 y cuyo servicio se activa el 10 recibe ese día su primera factura, con el cargo proporcional de los días de uso. El agente comprueba que el producto activo esté asignado a una cuenta de facturación y que el ciclo lo incluya. Si el servicio se activó pero faltan datos para facturar (una cuenta mal creada, una promoción sin fecha de fin), el agente abre el caso, pero <b>no corrige la cuenta</b>: ese cruce y su aprobación son del agente de aseguramiento de ingresos y de Finanzas (capítulo 8).</p><p>La medición de este agente nace de esta validación y se mide en días: <b>días de adelanto</b> entre cuando el pedido se activó y cuando se habría activado sin el agente. Si en la casa 238 el reintento salió a las 10:38 del jueves y el servicio quedó activo a las 10:41, y sin el agente el pedido habría esperado unos 12 días hasta que alguien lo viera, el adelanto es de 12 días: 12 × US$45 ÷ 30 = US$18 de ingreso y US$8,10 de contribución al 45 %. Es poco por pedido y mucho por mes: por eso se mide en 200 pedidos y no en uno. US$45 es el precio de Hogar 500, con impuesto incluido; el ARPU de US$42 es el promedio de todos los planes. Sin impuesto, el ingreso neto es algo menor. Ese número es una estimación hasta que un grupo de control lo respalde (capítulo 13), y no se suma sin más al efecto de otros agentes: la primera factura adelantada es una de las dobles contabilizaciones del capítulo 2.</p></div><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) de la región tenía un tablero de pedidos «en curso» con cientos de filas. Nadie sabía cuáles esperaban al cliente y cuáles estaban atascados de verdad. Al empezar a correlacionar el estado del CRM, el OSS y la gestión de campo, apareció un grupo que nadie había visto: pedidos con visita completada y orden «en ejecución» desde hacía días, que no tenían ticket ni dueño porque ningún sistema los marcaba como error. Los clientes de ese grupo habían llamado, en promedio, dos veces antes de recibir el servicio. Lo primero que automatizaron no fue ninguna acción: fue una regla que levantaba la mano cuando dos sistemas discrepaban más de un plazo. Las personas de operaciones resolvían esos casos en minutos, ahora que los veían.</p></div></section>
+<section><h2>Por qué este agente llega después</h2><div class="prose"><p>En el portafolio, la recuperación de activaciones se construye en los meses 4 a 12, después de la retención y la venta (capítulo 17). No es por falta de valor: es porque <b>necesita lo que los dos primeros agentes todavía no exigen</b>.</p><ul><li><b>Estados documentados.</b> Cada sistema debe tener la lista de sus estados con su significado exacto. ¿Qué es «en ejecución» en el OSS? ¿Cuánto es «mucho tiempo» en cada paso? Sin ese diccionario, el agente no distingue un pedido lento de uno atascado, y alerta por todo o por nada. Las especificaciones abiertas de <b>TM Forum</b> (la asociación de la industria que publica las <b>API</b> abiertas, <i>Application Programming Interface</i>, interfaces con que un sistema le pide algo a otro) ayudan como vocabulario común: la TMF622 (pedido de producto) y la TMF641 (orden de servicio) comparten estados como <code>inProgress</code>, <code>failed</code>, <code>held</code> y <code>completed</code>, y la segunda trae campos para el error y para el aviso «en riesgo». El capítulo 10 trata esas APIs como referencia, no como promesa.</li><li><b>Dueños claros.</b> Cada tipo de causa necesita una persona o un equipo a quien escalar, con un plazo. Escalar a «operaciones» en general es escalar a nadie.</li><li><b>Eventos y escrituras confiables.</b> Si el OSS no publica un evento cuando una orden cambia de paso, el agente tendría que consultar todos los pedidos cada pocos minutos. Y reintentar exige escribir con idempotencia en el gestor de OLT, el OSS y el BSS: muchas veces hay que construir esas puertas antes del agente.</li></ul><p>Por eso el camino típico es en etapas. Primero, el agente solo <b>lee y avisa</b>: arma el tablero, correlaciona y propone, y las personas ejecutan. Después, cuando sus propuestas coinciden con lo que haría un experto durante un período largo, se le autoriza a reintentar uno o dos pasos seguros de la lista de permitidos. Qué niveles de autonomía existen y qué evidencia exige cada uno es tema del capítulo 14. Para Lucía, el primer beneficio llega antes de cualquier automatización: cuando el cliente de la casa 238 llama, su pantalla ya dice «pedido atascado en el alta de la OLT; reintento enviado a las 10:38».</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Mira los estados de un pedido en las APIs abiertas de TM Forum</h3></div><p>Vas a abrir las definiciones públicas del pedido de producto (TMF622) y de la orden de servicio (TMF641) y a comparar sus estados con los de un pedido real. Solo se lee: son archivos de texto en GitHub, sin registro. Si la búsqueda con Ctrl+F no encuentra nada en la página de GitHub (a veces el visor carga el archivo por partes), abre el mismo archivo «en bruto» con el segundo enlace de cada paso.</p><ol class="steps"><li><span>Abre <a href="https://github.com/tmforum-apis/TMF622_ProductOrder/blob/master/TMF622-ProductOrder-v4.0.0.swagger.json" target="_blank" rel="noopener">la definición TMF622 v4.0.0</a> o <a href="https://raw.githubusercontent.com/tmforum-apis/TMF622_ProductOrder/master/TMF622-ProductOrder-v4.0.0.swagger.json" target="_blank" rel="noopener">el archivo en bruto</a> y busca (Ctrl+F o Cmd+F) <code>ProductOrderStateType</code>. Anota los estados.</span></li><li><span>Abre <a href="https://github.com/tmforum-apis/TMF641_ServiceOrder/blob/master/TMF641-ServiceOrdering-v4.2.0.swagger.json" target="_blank" rel="noopener">la definición TMF641 v4.2.0</a> o <a href="https://raw.githubusercontent.com/tmforum-apis/TMF641_ServiceOrder/master/TMF641-ServiceOrdering-v4.2.0.swagger.json" target="_blank" rel="noopener">el archivo en bruto</a> y busca <code>ServiceOrderStateType</code>, y después <code>jeopardyAlert</code> y <code>errorMessage</code>.</span></li><li><span>Compara las dos listas de estados y ubica dónde dirías que está la casa 238 a las 10:32.</span></li></ol><p><b>Qué observar:</b> los dos pedidos comparten estados (<code>inProgress</code>, <code>held</code>, <code>failed</code>, <code>partial</code>, <code>completed</code>), y la orden de servicio trae campos para decir qué salió mal y si va en riesgo de incumplir la fecha. La casa 238 está <code>inProgress</code> en las dos, sin ningún <code>failed</code>: por eso ningún sistema levanta la mano. Un estado no describe cuánto lleva ahí; ese «cuánto» lo agrega el agente con el SLA de cada etapa.</p></div><div class="ml"><b>En la práctica</b><p>Antes de pedirle a un agente que recupere activaciones, haz tres listas con tu equipo. Una, los estados de cada sistema con una frase que diga qué significan y cuánto pueden durar. Dos, las diez causas de atasco más frecuentes del último trimestre, con su dueño. Tres, los pasos que hoy un técnico del <b>NOC</b> (<i>Network Operations Center</i>, centro de operaciones de la red) repite a mano con total seguridad. Esa tercera lista es el primer candidato a pasar a la lista de permitidos. Si no consigues llenarlas, el trabajo previo es documentar, no comprar un agente.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué un pedido «en curso» durante mucho tiempo no siempre está atascado?</summary><p>Porque puede estar esperando a una persona (la validación de identidad, el cliente ausente). El agente primero confirma, con la correlación entre sistemas, que nadie lo está esperando antes de actuar.</p></details><details><summary>¿Qué es un reintento seguro?</summary><p>Un paso que se puede repetir sin cambiar el resultado (idempotente), que lleva su clave de idempotencia, que está en la lista de permitidos, que tiene un límite de intentos y que se valida contra el sistema de registro.</p></details><details><summary>El alta de la casa 238 mostró un timeout, pero la OLT sí aplicó el cambio. ¿Qué pasa sin clave de idempotencia al reintentar?</summary><p>El segundo intento choca con una ONT que ya existe o la duplica. El reintento causa un problema nuevo en lugar de resolver el viejo.</p></details><details><summary>¿Cuándo se abre el cortacircuitos y para qué sirve?</summary><p>Cuando las fallas seguidas llegan al límite (tres en el ejemplo). Detiene todos los reintentos hacia ese sistema durante un tiempo, para no sumar carga a un gestor que ya está en problemas, y luego permite una sola prueba.</p></details><details><summary>La serie de la orden no coincide con la de la ONT instalada. ¿Reintentar o bloquear?</summary><p>Bloquear y escalar a quien corrige el inventario. Reintentar no arregla un dato equivocado y puede activar el servicio de otra cuenta.</p></details><details><summary>¿Qué tres cosas valida el agente antes de cerrar un caso?</summary><p>Que la ONT esté en línea con su sesión, que el BSS marque el pedido como completado y el producto como activo, y que la primera factura esté asignada a un ciclo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el <i>jitter</i> que se suma a la espera entre reintentos?<small>Pista: busca «exponential backoff and jitter».</small></li><li>¿Qué es una cola de mensajes muertos (<i>dead-letter queue</i>) y para qué sirve cuando un evento no se puede procesar?<small>Pista: busca «dead-letter queue».</small></li><li>¿Qué es una saga y cómo se compensa un paso que ya se ejecutó cuando falla uno posterior?<small>Pista: busca «saga pattern compensating transaction».</small></li><li>¿En qué se diferencia un SLA de un SLO y de un SLI?<small>Pista: busca «SLI SLO SLA diferencia».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://martinfowler.com/bliki/CircuitBreaker.html" target="_blank" rel="noopener">Cortacircuitos (<i>Circuit Breaker</i>), de Martin Fowler (inglés) <small>lectura</small></a><a class="vid" href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" target="_blank" rel="noopener">Timeouts, reintentos y espera con <i>jitter</i>, Amazon Builders' Library (inglés) <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF622_ProductOrder" target="_blank" rel="noopener">TMF622, API de pedidos de producto (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF641_ServiceOrder" target="_blank" rel="noopener">TMF641, API de órdenes de servicio (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://aaramirez.github.io/oss/06-orden-de-servicio.html" target="_blank" rel="noopener">OSS, capítulo 6: la orden de servicio y el fallout <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/gestores-de-olt/10-tareas-idempotentes.html" target="_blank" rel="noopener">Gestores de OLT, capítulo 10: tareas idempotentes <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const ET={pedido:'Pedido (BSS)',orden:'Orden (OSS)',visita:'Visita (campo)',red:'Activación (red)',conf:'Confirmación (BSS)'};
+  const CA={tarea:'Tarea de alta sin respuesta',inv:'Serie o dato de inventario distinto',tec:'Visita fallida',puerto:'Puerto ocupado',evento:'El pedido no llegó al OSS',conf:'Activación sin confirmar en el BSS',gestor:'Gestor de OLT caído',permiso:'Permiso denegado en el gestor',espera:'Espera al cliente (no es atasco)',senal:'ONT sin señal óptica'};
+  const AC={rei:['Reintento seguro, lo hace el agente',''],pro:['Propuesta: la aprueba una persona','e'],blo:['Bloquear: no se toca nada','b'],esc:['Escalar con el diagnóstico','e'],esp:['Esperar: no actuar','e']};
+  // s: [crm,bss,oss,campo,red], 1 = cuadra, 0 = no cuadra
+  const P=[
+   {id:'PC-49238',casa:238,plan:'Hogar 500',p:45,h:0.5,et:'red',ca:'tarea',ac:'rei',conf:92,
+    s:[['Venta ganada, instalada',1],['En curso',1],['OS-95238: paso 3 de 5 (alta en la OLT), sin respuesta desde las 10:02',0],['Visita completada a las 9:50, ONT conectada',1],['ONT 17 de 0/5/3 vista, sin perfil ni VLAN',0]],
+    d:'El alta de la ONT quedó a medias: la tarea murió sin dejar error. La serie instalada coincide con la de la orden.',
+    paso:'Reintentar el alta con la clave activar-PC-49238-1 (paso de la lista de permitidos) y validar la ONT, la sesión y el BSS.',q:'El agente, con aviso a operaciones.'},
+   {id:'PC-49231',casa:231,plan:'Hogar 200',p:30,h:30,et:'red',ca:'inv',ac:'blo',conf:95,
+    s:[['Venta ganada, instalada',1],['En curso',1],['Orden con la serie EJMP0002E351',0],['El técnico escaneó la serie EJMP0002E531',0],['La OLT no ve la E351 en 0/5/3; ve la E531 sin servicio',0]],
+    d:'Dos dígitos intercambiados al cargar la orden. Reintentar con la serie de la orden no puede funcionar y, si esa serie existe en otra casa, activaría el servicio de otra cuenta.',
+    paso:'Bloquear el pedido con el motivo y las evidencias. Proponer la serie escaneada, pero el cambio lo hace el dueño del inventario.',q:'Inventario del OSS.'},
+   {id:'PC-49228',casa:228,plan:'Hogar 500 + Voz',p:52,h:20,et:'visita',ca:'tec',ac:'pro',conf:88,
+    s:[['Venta ganada',1],['En curso',1],['Orden esperando la visita',1],['La cuadrilla no se presentó en el turno',0],['Sin ONT: nada que activar todavía',1]],
+    d:'La visita agendada no ocurrió. El resto del pedido está en orden: falta un turno nuevo.',
+    paso:'Consultar la agenda, proponer el primer turno confirmado y avisar al cliente solo por un canal con consentimiento.',q:'Despacho de la central Norte aprueba el turno.'},
+   {id:'PC-49244',casa:244,plan:'Hogar 200',p:30,h:14,et:'orden',ca:'puerto',ac:'esc',conf:81,
+    s:[['Venta ganada',1],['En curso',1],['La orden reservó el puerto 2 de la caja',0],['Visita sin agendar',1],['El puerto 2 ya tiene otra orden',0]],
+    d:'Dos órdenes reservaron el mismo puerto de la caja. El agente no sabe cuál es la correcta.',
+    paso:'Escalar a quien administra el inventario con las dos órdenes y sus fechas. El agente nunca reasigna puertos.',q:'Planta e inventario.'},
+   {id:'PC-49252',casa:252,plan:'Hogar 200',p:30,h:8,et:'pedido',ca:'evento',ac:'rei',conf:90,
+    s:[['Venta ganada',1],['Aceptado hace 8 horas',1],['No existe ninguna orden para este pedido',0],['—',1],['—',1]],
+    d:'El aviso «pedido aceptado» no llegó al OSS. Es un caso de entrega perdida de un evento.',
+    paso:'Reenviar el pedido al OSS con la misma clave: si la orden ya existiera, el OSS la reconoce y no la duplica.',q:'El agente, con aviso a operaciones.'},
+   {id:'PC-49205',casa:205,plan:'Hogar 500',p:45,h:52,et:'conf',ca:'conf',ac:'pro',conf:94,
+    s:[['Venta ganada, instalada',1],['Pendiente de activación',0],['Orden completada',1],['Visita completada',1],['ONT en línea, sesión abierta hace 2 días',1]],
+    d:'El cliente navega desde hace dos días y el BSS no lo sabe: no habrá primera factura. Es una fuga.',
+    paso:'Proponer completar el pedido en el BSS (lo aprueba una persona) y avisar al agente de aseguramiento de ingresos.',q:'Gestión de pedidos del BSS.'},
+   {id:'PC-49236',casa:236,plan:'Hogar 200',p:30,h:5,et:'red',ca:'permiso',ac:'esc',conf:86,
+    s:[['Venta ganada, instalada',1],['En curso',1],['Paso 3 rechazado por permisos',0],['Visita completada',1],['ONT vista, sin perfil',0]],
+    d:'El gestor rechazó la herramienta por falta de permiso. No es un problema transitorio.',
+    paso:'Escalar. El agente no pide permisos nuevos ni usa otra credencial: un permiso no se reintenta.',q:'Seguridad y operaciones.'},
+   {id:'PC-49258',casa:258,plan:'Hogar 500',p:45,h:1,et:'red',ca:'gestor',ac:'esp',conf:90,
+    s:[['Venta ganada, instalada',1],['En curso',1],['Paso 3 en espera',1],['Visita completada',1],['El gestor no responde: 3 intentos seguidos fallaron',0]],
+    d:'El gestor de OLT está caído y el cortacircuitos del agente se abrió. Reintentar ahora solo le sumaría carga.',
+    paso:'Esperar. A los 5 minutos hace una sola prueba; si el gestor sigue caído a los 30 minutos, se escala a operaciones.',q:'Operaciones, si pasan 30 minutos.'},
+   {id:'PC-49210',casa:210,plan:'Hogar 200',p:30,h:40,et:'visita',ca:'tec',ac:'pro',conf:83,
+    s:[['Venta ganada',1],['En curso',1],['Orden esperando la visita',1],['Visita fallida: el cliente no estaba',0],['Sin ONT',1]],
+    d:'La cuadrilla fue y el cliente no estaba. Hace falta acordar otro turno con él.',
+    paso:'Proponer el turno nuevo y el mensaje al cliente. Si no hay consentimiento para ese canal, que llame una persona.',q:'Despacho y atención.'},
+   {id:'PC-49247',casa:247,plan:'Hogar 500',p:45,h:18,et:'pedido',ca:'espera',ac:'esp',conf:97,
+    s:[['Venta ganada',1],['Esperando el documento del cliente',1],['Orden sin crear (correcto)',1],['—',1],['—',1]],
+    d:'Pasó el plazo de la etapa, pero está esperando a una persona: la validación de identidad. No está atascado.',
+    paso:'No actuar. Dejar una nota y comprobar de nuevo a las 24 horas.',q:'Nadie: es el cliente quien tiene que enviar el documento.'},
+   {id:'PC-49255',casa:255,plan:'Hogar 500 + Voz',p:52,h:27,et:'red',ca:'senal',ac:'esc',conf:78,
+    s:[['Venta ganada, instalada',1],['En curso',1],['Paso 3 sin respuesta de la ONT',0],['Visita completada',1],['ONT sin luz óptica en la OLT',0]],
+    d:'La ONT quedó conectada pero no llega luz. Un latiguillo o un conector de la acometida están mal.',
+    paso:'Escalar a campo con la lectura de potencia para que la cuadrilla vuelva. Reintentar el alta no ayuda.',q:'Campo (garantía de la instalación).'}
+  ];
+  const SIS=['CRM','BSS','OSS','Campo','Red'];
+  const selE=$('#a7a-et'),selC=$('#a7a-ca');
+  Object.keys(ET).forEach(k=>selE.insertAdjacentHTML('beforeend','<option value="'+k+'">'+ET[k]+'</option>'));
+  Object.keys(CA).forEach(k=>selC.insertAdjacentHTML('beforeend','<option value="'+k+'">'+CA[k]+'</option>'));
+  let sel=P[0].id;
+  const f0=n=>n.toLocaleString('es');
+  function lista(){
+    const e=selE.value,c=selC.value;
+    const F=P.filter(x=>(!e||x.et===e)&&(!c||x.ca===c));
+    if(F.length&&!F.some(x=>x.id===sel))sel=F[0].id;
+    $('#a7a-lista').innerHTML=F.map(x=>'<button type="button" class="a7a-fila" data-id="'+x.id+'" aria-pressed="'+(x.id===sel)+'"><b>Casa '+x.casa+'</b><span>'+CA[x.ca]+'</span><span class="a7a-h">'+(x.h<1?Math.round(x.h*60)+' min':x.h+' h')+'</span><small>'+ET[x.et]+' · '+x.plan+' · US$'+x.p+' al mes</small></button>').join('')||'<p class="hint">Ningún pedido cumple los dos filtros.</p>';
+    const tot=F.reduce((a,x)=>a+x.p,0);
+    const rei=F.filter(x=>x.ac==='rei'),sin=F.filter(x=>x.ca!=='espera');
+    $('#a7a-res').innerHTML='<span class="big">'+F.length+' pedido'+(F.length===1?'':'s')+' · US$'+f0(tot)+' al mes en espera</span>'+
+      '<span>De ellos, '+rei.length+' admiten un reintento seguro del agente (US$'+f0(rei.reduce((a,x)=>a+x.p,0))+' al mes), '+F.filter(x=>x.ac==='blo'||x.ac==='esc').length+' se bloquean o se escalan y '+F.filter(x=>x.ac==='esp').length+' no hay que tocarlos todavía.</span>'+
+      '<span>Ingreso mensual que sí está detenido por un atasco real: US$'+f0(sin.reduce((a,x)=>a+x.p,0))+'.</span>';
+    $('#a7a-lista').querySelectorAll('.a7a-fila').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.id;lista();}));
+    detalle();
+  }
+  function detalle(){
+    const x=P.find(y=>y.id===sel);
+    if(!x||(selE.value&&x.et!==selE.value)||(selC.value&&x.ca!==selC.value)){$('#a7a-det').innerHTML='';return;}
+    const cls=AC[x.ac][1];
+    $('#a7a-det').innerHTML='<div class="readout texto"><span class="big">Casa '+x.casa+' · pedido '+x.id+' · '+x.plan+'</span></div>'+
+      '<div class="a7a-sis">'+x.s.map((v,i)=>'<div class="a7a-s'+(v[1]?'':' mal')+'"><b>'+SIS[i]+'</b><span>'+v[0]+'</span></div>').join('')+'</div>'+
+      '<div class="readout texto"><span><b>Diagnóstico</b> (confianza '+x.conf+' %): '+x.d+'</span><span><b>Paso propuesto:</b> '+x.paso+'</span><span><b>Quién:</b> '+x.q+'</span><span><span class="a7a-acc '+cls+'">'+AC[x.ac][0]+'</span></span></div>';
+  }
+  selE.addEventListener('change',lista);selC.addEventListener('change',lista);
+  lista();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // cada falla: reintentable (¿tiene sentido repetir?), y cómo responde en cada intento
+  const FALLAS={
+    perdida:{nom:'El gestor aplicó el alta, pero perdió la respuesta',rei:true},
+    caido:{nom:'El gestor está caído un rato',rei:true},
+    caidolargo:{nom:'El gestor está caído mucho rato',rei:true},
+    puerto:{nom:'Puerto ocupado por otra orden',rei:false},
+    sinsenal:{nom:'La ONT no tiene luz óptica',rei:false},
+    serie:{nom:'Serie distinta a la instalada',rei:false},
+    permiso:{nom:'Permiso denegado',rei:false}
+  };
+  const GEST={
+    puerto:'El puerto ya tiene otra orden: sigue igual en cada intento.',
+    sinsenal:'La OLT no recibe luz de la ONT: el alta no puede terminar.',
+    serie:'La OLT no encuentra la serie de la orden.',
+    permiso:'El gestor responde 403: la herramienta no está permitida.'
+  };
+  function simular(){
+    const t=$('#a7b-f').value,N=+$('#a7b-n').value,k=$('#a7b-k').checked;
+    const I=[];let fin='',tipo='',txt='';
+    const mx=Math.min(N,6);
+    if(t==='perdida'){
+      // intento 1 aplica y pierde la respuesta
+      I.push({r:'t',l:'sin respuesta'});
+      if(N>=2){
+        if(k){I.push({r:'ok',l:'ya aplicado'});fin='Activado';tipo='ok';txt='El primer intento sí se aplicó. El segundo llevó la misma clave y el gestor contestó «ya aplicado» con su recibo, sin repetir nada. Después el agente validó la ONT, la sesión y el BSS.';}
+        else{I.push({r:'dan',l:'conflicto'});fin='Daño: alta duplicada o en conflicto';tipo='dan';txt='Sin clave, el segundo intento no sabe que el primero funcionó: choca con una ONT que ya existe, o la duplica. El reintento creó un problema nuevo. Con clave, este mismo caso termina bien.';}
+      }else{
+        fin='Escalado sin saber si funcionó';tipo='mal';txt='Con un solo intento el agente escala, pero el alta sí se había aplicado. Antes de escalar, valida el estado real en el sistema de registro: así se evita escalar un caso ya resuelto.';
+      }
+    }else if(t==='caido'||t==='caidolargo'){
+      const ok=t==='caido'?3:99;let cb=false;
+      for(let i=1;i<=mx;i++){
+        if(cb){I.push({r:'cc',l:'cortacircuitos abierto'});continue;}
+        if(i<ok){I.push({r:'t',l:'sin respuesta'});}
+        else{I.push({r:'ok',l:'alta ok'});}
+        if(I.filter(x=>x.r==='t').length>=3&&I[I.length-1].r==='t'){cb=true;}
+      }
+      const exito=I.some(x=>x.r==='ok');
+      if(exito){fin='Activado';tipo='ok';txt='El gestor volvió en el tercer intento y, como el paso es idempotente, el reintento no dañó nada. Si la caída hubiera sido más larga, el cortacircuitos habría cortado los intentos: pruébalo con «caído mucho rato».';}
+      else{fin='Escalado a operaciones';tipo='mal';txt=(mx>=3?'Tres fallas seguidas abrieron el cortacircuitos: el agente dejó de llamar al gestor y escaló. ':'Se agotó el límite de intentos. ')+'No es un fracaso: un gestor caído es un problema de operaciones, y el agente conserva el pedido y lo vuelve a mirar cuando el gestor vuelva.';}
+    }else{
+      const m=GEST[t];
+      const g=Math.min(mx,3);
+      for(let i=1;i<=g;i++)I.push({r:'f',l:t==='permiso'?'403':'mismo error'});
+      if(t==='serie'||t==='permiso'){
+        // el agente no debe reintentar: se bloquea desde el diagnóstico
+        I.length=0;I.push({r:'b',l:t==='serie'?'bloqueado':'no se reintenta'});
+        fin=t==='serie'?'Bloqueado y escalado':'Escalado';tipo='ok';
+        txt=(t==='serie'?'La serie de la orden no coincide con la instalada. Ningún número de intentos lo arregla, y un reintento «exitoso» podría activar el servicio de otra cuenta. El agente no reintenta: bloquea el pedido y deja las evidencias a quien corrige el inventario. ':'Un permiso no se resuelve repitiendo la llamada. El agente no pide permisos nuevos ni usa otra credencial: escala. ')+'Con '+N+' reintentos permitidos o con cualquier otro número, el resultado es el mismo.';
+      }else{
+        fin='Escalado después de '+g+' intento'+(g>1?'s':'');tipo='mal';
+        txt=m+' El agente repitió el paso '+g+' vez'+(g>1?'ces':'')+' y obtuvo el mismo resultado: el problema no es de suerte, es de causa. '+(t==='puerto'?'Escala a quien administra el inventario.':'Escala a campo para que la cuadrilla revise la acometida.')+' Es mejor un límite bajo que repetir lo mismo muchas veces.';
+      }
+    }
+    return {I,fin,tipo,txt};
+  }
+  function dibujar(R){
+    const n=R.I.length,w=620,gap=8,aw=Math.min(90,(w-20-(n-1)*gap)/n);
+    let h='<text x="10" y="18" class="a7b-t">Intentos del agente, en orden</text>';
+    R.I.forEach((x,i)=>{
+      const X=10+i*(aw+gap);
+      h+='<rect x="'+X+'" y="30" width="'+aw+'" height="60" rx="8" class="a7b-i '+x.r+'"/>'+
+        '<text x="'+(X+aw/2)+'" y="52" text-anchor="middle" class="a7b-n">'+(x.r==='b'?'—':(i+1))+'</text>'+
+        '<text x="'+(X+aw/2)+'" y="74" text-anchor="middle" class="a7b-t'+(x.r==='dan'?' dan':'')+'">'+x.l+'</text>';
+    });
+    const col={ok:'var(--good)',mal:'var(--warm)',dan:'var(--warm)'}[R.tipo];
+    h+='<text x="10" y="120" style="fill:'+col+';font:700 14px var(--f-display)">'+R.fin+'</text>';
+    $('#a7b-svg').innerHTML=h;
+  }
+  function correr(){
+    $('#a7b-nv').textContent=$('#a7b-n').value;
+    const R=simular();dibujar(R);
+    $('#a7b-out').innerHTML='<span class="'+(R.tipo==='ok'?'ok':'warn')+'">'+R.fin+'</span><span>'+R.txt+'</span>';
+  }
+  $('#a7b-go').addEventListener('click',correr);
+  ['#a7b-f','#a7b-k','#a7b-n'].forEach(s=>$(s).addEventListener('input',correr));
+  $('#a7b-f').addEventListener('change',correr);
+  correr();
+})();
+</script>
+</body>
+</html>

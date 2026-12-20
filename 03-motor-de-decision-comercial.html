@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motor de decisión comercial · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="motor-de-decision-comercial">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 17</span><h1>Segmentar y decidir: el motor de decisión comercial</h1><p class="lede">Antes de que un agente le ofrezca algo a un cliente, Fibra Ejemplo hace seis preguntas en orden: si se puede, qué necesita, cuánto se puede dar, si se le puede escribir, qué acción mueve más y qué quedó registrado. Este capítulo arma ese motor ejemplo por ejemplo y lo prueba con un cliente que se queja, una vecina sin red y un excliente que pidió que lo olviden.</p><p class="descargas"><a href="03-motor-de-decision-comercial.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>El lunes por la mañana, un cable de distribución se corta en las manzanas 7 y 8 de Las Acacias y Héctor Salinas, de la casa 118, se queda sin Internet. Esa tarde la cuadrilla empalma el cable y el servicio vuelve. El martes, a las nueve, a Héctor le llega un <b>SMS</b> (<i>Short Message Service</i>, servicio de mensajes cortos) de la campaña de la semana: «Agrega TV a tu plan por US$12 al mes». Esa misma mañana, Marcos Ibáñez, de la casa 37, suspendido por una factura vencida, recibe la misma oferta. Lucía, la agente de Contacto Uno, atiende a los dos antes del mediodía, y Mariana Lozano, la jefa de marketing, recibe la queja en una frase: «¿quién decidió escribirles?».</p><p>Nadie decidió. La campaña salió con una lista y una regla («todos los clientes sin TV»), y la lista no sabía que uno había tenido una falla el día anterior ni que el otro debía una factura. Ciro Bermúdez, el gerente comercial, lo resume en la reunión: «No nos hacen falta más mensajes: nos hacen falta frenos». Silvana Ocampo, la arquitecta de sistemas, dibuja en la pizarra un solo embudo por el que tiene que pasar todo lo que cualquier agente quiera ofrecer. Ese embudo es el <b>motor de decisión comercial</b> (<i>commercial decision engine</i>): un conjunto de reglas y modelos que, para un cliente y un momento dados, contesta con seis filtros una sola pregunta: ¿qué es lo mejor que se puede hacer ahora, y está permitido?</p><p>Este capítulo es el dueño de ese motor. Los cinco agentes del programa (capítulos 4 a 8) lo consultan antes de proponer nada; el capítulo 1 explica por qué son cinco y no uno, y el 2, cómo se mide el dinero que mueven.</p></div></section>
+<section><h2>Segmentar para decidir</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en la guardia de un hospital. Quien llega no pasa directo con el cirujano: primero lo registran y ven si el hospital lo puede atender (admisión), después le preguntan qué le duele (el motivo real de la consulta), después calculan qué tratamiento cabe en lo que cubre su seguro (el presupuesto), después deciden a qué hora y por qué medio avisar a su familia (las visitas) y solo entonces el médico elige, entre los tratamientos posibles, el que más ayuda. Al final todo queda en la historia clínica. Un hospital que opera a todos los que llegan, sin esas preguntas, no cura más: hace daño con buena intención.</p></div><div class="prose"><p>Un <b>segmento</b> (<i>segment</i>) es un grupo de clientes que comparten algo y a los que se trata distinto por eso. No es una decisión: es la puerta de entrada al motor. Un segmento dice <i>quién</i> merece que el motor se ocupe de él; el motor dice <i>qué</i> recibe cada uno. Mezclar las dos cosas es lo que pasó con la campaña del martes: la lista (un segmento) se usó como si fuera una decisión.</p><p>Para que el motor funcione, cada cliente se describe con unos pocos datos que viven en sistemas distintos. Los más útiles son estos diez:</p><div class="tbl"><table><thead><tr><th>Dato</th><th>Qué pregunta responde</th><th>De dónde sale</th></tr></thead><tbody><tr><td>Tecnología</td><td>¿Es fibra o algo que el programa no cubre?</td><td><b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte de la operación)</td></tr><tr><td>Zona y central</td><td>¿En qué parte de la red vive? ¿Hay capacidad?</td><td>OSS y planta; la <b>OLT</b> (<i>Optical Line Terminal</i>, terminal de línea óptica) es el equipo de la central al que se conecta su puerto</td></tr><tr><td>Ingreso y margen</td><td>¿Cuánto deja al mes? El <b>ARPU</b> (<i>Average Revenue Per User</i>, ingreso medio por usuario) es lo que paga en promedio cada cliente</td><td><b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio)</td></tr><tr><td>Mora y pagos</td><td>¿Está al día? La <b>mora</b> (<i>delinquency</i>) es la deuda vencida</td><td>BSS</td></tr><tr><td>Antigüedad</td><td>¿Hace cuánto es cliente?</td><td><b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente)</td></tr><tr><td>Contrato y permanencia</td><td>¿Tiene compromiso vigente o una promoción corriendo?</td><td>BSS y catálogo</td></tr><tr><td>Incidencias</td><td>¿Cuántas fallas y casos tuvo, y cuántos siguen abiertos?</td><td>CRM y <b>NMS</b> (<i>Network Management System</i>, sistema de gestión de red)</td></tr><tr><td>Satisfacción</td><td>¿Cómo se siente? El <b>CSAT</b> (<i>Customer Satisfaction score</i>) es su puntaje de satisfacción</td><td>Encuestas del CRM y de Contacto Uno</td></tr><tr><td>Canal preferido</td><td>¿Por dónde le gusta que le hablen?</td><td>CRM</td></tr><tr><td>Consentimiento</td><td>¿Por qué canales y para qué dio permiso?</td><td>CRM (el capítulo 12 muestra su lugar en el modelo de datos)</td></tr></tbody></table></div><p>Ningún dato manda por sí solo. Un ARPU alto no dice si el cliente está contento; una falla abierta no dice si el cliente vale mucho. Las combinaciones son las que importan, y por eso los segmentos se guardan como <b>consultas</b> que se recalculan solas (un cliente entra cuando cumple la regla y sale cuando deja de cumplirla), no como listas congeladas. El curso de CRM muestra cómo se arma un segmento paso a paso; aquí interesa otra cosa: cuáles necesita el programa de agentes.</p></div></section>
+<section><h2>Los segmentos de acción</h2><div class="prose"><p>De las muchas formas posibles de partir a cien mil clientes, Fibra Ejemplo se queda con cinco: las que corresponden a un lugar donde pierde dinero (el capítulo 1 los llamó «fugas») y a un agente que puede atacarlo.</p></div><figure class="fig fig-esquema" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 780 530" role="img" aria-label="Diez datos de cada cliente, agrupados en cuatro familias (red y zona, dinero, vida con el operador, servicio y trato), se combinan en cinco segmentos de acción: alto riesgo y alto valor, prospectos con cobertura, capacidad insuficiente, órdenes frágiles y cuentas con diferencias de facturación. Cada segmento alimenta a un agente: retención, ventas, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos.">
+<defs><marker id="mdc2-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m">LO QUE SE SABE DE CADA CLIENTE</text><text x="330" y="22" class="t t-xs t-b t-m">SEGMENTO DE ACCIÓN</text><text x="620" y="22" class="t t-xs t-b t-m">AGENTE</text>
+<rect x="20" y="34" width="250" height="76" rx="10" class="caja"/><text x="34" y="56" class="t t-b">Red y zona</text>
+<text x="34" y="76" class="t t-m">Tecnología</text>
+<text x="34" y="96" class="t t-m">Zona, central y OLT</text>
+<rect x="20" y="122" width="250" height="96" rx="10" class="caja"/><text x="34" y="144" class="t t-b">Dinero</text>
+<text x="34" y="164" class="t t-m">ARPU y margen</text>
+<text x="34" y="184" class="t t-m">Mora</text>
+<text x="34" y="204" class="t t-m">Pagos</text>
+<rect x="20" y="230" width="250" height="76" rx="10" class="caja"/><text x="34" y="252" class="t t-b">Vida con el operador</text>
+<text x="34" y="272" class="t t-m">Antigüedad</text>
+<text x="34" y="292" class="t t-m">Contrato y permanencia</text>
+<rect x="20" y="318" width="250" height="96" rx="10" class="caja"/><text x="34" y="340" class="t t-b">Servicio y trato</text>
+<text x="34" y="360" class="t t-m">Incidencias</text>
+<text x="34" y="380" class="t t-m">Satisfacción</text>
+<text x="34" y="400" class="t t-m">Canal preferido</text>
+<line x1="274" y1="250" x2="324" y2="250" class="ln" style="stroke-width:3" marker-end="url(#mdc2-f)"/>
+<rect x="330" y="34" width="262" height="76" rx="10" class="c-red"/><text x="344" y="59" class="t t-b">Alto riesgo y alto valor</text><text x="344" y="81" class="t t-m" style="font-size:12px">churn en el 4 % más alto y</text><text x="344" y="98" class="t t-m" style="font-size:12px">contribución sobre la mediana</text>
+<line x1="594" y1="72" x2="616" y2="72" class="ln" marker-end="url(#mdc2-f)"/>
+<rect x="620" y="34" width="150" height="76" rx="10" class="c-apl"/><text x="695" y="68" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">agente-retencion</text><text x="695" y="90" text-anchor="middle" class="t t-m" style="font-size:12px">capítulo 4</text>
+<rect x="330" y="126" width="262" height="76" rx="10" class="c-red"/><text x="344" y="151" class="t t-b">Prospectos con cobertura</text><text x="344" y="173" class="t t-m" style="font-size:12px">dirección con cobertura y</text><text x="344" y="190" class="t t-m" style="font-size:12px">puerto libre confirmados</text>
+<line x1="594" y1="164" x2="616" y2="164" class="ln" marker-end="url(#mdc2-f)"/>
+<rect x="620" y="126" width="150" height="76" rx="10" class="c-apl"/><text x="695" y="160" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">agente-ventas</text><text x="695" y="182" text-anchor="middle" class="t t-m" style="font-size:12px">capítulo 5</text>
+<rect x="330" y="218" width="262" height="76" rx="10" class="c-red"/><text x="344" y="243" class="t t-b">Capacidad insuficiente</text><text x="344" y="265" class="t t-m" style="font-size:12px">consumo sostenido al tope</text><text x="344" y="282" class="t t-m" style="font-size:12px">o Wi-Fi que no alcanza</text>
+<line x1="594" y1="256" x2="616" y2="256" class="ln" marker-end="url(#mdc2-f)"/>
+<rect x="620" y="218" width="150" height="76" rx="10" class="c-apl"/><text x="695" y="252" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">agente-oferta</text><text x="695" y="274" text-anchor="middle" class="t t-m" style="font-size:12px">capítulo 6</text>
+<rect x="330" y="310" width="262" height="76" rx="10" class="c-red"/><text x="344" y="335" class="t t-b">Órdenes frágiles</text><text x="344" y="357" class="t t-m" style="font-size:12px">pedido con riesgo alto de no</text><text x="344" y="374" class="t t-m" style="font-size:12px">activarse en el plazo (SLA)</text>
+<line x1="594" y1="348" x2="616" y2="348" class="ln" marker-end="url(#mdc2-f)"/>
+<rect x="620" y="310" width="150" height="76" rx="10" class="c-apl"/><text x="695" y="344" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">agente-activaciones</text><text x="695" y="366" text-anchor="middle" class="t t-m" style="font-size:12px">capítulo 7</text>
+<rect x="330" y="402" width="262" height="76" rx="10" class="c-red"/><text x="344" y="427" class="t t-b">Diferencias de facturación</text><text x="344" y="449" class="t t-m" style="font-size:12px">servicio, contrato y factura</text><text x="344" y="466" class="t t-m" style="font-size:12px">que no coinciden</text>
+<line x1="594" y1="440" x2="616" y2="440" class="ln" marker-end="url(#mdc2-f)"/>
+<rect x="620" y="402" width="150" height="76" rx="10" class="c-apl"/><text x="695" y="436" text-anchor="middle" class="t t-mono t-b" style="font-size:12px">agente-ingresos</text><text x="695" y="458" text-anchor="middle" class="t t-m" style="font-size:12px">capítulo 8</text>
+<text x="20" y="506" class="t t-m" style="font-size:12px">Un cliente puede caer en dos segmentos a la vez (Héctor: alto riesgo y una falla reciente):</text><text x="20" y="522" class="t t-m" style="font-size:12px">el segmento decide quién entra al motor; el motor decide qué recibe.</text>
+</svg></div><figcaption><b>De los datos al segmento y al agente.</b> A la izquierda, los diez datos de cada cliente agrupados en cuatro familias: red y zona, dinero, vida con el operador, servicio y trato. En el centro, los cinco segmentos de acción con su regla de entrada, de arriba abajo: alto riesgo y alto valor, prospectos con cobertura, capacidad insuficiente, órdenes frágiles y diferencias de facturación. A la derecha, el agente que atiende cada segmento y el capítulo donde se explica. Al pie, el recordatorio de que un cliente puede caer en dos segmentos: el segmento decide quién entra al motor y el motor decide qué recibe.</figcaption></figure><div class="prose"><ul><li><b>Alto riesgo y alto valor.</b> Clientes con una probabilidad alta de darse de baja y una contribución mensual por encima de la mediana. Es el segmento del guardián de la retención. En el experimento del capítulo 13 son 2.000 clientes de los 100.000 (el 2 %): por ejemplo, los que tienen el puntaje de <b>churn</b> (<i>churn</i>, la baja del cliente) en el 4 % más alto y, a la vez, una contribución sobre la mediana; si los dos datos fueran independientes, el 4 % por la mitad daría el 2 %, unos 2.000.</li><li><b>Prospectos con cobertura.</b> Personas que consultaron, abandonaron un carrito o llamaron, y cuya dirección tiene cobertura y un puerto libre confirmados. Es el segmento del cerrador de ventas. Los prospectos <i>sin</i> cobertura, como Clara Vargas en Los Robles, no entran aquí (lo verás en el paso 1).</li><li><b>Capacidad insuficiente.</b> Clientes cuyo consumo está sostenido contra el tope del plan o cuyo Wi-Fi no alcanza para su casa. Es el segmento de la siguiente mejor oferta.</li><li><b>Órdenes frágiles.</b> Pedidos vendidos que, por su historia, tienen riesgo alto de no activarse a tiempo: un <b>SLA</b> (<i>Service Level Agreement</i>, acuerdo de nivel de servicio) a punto de vencer, un técnico ausente, un inventario dudoso. Es el segmento de la recuperación de activaciones.</li><li><b>Cuentas con diferencias de facturación.</b> Servicios activos que no coinciden con el contrato o con la factura, en cualquier sentido. Es el segmento del aseguramiento de ingresos.</li></ul><p>Dos cosas conviene fijar. La primera: <b>un cliente puede estar en dos segmentos a la vez.</b> Héctor, después de la falla, está en «alto riesgo y alto valor» y además tiene un caso abierto de servicio. Qué agente va primero lo decide el motor y lo coordinan los agentes entre sí (capítulo 11). La segunda: <b>los segmentos son del negocio, no de un modelo.</b> Los puede cambiar Victoria Solís, la analista de datos comerciales, con un umbral nuevo, sin reentrenar nada. El modelo de churn (capítulo 12) aporta un dato al segmento, el puntaje; pero la regla de entrada es una decisión comercial que alguien firma.</p></div></section>
+<section><h2>Paso 1: elegibilidad legal, técnica y contractual</h2><div class="prose"><p>El motor tiene <b>seis pasos</b>. Los primeros cuatro son filtros: reglas que solo pueden <i>quitar</i> opciones. El quinto es el único que usa un modelo y solo <i>ordena</i> lo que quedó. El sexto ejecuta y deja constancia.</p></div><figure class="fig fig-flujo" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 780 706" role="img" aria-label="Los seis pasos del motor de decisión comercial en orden: 1 elegibilidad, 2 necesidad, 3 tope y margen, 4 contacto y permiso, 5 efecto esperado y 6 ejecutar y registrar. Los pasos 1 a 4 son reglas que solo quitan opciones, el 5 es un modelo que ordena lo que quedó y el 6 deja el registro de la decisión. Entra un evento, un cliente y las acciones candidatas; sale una acción, su canal y el registro de por qué.">
+<defs><marker id="mdc1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker></defs>
+<rect x="20" y="8" width="740" height="48" rx="10" class="caja"/><text x="390" y="38" text-anchor="middle" class="t t-b">Entra un evento (llamada, señal, campaña), el cliente y las acciones candidatas</text>
+<line x1="390" y1="56" x2="390" y2="76" class="ln" marker-end="url(#mdc1-f)"/>
+<rect x="20" y="78" width="740" height="72" rx="10" class="c-red"/>
+<circle cx="54" cy="114" r="18" class="caja"/><text x="54" y="120" text-anchor="middle" class="t t-b">1</text>
+<text x="86" y="108" class="t t-b">Elegibilidad</text><text x="86" y="130" class="t t-m">¿Se le puede ofrecer? (ley, red, contrato)</text>
+<text x="744" y="100" text-anchor="end" class="t t-xs t-b k-red">REGLA</text>
+<text x="470" y="120" class="t" style="font-size:12px">CRM: supresión y contrato</text><text x="470" y="138" class="t t-m" style="font-size:12px">BSS: mora · OSS: cobertura</text>
+<line x1="390" y1="150" x2="390" y2="168" class="ln" marker-end="url(#mdc1-f)"/>
+<rect x="20" y="170" width="740" height="72" rx="10" class="c-red"/>
+<circle cx="54" cy="206" r="18" class="caja"/><text x="54" y="212" text-anchor="middle" class="t t-b">2</text>
+<text x="86" y="200" class="t t-b">Necesidad</text><text x="86" y="222" class="t t-m">¿Qué necesita de verdad? Primero el servicio</text>
+<text x="744" y="192" text-anchor="end" class="t t-xs t-b k-red">REGLA</text>
+<text x="470" y="212" class="t" style="font-size:12px">Casos y tickets (CRM), fallas (NMS)</text><text x="470" y="230" class="t t-m" style="font-size:12px">Calidad del Wi-Fi y de la ONT</text>
+<line x1="390" y1="242" x2="390" y2="260" class="ln" marker-end="url(#mdc1-f)"/>
+<rect x="20" y="262" width="740" height="72" rx="10" class="c-red"/>
+<circle cx="54" cy="298" r="18" class="caja"/><text x="54" y="304" text-anchor="middle" class="t t-b">3</text>
+<text x="86" y="292" class="t t-b">Tope y margen</text><text x="86" y="314" class="t t-m">¿Cuánto se puede dar sin perder margen?</text>
+<text x="744" y="284" text-anchor="end" class="t t-xs t-b k-red">REGLA</text>
+<text x="470" y="304" class="t" style="font-size:12px">Catálogo y descuentos vigentes (BSS)</text><text x="470" y="322" class="t t-m" style="font-size:12px">Margen de contribución del plan</text>
+<line x1="390" y1="334" x2="390" y2="352" class="ln" marker-end="url(#mdc1-f)"/>
+<rect x="20" y="354" width="740" height="72" rx="10" class="c-red"/>
+<circle cx="54" cy="390" r="18" class="caja"/><text x="54" y="396" text-anchor="middle" class="t t-b">4</text>
+<text x="86" y="384" class="t t-b">Contacto y permiso</text><text x="86" y="406" class="t t-m">¿Se le puede escribir, por dónde y cuándo?</text>
+<text x="744" y="376" text-anchor="end" class="t t-xs t-b k-red">REGLA</text>
+<text x="470" y="396" class="t" style="font-size:12px">Consentimiento por canal (CRM)</text><text x="470" y="414" class="t t-m" style="font-size:12px">Mensajes de los últimos 30 días</text>
+<line x1="390" y1="426" x2="390" y2="444" class="ln" marker-end="url(#mdc1-f)"/>
+<rect x="20" y="446" width="740" height="72" rx="10" class="c-apl"/>
+<circle cx="54" cy="482" r="18" class="caja"/><text x="54" y="488" text-anchor="middle" class="t t-b">5</text>
+<text x="86" y="476" class="t t-b">Efecto esperado</text><text x="86" y="498" class="t t-m">¿Qué acción mueve más al cliente?</text>
+<text x="744" y="468" text-anchor="end" class="t t-xs t-b k-apl">MODELO</text>
+<text x="470" y="488" class="t" style="font-size:12px">Modelo de efecto o uplift (cap. 12)</text><text x="470" y="506" class="t t-m" style="font-size:12px">Solo ordena: no agrega opciones</text>
+<line x1="390" y1="518" x2="390" y2="536" class="ln" marker-end="url(#mdc1-f)"/>
+<rect x="20" y="538" width="740" height="72" rx="10" class="c-enl"/>
+<circle cx="54" cy="574" r="18" class="caja"/><text x="54" y="580" text-anchor="middle" class="t t-b">6</text>
+<text x="86" y="568" class="t t-b">Ejecutar y registrar</text><text x="86" y="590" class="t t-m">¿Qué se hizo, por qué y con qué recibo?</text>
+<text x="744" y="560" text-anchor="end" class="t t-xs t-b k-enl">REGISTRO</text>
+<text x="470" y="580" class="t" style="font-size:12px">Puerta de herramientas (cap. 10)</text><text x="470" y="598" class="t t-m" style="font-size:12px">Registro de decisión con su traza</text>
+<line x1="390" y1="614" x2="390" y2="632" class="ln" marker-end="url(#mdc1-f)"/>
+<rect x="20" y="634" width="740" height="60" rx="10" class="caja"/><text x="390" y="660" text-anchor="middle" class="t t-b">Sale una acción (o ninguna), su canal y el registro de por qué</text><text x="390" y="682" text-anchor="middle" class="t t-m" style="font-size:12px">Los pasos 1 a 4 solo pueden quitar opciones; el 5 solo ordena lo que quedó</text>
+</svg></div><figcaption><b>Los seis pasos del motor.</b> Entra un evento (una llamada, una señal de un sistema o una campaña), el cliente y las acciones candidatas. Pasa por seis filas en orden. Los pasos 1 a 4 (azul) son reglas que consultan sistemas de registro: elegibilidad, necesidad, tope y margen, contacto y permiso. El paso 5 (rosado) es el modelo de efecto, que ordena sin agregar opciones. El paso 6 (verde) ejecuta por la puerta de herramientas y deja el registro de la decisión. A la derecha de cada fila, de dónde salen los datos de ese paso. Sale una acción (o ninguna), su canal y la traza de por qué.</figcaption></figure><div class="prose"><p>El orden no es casual. Va de lo más estricto (lo que no se discute) a lo más fino (lo que más valor agrega), y nunca al revés: si el modelo eligiera primero, habría que volver a revisar su elección contra todas las reglas, y la tentación de «hacer una excepción porque puntúa muy bien» sería permanente.</p><p>El <b>paso 1</b> pregunta: <i>¿se le puede ofrecer esto a este cliente?</i> La respuesta depende de tres tipos de límites.</p><ul><li><b>Legales.</b> El cliente pidió la supresión de sus datos (el «derecho al olvido»), está en una lista de «no contactar» o la oferta no cumple una norma local del regulador. Los fija Legal, no el equipo comercial. Julio Rivero, excliente de la casa 190, pidió el lunes 7 de diciembre de 2026 que borraran sus datos; desde ese día el motor no puede proponerle nada, ni siquiera lo que la campaña de recuperación todavía tiene en su lista.</li><li><b>Técnicos.</b> Hay cobertura confirmada, el puerto tiene lugar, el equipo del cliente soporta lo que se le va a ofrecer. Clara Vargas vive en Los Robles, un barrio que Fibra Ejemplo todavía no construyó: aunque quiera Hogar 500, la venta no existe. Lo que sí existe es la lista de espera (la «demanda sin cobertura» del curso de CRM). El motor no inventa cobertura: ese dato lo da el OSS, y el curso de OSS explica cómo.</li><li><b>Contractuales.</b> El cliente tiene mora, una permanencia vigente, una promoción que no se puede mezclar con otra, o ya tiene el producto. Marcos Ibáñez tiene vencida la factura de octubre: se le puede mandar un recordatorio de pago, no una oferta de más servicios, porque primero se regulariza lo que debe (la cobranza es del curso de BSS).</li></ul><p>Todo lo que responde este paso viene de un sistema de registro y se decide con reglas: un dato, una respuesta, sin probabilidades. Que el modelo de lenguaje «piense» que a Marcos le conviene la oferta no cambia que tiene mora. Y cada descarte se guarda con su motivo, porque más adelante alguien preguntará por qué no se le ofreció algo a un cliente que lo habría aceptado.</p></div></section>
+<section><h2>Paso 2: primero la necesidad y el problema de servicio</h2><div class="prose"><p>El paso 2 pregunta: <i>¿qué necesita este cliente de verdad?</i> Es el paso que habría evitado el SMS de la TV a Héctor. Su regla es simple: <b>si hay un problema de servicio, lo que lo resuelve va antes que cualquier venta, y la venta se pospone.</b> Una oferta comercial a un cliente enojado por una falla es lo peor que se le puede mandar: confirma que a la empresa le importa más venderle que arreglarle el Internet.</p><p>Para saber qué necesita, se mira la evidencia que ya existe: casos abiertos y recientes (CRM), fallas de la red en su manzana (NMS), calidad del Wi-Fi y de la <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica, el equipo que está en la casa) que mide el <b>ACS</b> (<i>Auto Configuration Server</i>, servidor de autoconfiguración), consumo, facturas y pagos. De ahí sale una <b>causa</b> por cliente. Las que usa el curso son siete, y cada una admite unas pocas acciones y descarta las demás:</p><div class="tbl"><table><thead><tr><th>Causa</th><th>Acciones que atienden la causa</th><th>Lo que se descarta</th></tr></thead><tbody><tr><td>Falla abierta</td><td>Visita técnica, crédito por la interrupción</td><td>Subir de plan, malla, descuento, venta</td></tr><tr><td>Falla ya reparada</td><td>Crédito por la interrupción</td><td>Visita (ya no hace falta), descuento, ofertas</td></tr><tr><td>Wi-Fi que no alcanza, sin confirmar</td><td>Visita para medirlo</td><td>Subir de plan (no lo arregla), ofertas</td></tr><tr><td>Wi-Fi insuficiente, confirmado</td><td>Wi-Fi en malla</td><td>Subir de plan, descuento</td></tr><tr><td>Consumo al tope del plan</td><td>Subir de plan</td><td>Malla, descuento</td></tr><tr><td>Precio (oferta de la competencia)</td><td>Descuento dentro del tope</td><td>Visita, ofertas de más gasto</td></tr><tr><td>Mora</td><td>Recordatorio de pago</td><td>Todo lo comercial</td></tr></tbody></table></div><p>Para Héctor la causa es «falla ya reparada»: el servicio volvió el lunes y los datos de su ONT son normales desde entonces. Lo que le debe el operador no es una oferta de TV ni un descuento, sino una disculpa con un crédito proporcional al tiempo que estuvo sin servicio (la cuenta la hace el BSS, no el agente). El descuento de retención que podría pedir tampoco entra: su problema nunca fue el precio. Y mientras dure el periodo de silencio no se le ofrece nada comercial. Si semanas después, ya pasado ese periodo, su consumo llega al tope de Hogar 200, la causa será otra («capacidad») y subir a 500 sí podrá proponerse (capítulo 2).</p></div><figure class="fig fig-comparacion" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 680 470" role="img" aria-label="Ocho acciones candidatas para Héctor Salinas pasan por los seis pasos del motor. Siete se descartan: la venta nueva, la lista de espera y el recordatorio de pago en el paso 1 porque no le corresponden; la visita técnica, el descuento, subir de plan y la malla en el paso 2 porque la falla ya se reparó y su problema no es el precio ni la velocidad. Solo sobrevive el crédito por interrupción, con un efecto esperado de unos 22 dólares.">
+<text x="20" y="40" class="t t-xs t-b t-m">ACCIÓN CANDIDATA</text>
+<text x="270" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">1</text><text x="270" y="48" text-anchor="middle" class="t t-m" style="font-size:12px">Elegible</text>
+<text x="336" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">2</text><text x="336" y="48" text-anchor="middle" class="t t-m" style="font-size:12px">Necesidad</text>
+<text x="402" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">3</text><text x="402" y="48" text-anchor="middle" class="t t-m" style="font-size:12px">Tope</text>
+<text x="468" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">4</text><text x="468" y="48" text-anchor="middle" class="t t-m" style="font-size:12px">Contacto</text>
+<text x="534" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">5</text><text x="534" y="48" text-anchor="middle" class="t t-m" style="font-size:12px">Efecto</text>
+<text x="600" y="30" text-anchor="middle" class="t t-b" style="font-size:12px">6</text><text x="600" y="48" text-anchor="middle" class="t t-m" style="font-size:12px">Registro</text>
+<text x="20" y="82" class="t ">Visita técnica</text>
+<rect x="240" y="60" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="270" y="82" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<rect x="306" y="60" width="60" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="336" y="83" text-anchor="middle" class="t t-b" style="fill:var(--warm);font-size:15px">✗</text><text x="374" y="82" class="t t-m" style="font-size:12px">la falla ya se reparó</text>
+<rect x="12" y="98" width="656" height="42" rx="8" class="c-enl" style="fill-opacity:.45"/>
+<text x="20" y="124" class="t t-b">Crédito por interrupción</text>
+<rect x="240" y="102" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="270" y="124" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<rect x="306" y="102" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="336" y="124" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<rect x="372" y="102" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="402" y="124" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<rect x="438" y="102" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="468" y="124" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<rect x="504" y="102" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="534" y="124" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:12px">US$22</text>
+<rect x="570" y="102" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="600" y="124" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<text x="20" y="166" class="t ">Descuento de retención</text>
+<rect x="240" y="144" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="270" y="166" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<rect x="306" y="144" width="60" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="336" y="167" text-anchor="middle" class="t t-b" style="fill:var(--warm);font-size:15px">✗</text><text x="374" y="166" class="t t-m" style="font-size:12px">la causa es el servicio, no el precio</text>
+<text x="20" y="208" class="t ">Subir de 200 a 500</text>
+<rect x="240" y="186" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="270" y="208" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<rect x="306" y="186" width="60" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="336" y="209" text-anchor="middle" class="t t-b" style="fill:var(--warm);font-size:15px">✗</text><text x="374" y="208" class="t t-m" style="font-size:12px">no resuelve una falla</text>
+<text x="20" y="250" class="t ">Wi-Fi en malla</text>
+<rect x="240" y="228" width="60" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/><text x="270" y="250" text-anchor="middle" class="t t-b" style="fill:var(--good);font-size:15px">✓</text>
+<rect x="306" y="228" width="60" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="336" y="251" text-anchor="middle" class="t t-b" style="fill:var(--warm);font-size:15px">✗</text><text x="374" y="250" class="t t-m" style="font-size:12px">no resuelve una falla de la red</text>
+<text x="20" y="292" class="t ">Cerrar una venta nueva</text>
+<rect x="240" y="270" width="60" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="270" y="293" text-anchor="middle" class="t t-b" style="fill:var(--warm);font-size:15px">✗</text><text x="308" y="292" class="t t-m" style="font-size:12px">ya es cliente</text>
+<text x="20" y="334" class="t ">Lista de espera</text>
+<rect x="240" y="312" width="60" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="270" y="335" text-anchor="middle" class="t t-b" style="fill:var(--warm);font-size:15px">✗</text><text x="308" y="334" class="t t-m" style="font-size:12px">ya tiene cobertura</text>
+<text x="20" y="376" class="t ">Recordatorio de pago</text>
+<rect x="240" y="354" width="60" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/><text x="270" y="377" text-anchor="middle" class="t t-b" style="fill:var(--warm);font-size:15px">✗</text><text x="308" y="376" class="t t-m" style="font-size:12px">no tiene deuda vencida</text>
+<rect x="12" y="410" width="656" height="48" rx="10" class="caja"/><text x="340" y="432" text-anchor="middle" class="t t-b">Para Héctor: crédito por interrupción, avisado por SMS (tiene permiso)</text><text x="340" y="450" text-anchor="middle" class="t t-m" style="font-size:12px">Sin descuento, sin venta y con la traza de los siete descartes</text></svg></div><figcaption><b>Héctor Salinas atraviesa los seis pasos.</b> Ocho acciones candidatas, una por fila, y los seis pasos como columnas. Una casilla verde con una marca quiere decir que la acción sobrevive al paso; una roja con una cruz, que se descarta ahí, con el motivo escrito a la derecha. La venta nueva, la lista de espera y el recordatorio de pago caen en el paso 1 porque no le corresponden (ya es cliente, ya tiene cobertura y no debe nada). La visita, el descuento, la malla y subir de plan caen en el paso 2 porque la falla ya se reparó y su problema no es el precio ni la velocidad. Solo el crédito por interrupción llega al paso 5, donde el modelo le calcula unos US$22, y al 6. Abajo, el resultado.</figcaption></figure><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta la casa) de la región incluyó en su campaña de «sube de velocidad» a todos los clientes con consumo alto, sin mirar si tenían problemas de Wi-Fi. Muchos de los que subieron de plan seguían con la misma señal débil en el dormitorio, ahora con una factura mayor. En los meses siguientes aumentaron las reversas (clientes que vuelven al plan anterior) y los reclamos por «venta engañosa». El operador agregó un paso antes de la oferta: mirar la calidad del Wi-Fi y las fallas del último mes. Los clientes con problema recibieron una visita en lugar de una oferta. La campaña vendió menos al principio, pero las reversas bajaron y los reclamos bajaron mucho.</p></div></section>
+<section><h2>Paso 3: el tope de descuento y el margen incremental</h2><div class="prose"><p>El paso 3 pregunta: <i>¿cuánto se puede dar sin perder lo que se quiere proteger?</i> Es el paso del dinero. Dos cuentas lo sostienen.</p><p>La primera es la <b>contribución</b> (<i>contribution margin</i>, lo que queda del ingreso después de los costos variables) de cada cliente. Con el margen de Fibra Ejemplo, 45 %, cada plan deja esto al mes:</p><div class="tbl"><table><thead><tr><th>Plan</th><th>Precio</th><th>Contribución al mes</th><th>Descuento de retención del 20 %</th><th>Lo que queda</th><th>Costo en 6 meses</th></tr></thead><tbody><tr><td>Hogar 200</td><td>US$30</td><td>US$13,50</td><td>US$6,00</td><td>US$7,50</td><td>US$36</td></tr><tr><td>Hogar 500</td><td>US$45</td><td>US$20,25</td><td>US$9,00</td><td>US$11,25</td><td>US$54</td></tr><tr><td>Hogar 1000</td><td>US$65</td><td>US$29,25</td><td>US$13,00</td><td>US$16,25</td><td>US$78</td></tr></tbody></table></div><p>El descuento del 20 % por seis meses es el de la política. Se ve que se come casi la mitad de lo que el cliente deja (el 44 %) y que su costo total es una cifra concreta por cliente que lo acepta, no un porcentaje abstracto.</p></div><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 720 400" role="img" aria-label="Para cada plan, tres barras en dólares por mes: la contribución con margen del 45 %, el costo del descuento de retención del 20 % y lo que queda. Hogar 200: 13,50, 6,00 y 7,50. Hogar 500: 20,25, 9,00 y 11,25. Hogar 1000: 29,25, 13,00 y 16,25. El descuento nunca deja la contribución en cero, pero se come casi la mitad de ella.">
+<text x="20" y="28" class="t t-b">Hogar 200 · US$30</text>
+<text x="160" y="54" text-anchor="end" class="t t-m" style="font-size:12px">Contribución</text>
+<rect x="170" y="38" width="135.0" height="22" rx="4" class="c-enl"/>
+<text x="311.0" y="54" class="t t-b" style="font-size:12px">US$13,50</text>
+<text x="160" y="82" text-anchor="end" class="t t-m" style="font-size:12px">Descuento 20 %</text>
+<rect x="170" y="66" width="60.0" height="22" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="236.0" y="82" class="t t-b" style="font-size:12px">US$6,00</text>
+<text x="160" y="110" text-anchor="end" class="t t-m" style="font-size:12px">Lo que queda</text>
+<rect x="170" y="94" width="75.0" height="22" rx="4" class="c-red"/>
+<text x="251.0" y="110" class="t t-b" style="font-size:12px">US$7,50</text>
+<text x="20" y="140" class="t t-b">Hogar 500 · US$45</text>
+<text x="160" y="166" text-anchor="end" class="t t-m" style="font-size:12px">Contribución</text>
+<rect x="170" y="150" width="202.5" height="22" rx="4" class="c-enl"/>
+<text x="378.5" y="166" class="t t-b" style="font-size:12px">US$20,25</text>
+<text x="160" y="194" text-anchor="end" class="t t-m" style="font-size:12px">Descuento 20 %</text>
+<rect x="170" y="178" width="90.0" height="22" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="266.0" y="194" class="t t-b" style="font-size:12px">US$9,00</text>
+<text x="160" y="222" text-anchor="end" class="t t-m" style="font-size:12px">Lo que queda</text>
+<rect x="170" y="206" width="112.5" height="22" rx="4" class="c-red"/>
+<text x="288.5" y="222" class="t t-b" style="font-size:12px">US$11,25</text>
+<text x="20" y="252" class="t t-b">Hogar 1000 · US$65</text>
+<text x="160" y="278" text-anchor="end" class="t t-m" style="font-size:12px">Contribución</text>
+<rect x="170" y="262" width="292.5" height="22" rx="4" class="c-enl"/>
+<text x="468.5" y="278" class="t t-b" style="font-size:12px">US$29,25</text>
+<text x="160" y="306" text-anchor="end" class="t t-m" style="font-size:12px">Descuento 20 %</text>
+<rect x="170" y="290" width="130.0" height="22" rx="4" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="306.0" y="306" class="t t-b" style="font-size:12px">US$13,00</text>
+<text x="160" y="334" text-anchor="end" class="t t-m" style="font-size:12px">Lo que queda</text>
+<rect x="170" y="318" width="162.5" height="22" rx="4" class="c-red"/>
+<text x="338.5" y="334" class="t t-b" style="font-size:12px">US$16,25</text>
+<text x="20" y="364" class="t t-m" style="font-size:12px">Dólares por mes. Margen de contribución de Fibra Ejemplo: 45 %. En seis meses el descuento cuesta</text><text x="20" y="382" class="t t-m" style="font-size:12px">US$36, US$54 y US$78 por cliente que lo acepta: ese costo es el que el tope y el uplift tienen que justificar.</text>
+</svg></div><figcaption><b>Lo que cuesta el descuento de retención.</b> Para cada plan, tres barras en dólares por mes: la contribución con margen del 45 %, el costo del descuento del 20 % y lo que queda. Hogar 200: 13,50, 6,00 y 7,50. Hogar 500: 20,25, 9,00 y 11,25. Hogar 1000: 29,25, 13,00 y 16,25. El descuento nunca deja al cliente en cero, pero consume casi la mitad de la contribución.</figcaption></figure><div class="prose"><p>La segunda cuenta es el <b>margen incremental</b> (<i>incremental margin</i>): lo que gana el operador <i>por haber hecho la oferta</i>, no lo que gana en total. En la fórmula del programa es la contribución atribuible adicional, menos los descuentos, menos los costos variables adicionales, menos el costo comercial y de IA adicional. Aquí está la parte engañosa: el descuento lo reciben <i>todos</i> los que lo aceptan, pero la contribución solo se protege en los que, sin la oferta, se habrían ido. Los demás se llevaron el descuento sin que hiciera falta.</p><p>Con los números del programa: si de cada 100 clientes a los que se les ofrece el descuento se salvan 3 (el efecto, o <b>uplift</b>, que estimó el piloto del capítulo 13: 3,0 puntos, todavía sin demostrar, la diferencia entre lo que pasa con la oferta y sin ella) y se quedan seis meses más, la contribución protegida es 3 × US$45 × 45 % × 6 = US$364,50. Si lo aceptan 40 de los 100, el descuento cuesta 40 × US$9 × 6 = US$2.160. El resultado es una pérdida de casi US$1.800 por cada 100 ofertas. Para que no pierda dinero hay tres salidas: que lo acepten pocos (con 3 salvados, no más de unos 7 de cada 100), que se salven muchos más, o que el cliente se quede mucho más tiempo (con 40 aceptantes, unos 36 meses). Esa es la razón por la que el descuento va al final de la lista de herramientas, y por la que el motor no lo reparte a todos.</p><p>El paso 3 revisa por eso tres <b>topes</b> (<i>caps</i>), en orden:</p><ol class="steps"><li><span><b>El tope por cliente</b>, que fija la política comercial: 20 % por seis meses, no más.</span></li><li><span><b>El piso de margen</b>: después de todos los descuentos que el cliente ya tiene, la contribución no puede llegar a cero. Un cliente que llegó por la promoción web de diciembre, con 25 % de descuento por tres meses, ya tiene 25 % consumido; sumarle el 20 % de retención daría 45 %, que es exactamente el margen: la contribución sería cero. El motor lo descarta. Los descuentos no se apilan.</span></li><li><span><b>El tope del programa</b>: un presupuesto mensual de descuentos, para que la suma de muchas decisiones razonables no se vuelva una pérdida.</span></li></ol><p>El tope no reemplaza la prueba del efecto: dice hasta dónde <i>se puede</i> dar, no si <i>conviene</i> darlo. Eso lo mide el experimento (capítulo 13). El laboratorio deja mover las piezas.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tope de descuento</h3></div><p class="hint">Elige un plan y mueve el descuento, los meses que dura, cuántos clientes se salvan, cuántos lo aceptan y cuánto se queda el que se salva. La recta muestra el margen por cada 100 ofertas; el punto verde es el equilibrio y la línea naranja, el tope de la política. Busca cuántos de los que lo aceptan tienen que salvarse para que el descuento del 20 % valga la pena.</p><style>
+[id="03-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="03-lab-2"] svg .eje{stroke:var(--line);stroke-width:1}
+[id="03-lab-2"] svg .cero{stroke:var(--muted);stroke-width:1.5}
+[id="03-lab-2"] svg .tx{fill:var(--muted);font-size:12px}
+[id="03-lab-2"] svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="03-lab-2"] svg .curva{stroke:var(--accent);stroke-width:3;fill:none}
+[id="03-lab-2"] svg .tope{stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4}
+[id="03-lab-2"] svg .tpt{fill:var(--warm);font-size:12px;font-weight:600}
+[id="03-lab-2"] svg .pos{fill:var(--good-soft)}
+[id="03-lab-2"] svg .neg{fill:var(--warm-soft)}
+[id="03-lab-2"] svg .eq{fill:var(--good)}
+[id="03-lab-2"] svg .ahora.ok{fill:var(--good);stroke:var(--card);stroke-width:2}
+[id="03-lab-2"] svg .ahora.mal{fill:var(--warm);stroke:var(--card);stroke-width:2}
+[id="03-lab-2"] svg .bben{fill:var(--good)}
+[id="03-lab-2"] svg .bcos{fill:var(--warm)}
+</style>
+<div class="opciones">
+  <label>Plan del cliente
+    <select id="mdb-plan" aria-label="Plan del cliente">
+      <option value="30">Hogar 200 · US$30 al mes</option>
+      <option value="45" selected>Hogar 500 · US$45 al mes</option>
+      <option value="65">Hogar 1000 · US$65 al mes</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Descuento <output id="mdb-dv">20 %</output><input type="range" id="mdb-d" min="0" max="40" step="1" value="20" aria-label="Descuento de retención en porcentaje"></label>
+  <label class="ctl">Meses con descuento <output id="mdb-mv">6</output><input type="range" id="mdb-m" min="1" max="12" step="1" value="6" aria-label="Meses con descuento"></label>
+  <label class="ctl">Permanencia esperada <output id="mdb-tv">6 meses</output><input type="range" id="mdb-t" min="1" max="24" step="1" value="6" aria-label="Meses que se queda el cliente que se salva"></label>
+  <label class="ctl">Se salvan (uplift) <output id="mdb-sv">3 de cada 100</output><input type="range" id="mdb-s" min="0.5" max="30" step="0.5" value="3" aria-label="Clientes que se salvan por la oferta, de cada 100 ofertas"></label>
+  <label class="ctl">Aceptan el descuento <output id="mdb-av">40 de cada 100</output><input type="range" id="mdb-a" min="5" max="100" step="5" value="40" aria-label="Clientes que aceptan el descuento, de cada 100 ofertas"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="mdb-svg" viewBox="0 0 600 270" role="img" aria-label="Margen incremental por cada 100 ofertas según el descuento: una recta que baja; cruza cero en el descuento de equilibrio; una línea marca el tope de política del 20 % y un punto marca el descuento elegido"></svg></div>
+<div class="readout texto" id="mdb-out" aria-live="polite"></div>
+<p class="hint">Cuentas por cada 100 clientes a los que se les ofrece el descuento. Los que se salvan están entre los que aceptan: aceptan 40 y se salvan 3 quiere decir que 37 se habrían quedado igual y se llevaron el descuento sin necesitarlo.</p></div></section>
+<section><h2>Paso 4: la política de contacto y el consentimiento</h2><div class="prose"><p>El paso 4 pregunta: <i>¿se le puede escribir, por dónde y cuándo?</i> Una oferta correcta mandada de la manera equivocada sigue siendo un error. Por eso el motor mira, además del contenido, dos cosas.</p><p>El <b>consentimiento</b> (<i>consent</i>) es el permiso que la persona dio, y tiene dos ejes: el <b>canal</b> (WhatsApp, SMS, correo, llamada) y el <b>propósito</b> (marketing, servicio). Un permiso de correo no dice nada sobre WhatsApp; un permiso para recibir avisos del servicio no es permiso para vender. Un permiso «pendiente» (por ejemplo, un correo sin confirmar) no es un permiso, y la ausencia de registro tampoco. El registro vive en el CRM, y el curso de CRM explica cómo se guarda y cómo se retira; el motor solo lo <i>consulta</i>: o hay una fila vigente para ese canal y ese propósito, o no se escribe.</p><p>La <b>política de contacto</b> (<i>contact policy</i>) es el conjunto de reglas de la empresa sobre cuánto, cuándo y cómo hablarle a un cliente. Ejemplos típicos, que la jefa de marketing y Legal fijan juntas:</p><ul><li>un máximo de mensajes comerciales por cliente en 30 días (en este curso, dos);</li><li>horas en que no se llama ni se escribe;</li><li>un periodo de silencio después de una queja o de un reclamo formal;</li><li>un solo contacto a la vez: si el guardián de la retención y la siguiente mejor oferta tienen algo que decirle al mismo cliente, habla uno solo y el otro espera (capítulo 11);</li><li>el canal: se usa el preferido solo si hay permiso para ese canal.</li></ul><p>El caso de Rosa Aguirre lo muestra bien. Rosa, la clienta que se fue en agosto de 2026, prefiere que la llamen, pero en su historial no hay ningún permiso de llamada: solo correo, WhatsApp y SMS. La preferencia no es un permiso. El motor elige WhatsApp, el primer canal con permiso vigente. Y la llamada entrante cambia las cosas: cuando es el propio cliente quien llama, la oferta es parte de esa conversación y no necesita un permiso de marketing aparte (la regla exacta la fija Legal según la norma local); pero si se quiere escribirle después por WhatsApp, ahí sí hace falta.</p><p>Sofía, la clienta del Wi-Fi que no alcanza, muestra el caso contrario. Los datos de su equipo confirman que necesita una malla, pero Sofía no llamó y no hay ningún permiso de marketing registrado. El motor no ofrece la malla. Tampoco pierde la necesidad: la registra, y la próxima vez que Sofía llame por un tema de servicio, el agente puede mencionarla en esa conversación. Una venta aplazada es mejor que una venta que le cuesta a la empresa una queja ante el regulador.</p></div></section>
+<section><h2>Pasos 5 y 6: elegir por su efecto esperado y ejecutar con trazabilidad</h2><div class="prose"><p>Si después de cuatro filtros quedaron varias acciones, el <b>paso 5</b> elige una. Aquí, por primera vez, interviene un modelo: no uno que prediga <i>quién se va</i>, sino uno que estime <i>cuánto cambia la decisión del cliente por haber hecho esta acción</i>. Ese cambio es el efecto esperado, o <i>uplift</i>. El capítulo 12 explica cómo se entrena; aquí basta saber que entrega, para cada acción permitida, un número de puntos de efecto por cada 100 clientes tratados. El motor lo convierte en dinero:</p><blockquote><p>margen esperado por cliente = efecto × valor si funciona − costo de hacerlo</p></blockquote><p>Con esa cuenta, a Rosa, en julio, le quedaron dos acciones permitidas, una por cada causa en juego. El Wi-Fi que baja, sin confirmar, es la causa con evidencia; el precio es solo una hipótesis: Rosa lleva en Hogar 200 desde febrero, sin cambiar de plan, y el modelo de riesgo la marca como sensible al precio (en el capítulo 4, el guardián cuenta únicamente la evidencia del Wi-Fi). Las dos acciones: una visita técnica para medir su Wi-Fi (efecto de 40 puntos, valor de seis meses de contribución, US$81, y costo de la visita US$25: margen esperado de US$7,40) y el descuento de retención (efecto de 30 puntos y se le da al 60 % que lo acepta: margen esperado de US$2,70). Gana la visita. Es la idea central del capítulo 4: retener es resolver la causa, y el descuento es la última herramienta. Los efectos y los costos de este laboratorio son de ejemplo; en el programa real los entrega el experimento.</p><p>Un detalle importante: el modelo puede decir que <i>ninguna</i> acción vale la pena. Si el margen esperado de todas es cero o negativo, el motor no manda nada. «Ninguna acción» es una respuesta válida y a menudo la más barata. Y si el modelo no tiene datos o falla, el motor no se detiene: aplica el orden de la política (el servicio antes que la venta, la venta antes que el descuento).</p><p>El <b>paso 6</b> ejecuta. El motor no toca el CRM, el BSS ni el OSS directamente: llama a una herramienta por una puerta que valida la llamada, deja un recibo y no repite efectos (el capítulo 10 la desarrolla). Cada llamada lleva una <b>clave de idempotencia</b> (<i>idempotency key</i>, una etiqueta que hace que repetir la orden no la duplique), y antes de ejecutar queda guardado el <b>registro de decisión</b>: quién, qué, por qué, con qué datos y qué se descartó. Es lo que Mónica, la supervisora de Contacto Uno, abre cuando un cliente reclama por un descuento, y lo que Finanzas revisa cuando mide el dinero.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "decision_id": "dec-0042",</span>
+<span class="ln">  "agente": "agente-retencion",</span>
+<span class="ln">  "cliente": "48266",</span>
+<span class="ln">  "evento": "riesgo_alto",</span>
+<span class="ln">  "accion": "visita_tecnica",</span>
+<span class="ln">  "canal": "whatsapp",</span>
+<span class="ln">  "politica": "comercial-1.0",</span>
+<span class="ln">  "descartadas": {</span>
+<span class="ln">    "credito": "paso 2: no atiende la causa",</span>
+<span class="ln">    "malla": "paso 2: no atiende la causa"</span>
+<span class="ln">  },</span>
+<span class="ln">  "estado": "pendiente_confirmacion_cliente",</span>
+<span class="ln">  "idempotency_key": "dec-0042-1"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El estado es «pendiente de confirmación del cliente»: ni el motor ni el agente consideran hecha la oferta hasta que el cliente acepta y el sistema de registro lo confirma.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Motor de decisión paso a paso</h3></div><p class="hint">Elige un cliente de Fibra Ejemplo y avanza paso por paso: mira qué acciones sobreviven a cada filtro, cuál elige el modelo y qué queda en el registro. Después apaga un paso y mira qué habría hecho el motor sin él: a quién le habría escrito de más, a quién le habría dado un descuento que no hacía falta.</p><style>
+[id="03-lab-1"] .mda-chk{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .86rem var(--f-display);color:var(--ink)}
+[id="03-lab-1"] .mda-chk label{display:flex;align-items:center;gap:6px}
+[id="03-lab-1"] .mda-ctx{margin:0;padding:10px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);font:500 .9rem/1.45 var(--f-body);color:var(--ink)}
+[id="03-lab-1"] table.mda-tab{width:100%;border-collapse:separate;border-spacing:3px;font:500 .82rem var(--f-display);background:var(--card);border-radius:8px}
+[id="03-lab-1"] .mda-tab th{font:700 .75rem var(--f-display);color:var(--muted);text-align:center;padding:2px}
+[id="03-lab-1"] .mda-tab th.n,[id="03-lab-1"] .mda-tab td.n{text-align:left;color:var(--ink);min-width:9rem;padding:4px 6px}
+[id="03-lab-1"] .mda-tab td{text-align:center;padding:6px 2px;border-radius:6px;min-width:2.3rem;color:var(--muted);background:var(--paper);font-variant-numeric:tabular-nums}
+[id="03-lab-1"] .mda-tab td.ok{background:var(--good-soft);color:var(--good);font-weight:700}
+[id="03-lab-1"] .mda-tab td.no{background:var(--warm-soft);color:var(--warm);font-weight:700}
+[id="03-lab-1"] .mda-tab td.sk{background:var(--paper);color:var(--muted);border:1px dashed var(--line)}
+[id="03-lab-1"] .mda-tab tr.gana td.n{font-weight:700;color:var(--good)}
+[id="03-lab-1"] .mda-tab tr.gana td.ok{outline:2px solid var(--good)}
+[id="03-lab-1"] .mda-leyenda{font-size:.82rem;color:var(--muted)}
+[id="03-lab-1"] .mda-reg{margin:0;max-height:220px;overflow:auto;padding:10px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);font:500 .74rem/1.45 var(--f-mono);white-space:pre;color:var(--ink)}
+[id="03-lab-1"] .mda-out ul{margin:2px 0 0;padding-left:1.1rem}
+</style>
+<div class="opciones">
+  <label>Cliente o consulta
+    <select id="mda-cli" aria-label="Cliente o consulta">
+      <option value="hector">Héctor Salinas: en riesgo, un día después de la falla</option>
+      <option value="elena">Elena Paredes: consumo alto en Hogar 200, antes de la campaña</option>
+      <option value="sofia">Sofía: el Wi-Fi no alcanza, sin permiso de marketing</option>
+      <option value="marcos">Marcos Ibáñez: suspendido por mora, está en una campaña</option>
+      <option value="clara">Clara Vargas: consulta desde Los Robles, sin red</option>
+      <option value="rosa">Rosa Aguirre, en julio: riesgo alto, Wi-Fi y precio</option>
+      <option value="casa301">Casa 301: pide la baja por precio en plena promoción web</option>
+      <option value="julio">Julio Rivero: excliente que pidió suprimir sus datos</option>
+    </select></label>
+</div>
+<div class="mda-chk" role="group" aria-label="Pasos del motor: apaga uno para ver qué pasaría sin él">
+  <span>Pasos encendidos:</span>
+  <label><input type="checkbox" id="mda-s1" checked> 1 · elegibilidad</label>
+  <label><input type="checkbox" id="mda-s2" checked> 2 · necesidad</label>
+  <label><input type="checkbox" id="mda-s3" checked> 3 · tope y margen</label>
+  <label><input type="checkbox" id="mda-s4" checked> 4 · contacto y permiso</label>
+</div>
+<p class="mda-ctx" id="mda-ctx"></p>
+<div class="btns">
+  <button type="button" id="mda-ant">◀ Paso anterior</button>
+  <button type="button" id="mda-sig" class="primary">Siguiente paso ▶</button>
+  <button type="button" id="mda-todo">Ver los seis pasos</button>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><table class="mda-tab" id="mda-tab" aria-label="Acciones candidatas y paso en que cada una sobrevive o se descarta"></table></div>
+<p class="mda-leyenda">1 Elegible · 2 Necesidad · 3 Tope y margen · 4 Contacto y permiso · 5 Efecto esperado (US$ por cliente) · 6 Ejecutar y registrar. «✓» sobrevive, «✗» se descarta, «salta» el paso está apagado.</p>
+<div class="readout texto mda-out" id="mda-out" aria-live="polite"></div>
+<pre class="mda-reg" id="mda-reg" tabindex="0" aria-label="Registro de la decisión"></pre>
+<p class="hint">Valores de ejemplo del laboratorio: los efectos (uplift) del modelo y los costos no están medidos. En un programa real los entrega el experimento del capítulo 13.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un motor de decisión de seis pasos en Python</h3></div><p>Vas a correr un motor mínimo de Fibra Ejemplo con ocho clientes inventados y a cambiar un dato a la vez para ver qué decide cada paso. Solo usa la biblioteca estándar de Python (versión 3.9 o más reciente). Crea una carpeta y entra en ella:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>New-Item -ItemType Directory -Force $HOME\agentes</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\agentes</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/agentes</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/agentes</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>motor.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Motor de decisión comercial de Fibra Ejemplo: seis pasos, del más estricto al más fino.</span>
+<span class="ln"></span>
+<span class="ln">Los datos son inventados. Cada paso recibe las acciones que sobrevivieron al anterior</span>
+<span class="ln">y devuelve las que quedan, con el motivo de cada descarte.</span>
+<span class="ln">"""</span>
+<span class="ln">import json</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")   # que Windows imprima bien las tildes</span>
+<span class="ln"></span>
+<span class="ln">MARGEN = 0.45          # margen de contribución de Fibra Ejemplo</span>
+<span class="ln">MESES = 6              # meses que se cuentan después de una acción</span>
+<span class="ln">TOPE_DESCUENTO = 0.20  # descuento de retención de la política: 20 % por 6 meses</span>
+<span class="ln"></span>
+<span class="ln"># Qué es cada acción: tipo, costo si se ejecuta (US$) y de qué trata</span>
+<span class="ln">ACCIONES = {</span>
+<span class="ln">    "visita": {"nombre": "Visita técnica", "tipo": "servicio", "costo": 25.0},</span>
+<span class="ln">    "credito": {"nombre": "Crédito por interrupción", "tipo": "servicio", "costo": 2.0},</span>
+<span class="ln">    "descuento": {"nombre": "Descuento de retención (20 % por 6 meses)", "tipo": "comercial"},</span>
+<span class="ln">    "subir500": {"nombre": "Subir de 200 a 500 Mbps", "tipo": "comercial", "costo": 0.0},</span>
+<span class="ln">    "malla": {"nombre": "Wi-Fi en malla (+US$8)", "tipo": "comercial", "costo": 0.0},</span>
+<span class="ln">    "venta": {"nombre": "Cerrar la venta de Hogar 500", "tipo": "comercial", "costo": 0.0},</span>
+<span class="ln">    "espera": {"nombre": "Lista de espera con aviso", "tipo": "servicio", "costo": 0.5},</span>
+<span class="ln">    "pago": {"nombre": "Recordatorio de pago", "tipo": "servicio", "costo": 0.1},</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"># Lo que dice el modelo de efecto (uplift): puntos de efecto por cada 100 clientes tratados</span>
+<span class="ln">MODELO = {</span>
+<span class="ln">    "hector": {"credito": 30, "visita": 5, "descuento": 10, "subir500": 2, "malla": 3},</span>
+<span class="ln">    "elena": {"subir500": 18, "malla": 6, "descuento": 0},</span>
+<span class="ln">    "sofia": {"malla": 22, "visita": 20},</span>
+<span class="ln">    "marcos": {"pago": 40, "descuento": 0},</span>
+<span class="ln">    "clara": {"espera": 10, "venta": 0},</span>
+<span class="ln">    "rosa": {"visita": 40, "descuento": 30, "malla": 20},</span>
+<span class="ln">    "casa301": {"descuento": 35, "visita": 3},</span>
+<span class="ln">    "julio": {},</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">CLIENTES = {</span>
+<span class="ln">    "hector": dict(nombre="Héctor Salinas", plan=30, evento="seguimiento", entrante=False, causas=["servicio_resuelto"],</span>
+<span class="ln">                   consentimiento=["sms", "correo"], contactos30=0, mora=False, suprimido=False, cobertura=True,</span>
+<span class="ln">                   descuento_vigente=0.0, tiene=["hogar200"]),</span>
+<span class="ln">    "elena": dict(nombre="Elena Paredes (antes de la campaña)", plan=30, evento="campaña", entrante=False,</span>
+<span class="ln">                  causas=["capacidad"], consentimiento=["correo", "whatsapp"], contactos30=1, mora=False,</span>
+<span class="ln">                  suprimido=False, cobertura=True, descuento_vigente=0.0, tiene=["hogar200"]),</span>
+<span class="ln">    "sofia": dict(nombre="Sofía", plan=30, evento="señal de Wi-Fi", entrante=False, causas=["wifi_confirmado"],</span>
+<span class="ln">                  consentimiento=[], contactos30=0, mora=False, suprimido=False, cobertura=True,</span>
+<span class="ln">                  descuento_vigente=0.0, tiene=["hogar200"]),</span>
+<span class="ln">    "marcos": dict(nombre="Marcos Ibáñez", plan=45, evento="campaña", entrante=False, causas=["mora"],</span>
+<span class="ln">                   consentimiento=["sms"], contactos30=0, mora=True, suprimido=False, cobertura=True,</span>
+<span class="ln">                   descuento_vigente=0.0, tiene=["hogar500"]),</span>
+<span class="ln">    "clara": dict(nombre="Clara Vargas (Los Robles)", plan=0, evento="consulta", entrante=True,</span>
+<span class="ln">                  causas=["prospecto"], consentimiento=["correo"], contactos30=0, mora=False,</span>
+<span class="ln">                  suprimido=False, cobertura=False, descuento_vigente=0.0, tiene=[]),</span>
+<span class="ln">    "rosa": dict(nombre="Rosa Aguirre (en julio)", plan=30, evento="riesgo alto", entrante=False,</span>
+<span class="ln">                 causas=["wifi_sin_confirmar", "precio"], consentimiento=["correo", "whatsapp", "sms"],   # «precio» es una hipótesis: Hogar 200 desde febrero, sin cambio de plan</span>
+<span class="ln">                 contactos30=0, mora=False, suprimido=False, cobertura=True, descuento_vigente=0.0,</span>
+<span class="ln">                 tiene=["hogar200"], canal_preferido="llamada"),</span>
+<span class="ln">    "casa301": dict(nombre="Casa 301 (promoción web)", plan=45, evento="baja", entrante=True, causas=["precio"],</span>
+<span class="ln">                    consentimiento=["whatsapp"], contactos30=0, mora=False, suprimido=False, cobertura=True,</span>
+<span class="ln">                    descuento_vigente=0.25, tiene=["hogar500"]),</span>
+<span class="ln">    "julio": dict(nombre="Julio Rivero (excliente)", plan=0, evento="campaña", entrante=False, causas=[],</span>
+<span class="ln">                  consentimiento=[], contactos30=0, mora=False, suprimido=True, cobertura=False,</span>
+<span class="ln">                  descuento_vigente=0.0, tiene=[]),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def paso1_elegibilidad(c, vivas):</span>
+<span class="ln">    """Legal, técnica y contractual: lo que la ley, la red o el contrato prohíben."""</span>
+<span class="ln">    fuera = {}</span>
+<span class="ln">    for a in list(vivas):</span>
+<span class="ln">        if c["suprimido"]:</span>
+<span class="ln">            fuera[a] = "pidió suprimir sus datos: ninguna acción"</span>
+<span class="ln">        elif a == "venta" and not c["cobertura"]:</span>
+<span class="ln">            fuera[a] = "sin cobertura confirmada en su dirección"</span>
+<span class="ln">        elif a == "espera" and c["cobertura"]:</span>
+<span class="ln">            fuera[a] = "ya tiene cobertura: no hace falta lista de espera"</span>
+<span class="ln">        elif a == "pago" and not c["mora"]:</span>
+<span class="ln">            fuera[a] = "no tiene deuda vencida"</span>
+<span class="ln">        elif ACCIONES[a]["tipo"] == "comercial" and c["mora"]:</span>
+<span class="ln">            fuera[a] = "tiene mora: primero se regulariza"</span>
+<span class="ln">        elif a == "subir500" and "hogar200" not in c["tiene"]:</span>
+<span class="ln">            fuera[a] = "no está en Hogar 200"</span>
+<span class="ln">        elif a in ("visita", "credito", "descuento", "malla") and not c["tiene"]:</span>
+<span class="ln">            fuera[a] = "no es cliente"</span>
+<span class="ln">        elif a == "venta" and c["tiene"]:</span>
+<span class="ln">            fuera[a] = "ya es cliente"</span>
+<span class="ln">    return fuera</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def paso2_necesidad(c, vivas):</span>
+<span class="ln">    """Primero el problema de servicio: lo que no atiende la causa del cliente sale."""</span>
+<span class="ln">    sirve = set()</span>
+<span class="ln">    for causa in c["causas"]:</span>
+<span class="ln">        sirve |= {</span>
+<span class="ln">            "servicio_resuelto": {"credito"},</span>
+<span class="ln">            "servicio_abierto": {"visita", "credito"},</span>
+<span class="ln">            "wifi_sin_confirmar": {"visita"},</span>
+<span class="ln">            "wifi_confirmado": {"malla"},</span>
+<span class="ln">            "capacidad": {"subir500"},</span>
+<span class="ln">            "precio": {"descuento"},</span>
+<span class="ln">            "mora": {"pago"},</span>
+<span class="ln">            "prospecto": {"venta", "espera"},</span>
+<span class="ln">        }[causa]</span>
+<span class="ln">    return {a: "no atiende la causa (" + ", ".join(c["causas"]).replace("_", " ") + ")" for a in vivas if a not in sirve}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def paso3_tope(c, vivas):</span>
+<span class="ln">    """El descuento total no puede dejar al cliente sin margen."""</span>
+<span class="ln">    fuera = {}</span>
+<span class="ln">    if "descuento" in vivas:</span>
+<span class="ln">        total = c["descuento_vigente"] + TOPE_DESCUENTO</span>
+<span class="ln">        if total &gt;= MARGEN:</span>
+<span class="ln">            fuera["descuento"] = f"descuentos sumados {total:.0%} dejan margen {MARGEN - total:.0%}"</span>
+<span class="ln">    return fuera</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def paso4_contacto(c, vivas):</span>
+<span class="ln">    """Consentimiento y frecuencia: lo comercial exige permiso o llamada del cliente."""</span>
+<span class="ln">    fuera = {}</span>
+<span class="ln">    for a in vivas:</span>
+<span class="ln">        if ACCIONES[a]["tipo"] != "comercial":</span>
+<span class="ln">            continue</span>
+<span class="ln">        if c["contactos30"] &gt;= 2:</span>
+<span class="ln">            fuera[a] = "ya recibió 2 mensajes comerciales en 30 días"</span>
+<span class="ln">        elif not c["entrante"] and not c["consentimiento"]:</span>
+<span class="ln">            fuera[a] = "sin permiso de marketing y no es una llamada suya"</span>
+<span class="ln">    return fuera</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def valor_esperado(c, clave, a):</span>
+<span class="ln">    """Paso 5: el efecto (uplift) del modelo, convertido a dinero por cliente tratado."""</span>
+<span class="ln">    u = MODELO[clave].get(a, 0) / 100</span>
+<span class="ln">    contrib = c["plan"] * MARGEN * MESES</span>
+<span class="ln">    if a == "descuento":</span>
+<span class="ln">        return u * contrib - 0.6 * c["plan"] * TOPE_DESCUENTO * MESES   # 60 % acepta el descuento</span>
+<span class="ln">    if a == "subir500":</span>
+<span class="ln">        return u * (45 - c["plan"]) * MARGEN * MESES</span>
+<span class="ln">    if a == "malla":</span>
+<span class="ln">        return u * (c["plan"] * MARGEN + 8 * MARGEN) * MESES</span>
+<span class="ln">    if a == "venta":</span>
+<span class="ln">        return u * 45 * MARGEN * MESES</span>
+<span class="ln">    if a == "espera":</span>
+<span class="ln">        return u * 45 * MARGEN * MESES - ACCIONES[a]["costo"]</span>
+<span class="ln">    if a == "pago":</span>
+<span class="ln">        return u * c["plan"] - ACCIONES[a]["costo"]</span>
+<span class="ln">    return u * contrib - ACCIONES[a]["costo"]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def canal(c):</span>
+<span class="ln">    if c["entrante"]:</span>
+<span class="ln">        return "la llamada o consulta del propio cliente"</span>
+<span class="ln">    for k in [c.get("canal_preferido")] + ["whatsapp", "sms", "correo"]:</span>
+<span class="ln">        if k in c["consentimiento"]:</span>
+<span class="ln">            return k</span>
+<span class="ln">    return "ninguno con permiso"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def decidir(clave):</span>
+<span class="ln">    c = CLIENTES[clave]</span>
+<span class="ln">    vivas = list(ACCIONES)</span>
+<span class="ln">    traza = []</span>
+<span class="ln">    for n, paso in enumerate([paso1_elegibilidad, paso2_necesidad, paso3_tope, paso4_contacto], 1):</span>
+<span class="ln">        fuera = paso(c, vivas)</span>
+<span class="ln">        vivas = [a for a in vivas if a not in fuera]</span>
+<span class="ln">        traza.append({"paso": n, "descartadas": fuera, "quedan": list(vivas)})</span>
+<span class="ln">    ranking = sorted(((round(valor_esperado(c, clave, a), 2), a) for a in vivas), reverse=True)</span>
+<span class="ln">    if ranking and ranking[0][0] &gt; 0:</span>
+<span class="ln">        elegida = ranking[0][1]</span>
+<span class="ln">    else:</span>
+<span class="ln">        elegida = None</span>
+<span class="ln">    return {"cliente": c["nombre"], "evento": c["evento"], "traza": traza, "ranking": ranking,</span>
+<span class="ln">            "accion": elegida, "canal": canal(c) if elegida else None,</span>
+<span class="ln">            "estado": ("pendiente de confirmación del cliente" if elegida else</span>
+<span class="ln">                       "ninguna acción: datos suprimidos" if c["suprimido"] else "sin acción automática: escalar o esperar")}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    claves = [x for x in sys.argv[1:] if not x.startswith("--")] or list(CLIENTES)</span>
+<span class="ln">    for k in claves:</span>
+<span class="ln">        r = decidir(k)</span>
+<span class="ln">        print("=" * 70)</span>
+<span class="ln">        print(r["cliente"], "·", r["evento"])</span>
+<span class="ln">        for t in r["traza"]:</span>
+<span class="ln">            for a, m in t["descartadas"].items():</span>
+<span class="ln">                print(f"  paso {t['paso']}  fuera {a:9} {m}")</span>
+<span class="ln">            print(f"  paso {t['paso']}  quedan: {', '.join(t['quedan']) or 'ninguna'}")</span>
+<span class="ln">        print("  paso 5  ranking:", r["ranking"])</span>
+<span class="ln">        print("  paso 6  decisión:", r["accion"], "| canal:", r["canal"], "|", r["estado"])</span>
+<span class="ln">        if "--json" in sys.argv:</span>
+<span class="ln">            print(json.dumps(r, ensure_ascii=False, indent=2))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 191 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo con los ocho clientes:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python motor.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 motor.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Mira a un cliente en detalle, con su registro de decisión en formato <b>JSON</b> (<i>JavaScript Object Notation</i>, un texto ordenado en pares «nombre: valor» que leen personas y programas):</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python motor.py rosa --json</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 motor.py rosa --json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Edita <code>motor.py</code> y cambia, en <code>casa301</code>, el valor <code>descuento_vigente=0.25</code> por <code>descuento_vigente=0.0</code>. Corre <code>casa301</code> otra vez.</span></li><li><span>En <code>sofia</code>, cambia <code>consentimiento=[]</code> por <code>consentimiento=["sms"]</code> y corre <code>sofia</code>.</span></li><li><span>En <code>elena</code>, cambia <code>contactos30=1</code> por <code>contactos30=2</code> y corre <code>elena</code>.</span></li></ol><p><b>Qué observar:</b> con los datos originales, Héctor termina con un crédito por la interrupción (la visita, el descuento y la malla caen en el paso 2); Elena, con subir a 500; Marcos, con un recordatorio de pago (todo lo comercial cae en el paso 1 por la mora); Clara, con la lista de espera (la venta cae por falta de cobertura); Rosa, con la visita (US$7,40 contra US$2,70 del descuento) y Julio con nada: su supresión descarta las ocho acciones en el paso 1. Sofía y la casa 301 terminan sin acción automática: a Sofía le quitan la malla en el paso 4 por falta de permiso, y a la casa 301 le quitan el descuento en el paso 3 porque 25 % más 20 % dejaría el margen en cero. Después de tus cambios, el paso 3 deja pasar el descuento de la casa 301 y el motor se lo propone (US$10,12 de margen esperado); el paso 4 deja pasar la malla de Sofía y se la propone por SMS (US$22,57); y a Elena, con dos contactos en 30 días, el paso 4 le descarta subir a 500. Cada cambio mueve un solo paso y el resto del motor sigue igual: así se prueba una regla sin miedo.</p></div></section>
+<section><h2>Reglas deterministas frente a recomendación del modelo</h2><div class="prose"><p>Queda por decir quién decide qué.</p><p>Las <b>reglas deterministas</b> (<i>deterministic rules</i>) son las de los pasos 1 a 4: con el mismo dato dan siempre la misma respuesta, se leen línea por línea, se prueban con casos fijos y las cambia una persona con nombre y aprobación. Son rígidas a propósito: lo que se debe cumplir siempre (la supresión, la cobertura, la mora, el tope, el permiso) no se negocia con un puntaje.</p><p>Los <b>modelos</b> son probabilísticos: dan estimaciones, con error, que cambian cuando cambian los datos o se reentrena. Hay dos clases en el programa. Los modelos de efecto, como el del paso 5, ordenan opciones por dinero esperado. Los <b>modelos de lenguaje</b> (<i>Large Language Models</i>, LLM, modelos de lenguaje de gran tamaño) interpretan lo que dice el cliente, explican la recomendación con evidencia y redactan el mensaje. Ninguno de los dos puede agregar una opción que una regla quitó, ni cambiar un tope, ni saltarse un paso: son el hospital eligiendo entre los tratamientos que el seguro cubre, no decidiendo qué cubre el seguro.</p></div><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 460" role="img" aria-label="Tres anillos concéntricos: afuera, todo lo que se podría hacer; en medio, lo permitido, que deciden las reglas deterministas de los pasos 1 a 4; adentro, la acción elegida, que el modelo ordena dentro de lo permitido. Ejemplo de Rosa Aguirre en julio: la visita técnica con 7,40 dólares de margen esperado queda primero y el descuento con 2,70 segundo; crédito, subir a 500 y malla se descartaron. A la derecha, qué hacen las reglas, qué hace el modelo y qué pasa si el modelo falla.">
+<defs><marker id="mdc4-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker></defs>
+<rect x="20" y="16" width="480" height="428" rx="20" class="d-inet" style="fill-opacity:.5"/><text x="38" y="40" class="t t-b t-m">Todo lo que se podría hacer</text>
+<rect x="48" y="58" width="424" height="330" rx="18" class="c-red"/><text x="66" y="82" class="t t-b k-red">Lo permitido (pasos 1 a 4)</text>
+<rect x="80" y="106" width="360" height="190" rx="16" class="c-apl"/><text x="98" y="130" class="t t-b k-apl">La elegida (paso 5)</text><text x="98" y="150" class="t t-m" style="font-size:12px">Ejemplo: Rosa Aguirre, en julio</text>
+<rect x="98" y="164" width="324" height="44" rx="8" class="caja"/><text x="112" y="183" class="t t-b" style="font-size:12px">1.º Visita técnica</text><text x="112" y="199" class="t t-m" style="font-size:12px">margen esperado US$7,40 por cliente</text>
+<rect x="98" y="220" width="324" height="44" rx="8" class="caja"/><text x="112" y="239" class="t t-b" style="font-size:12px">2.º Descuento de retención</text><text x="112" y="255" class="t t-m" style="font-size:12px">margen esperado US$2,70 por cliente</text>
+<text x="98" y="284" class="t t-m" style="font-size:12px">El modelo ordena; no agrega nada.</text>
+<text x="66" y="324" class="t t-m" style="font-size:12px">Descartadas por una regla: crédito (no hubo interrupción),</text><text x="66" y="342" class="t t-m" style="font-size:12px">subir a 500 y Wi-Fi en malla (no atienden su causa)</text>
+<text x="38" y="416" class="t t-m" style="font-size:12px">Fuera de todo: la venta nueva, la lista de espera y el recordatorio</text><text x="38" y="434" class="t t-m" style="font-size:12px">de pago (ya es cliente, ya tiene cobertura, no debe nada)</text>
+<line x1="472" y1="120" x2="518" y2="120" class="ln s-red" style="stroke-width:2" marker-end="url(#mdc4-f)"/>
+<line x1="440" y1="236" x2="518" y2="236" class="ln s-apl" style="stroke-width:2" marker-end="url(#mdc4-f)"/>
+<rect x="522" y="40" width="240" height="150" rx="10" class="c-red"/><text x="536" y="64" class="t t-b k-red">REGLAS · deciden lo permitido</text><text x="536" y="90" class="t">• Mismo dato, misma respuesta</text><text x="536" y="112" class="t">• Las cambia una persona,</text><text x="548" y="130" class="t">con aprobación</text><text x="536" y="152" class="t">• Se prueban con casos fijos</text><text x="536" y="174" class="t t-m" style="font-size:12px">Autoridad: el sistema de registro</text>
+<rect x="522" y="206" width="240" height="150" rx="10" class="c-apl"/><text x="536" y="230" class="t t-b k-apl">MODELO · ordena lo permitido</text><text x="536" y="256" class="t">• Estima el efecto (uplift)</text><text x="536" y="278" class="t">• El modelo de lenguaje explica</text><text x="548" y="296" class="t">y redacta, no decide</text><text x="536" y="318" class="t">• Nunca agrega una opción</text><text x="548" y="336" class="t">que una regla quitó</text>
+<rect x="522" y="372" width="240" height="72" rx="10" class="caja"/><text x="536" y="394" class="t t-b" style="font-size:12px">Si el modelo falla o no hay dato:</text><text x="536" y="412" class="t t-m" style="font-size:12px">se usa el orden de la política,</text><text x="536" y="430" class="t t-m" style="font-size:12px">el servicio antes que el descuento</text>
+</svg></div><figcaption><b>Quién decide qué.</b> Tres anillos concéntricos. El exterior es todo lo que se podría hacer. El del medio, lo permitido, que deciden las reglas de los pasos 1 a 4. El interior, la acción elegida, que ordena el modelo del paso 5; el ejemplo es Rosa Aguirre en julio, con la visita técnica primero (US$7,40) y el descuento segundo (US$2,70). A la derecha, qué hacen las reglas (mismo dato, misma respuesta; las cambia una persona con aprobación; se prueban con casos fijos), qué hace el modelo (estima el efecto; el modelo de lenguaje explica y redacta; nunca agrega lo que una regla quitó) y qué pasa si el modelo falla (se aplica el orden de la política, servicio antes que descuento).</figcaption></figure><div class="prose"><p>La separación vale la pena cuando algo sale mal. Si una oferta llega a quien no debía, el registro dice en un minuto qué regla no existía o falló, y se corrige esa regla con una prueba nueva. Si la decisión hubiera salido de «el modelo pensó que convenía», no habría una regla que corregir, solo un puntaje que defender. Y para el comité del programa hay algo todavía más práctico: las reglas las pueden leer Legal, Finanzas y Mariana sin saber estadística, y firmarlas.</p></div><div class="ml"><b>En la práctica</b><p>Nicolás Mena, el administrador del CRM, guarda las reglas de los pasos 1 a 4 como una <b>política versionada</b> (por ejemplo <code>comercial-1.0</code>): cada cambio, como pasar de dos a tres mensajes comerciales por mes, tiene fecha, dueño (la jefa de marketing y Legal) y una prueba con clientes fijos como los del laboratorio. El modelo del paso 5 se publica aparte, con su propia versión y su evaluación (capítulo 15). Cuando un cliente reclama, Mónica abre el registro de decisión y ve las dos versiones que se usaron: es lo que permite contestar «por qué recibió esto» sin adivinar. El plano donde vive todo esto se llama plano de decisión y se explica en el capítulo 9.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un segmento y una decisión?</summary><p>El segmento dice quién entra al motor (por ejemplo, clientes de alto riesgo y alto valor); la decisión dice qué recibe cada uno y se toma cliente por cliente en los seis pasos.</p></details><details><summary>¿Por qué el motor revisa la elegibilidad antes de mirar el efecto esperado?</summary><p>Porque lo que no está permitido no se discute con un puntaje: si el modelo eligiera primero, habría que volver a revisar su elección contra las reglas y siempre habría la tentación de hacer una excepción.</p></details><details><summary>A Héctor le llegó una oferta de TV después de su falla. ¿En qué paso se habría evitado y por qué?</summary><p>En el paso 2, la necesidad: tenía una falla reciente, así que lo que corresponde primero es resolver el servicio y compensarlo; la venta se pospone.</p></details><details><summary>Un cliente de la promoción web tiene un 25 % de descuento vigente y llama para darse de baja. ¿Por qué el motor no le ofrece el descuento de retención del 20 %?</summary><p>Porque la suma, 45 %, es igual al margen de contribución: el cliente quedaría con contribución cero. El paso 3 no deja apilar descuentos hasta ese punto.</p></details><details><summary>Rosa prefiere que la llamen, pero no tiene permiso de llamada. ¿Por qué canal se le escribe y por qué?</summary><p>Por WhatsApp, el primer canal con permiso vigente: la preferencia solo ordena entre los canales permitidos, no los crea.</p></details><details><summary>De cada 100 clientes a los que se ofrece un descuento del 20 % por 6 meses en Hogar 500, se salvan 3 y lo aceptan 40. ¿Gana o pierde dinero?</summary><p>Pierde: protege 3 × 45 × 45 % × 6 = US$364,50 y cuesta 40 × 9 × 6 = US$2.160, unos US$1.800 de pérdida.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué derechos tiene una persona sobre sus datos personales (acceso, rectificación, supresión, oposición) y qué ley los fija en tu país?<small>Pista: busca «derechos ARCO» o «ley de protección de datos personales» con el nombre de tu país.</small></li><li>¿Cómo se estima con un modelo el efecto de una oferta sobre una persona, si nunca se puede ver al mismo cliente con y sin la oferta?<small>Pista: busca «uplift modeling two-model approach».</small></li><li>¿Qué es la fatiga de contacto (<i>contact fatigue</i>) y cómo se decide cuántos mensajes comerciales al mes son demasiados?<small>Pista: busca «contact fatigue frequency capping».</small></li><li>¿Qué es un registro de «no llamar» (<i>do not call registry</i>) y qué obligaciones tiene un operador frente a él?<small>Pista: busca «registro no llamar telemarketing» y el nombre de tu país.</small></li><li>¿Cómo se simula el efecto de una regla nueva sobre decisiones pasadas antes de activarla, para saber a cuántos clientes cambiaría la respuesta?<small>Pista: busca «decision simulation what-if business rules».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/sistemas-crm/11-segmentacion.html" target="_blank" rel="noopener">Segmentación: agrupar a los clientes para tratarlos distinto, capítulo 11 de Sistemas CRM <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-crm/14-consentimiento-y-privacidad.html" target="_blank" rel="noopener">Consentimiento y privacidad, capítulo 14 de Sistemas CRM <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-crm/19-predecir-y-recomendar.html" target="_blank" rel="noopener">Predecir y recomendar: la siguiente mejor acción, capítulo 19 de Sistemas CRM <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bss/10-cobranza.html" target="_blank" rel="noopener">Cobranza, capítulo 10 de BSS <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Uplift_modelling" target="_blank" rel="noopener">Uplift modeling (Wikipedia, inglés) <small>lectura</small></a><a class="vid" href="https://www.uplift-modeling.com/en/latest/" target="_blank" rel="noopener">scikit-uplift: documentación (inglés) <small>herramienta</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const M=0.45, TOPE=20;
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}).replace(/^-?\d+/,m=>m.replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
+  const us=x=>(x<0?'−':'')+'US$ '+f(Math.abs(x),0);
+  function calc(){
+    const p=+$('#mdb-plan').value, d=+$('#mdb-d').value/100, D=+$('#mdb-m').value, T=+$('#mdb-t').value;
+    let S=+$('#mdb-s').value, A=+$('#mdb-a').value;
+    $('#mdb-dv').textContent=f(d*100)+' %';$('#mdb-mv').textContent=f(D);$('#mdb-tv').textContent=f(T)+(T===1?' mes':' meses');
+    $('#mdb-sv').textContent=f(S,1)+' de cada 100';$('#mdb-av').textContent=f(A)+' de cada 100';
+    const Se=Math.min(S,A);            // quien se salva tuvo que aceptar
+    const ben=Se*p*M*T, cos=A*p*d*D, mar=ben-cos;
+    const dEq=A*D>0?Se*M*T/(A*D):0;      // descuento de equilibrio
+    const aEq=d*D>0?Se*M*T/(d*D):Infinity; // aceptantes de equilibrio
+    const tEq=Se>0?A*d*D/(Se*M):Infinity;  // permanencia de equilibrio
+    // curva margen(d)
+    const mg=x=>ben-A*p*x*D;
+    const y0=mg(0), y1=mg(0.4), lo=Math.min(0,y1,mg(d))*1.1-1, hi=Math.max(1,y0)*1.1;
+    const X=x=>50+x/0.4*520, Y=y=>230-(y-lo)/(hi-lo)*200;
+    let h='';
+    // zonas
+    const xe=Math.max(0,Math.min(0.4,dEq));
+    if(Y(0)<230)h+='<rect x="50" y="'+Y(0)+'" width="520" height="'+(230-Y(0))+'" class="neg" opacity=".55"/>';
+    h+='<rect x="50" y="30" width="520" height="'+Math.max(0,Y(0)-30)+'" class="pos" opacity=".55"/>';
+    h+='<line x1="50" y1="'+Y(0)+'" x2="570" y2="'+Y(0)+'" class="cero"/><text x="46" y="'+(Y(0)+4)+'" text-anchor="end" class="tx">0</text>';
+    [0,10,20,30,40].forEach(v=>{h+='<line x1="'+X(v/100)+'" y1="226" x2="'+X(v/100)+'" y2="234" class="eje"/><text x="'+X(v/100)+'" y="250" text-anchor="middle" class="tx">'+v+' %</text>';});
+    h+='<text x="570" y="266" text-anchor="end" class="tx">descuento que se ofrece</text><text x="6" y="22" class="tx">margen por cada 100 ofertas (US$)</text>';
+    h+='<line x1="'+X(0)+'" y1="'+Y(y0)+'" x2="'+X(0.4)+'" y2="'+Y(y1)+'" class="curva"/>';
+    h+='<line x1="'+X(TOPE/100)+'" y1="30" x2="'+X(TOPE/100)+'" y2="230" class="tope"/><text x="'+(X(TOPE/100)+5)+'" y="44" class="tpt">tope de la política: 20 %</text>';
+    if(dEq>0&&dEq<0.4)h+='<circle cx="'+X(dEq)+'" cy="'+Y(0)+'" r="6" class="eq"/><text x="'+X(dEq)+'" y="'+(Y(0)-10)+'" text-anchor="middle" class="tv" style="fill:var(--good)">equilibrio '+f(dEq*100,1)+' %</text>';
+    h+='<circle cx="'+X(d)+'" cy="'+Y(mar)+'" r="7" class="ahora '+(mar>=0?'ok':'mal')+'"/><text x="'+Math.min(X(d)+10,520)+'" y="'+(Y(mar)-10)+'" class="tv">'+us(mar)+'</text>';
+    h+='<text x="'+(X(0)+4)+'" y="'+(Y(y0)-6)+'" class="tx">'+us(y0)+' con descuento 0</text>';
+    $('#mdb-svg').innerHTML=h;
+    // lectura
+    let o='<span class="'+(mar>=0?'big':'warn')+'">'+(mar>=0?'La retención deja ':'La retención destruye ')+us(Math.abs(mar))+' por cada 100 ofertas</span>';
+    o+='<span>Se salvan '+f(Se,1)+' clientes: '+f(Se,1)+' × US$ '+f(p*M,2)+' de contribución al mes × '+f(T)+' meses = '+us(ben)+'.</span>';
+    o+='<span>Lo aceptan '+f(A)+': '+f(A)+' × US$ '+f(p*d,2)+' al mes de descuento × '+f(D)+' meses = '+us(cos)+'.</span>';
+    o+='<span>Equilibrio: el descuento paga si no pasa de '+f(Math.min(dEq*100,999),1)+' %, o si lo aceptan hasta '+(isFinite(aEq)?f(Math.min(aEq,100),1):'todos')+' de cada 100, o si el cliente se queda al menos '+(isFinite(tEq)?f(tEq,1)+' meses':'nunca alcanza')+'.</span>';
+    if(d*100>TOPE)o+='<span class="warn">Pasa el tope de la política (20 %): el paso 3 del motor lo descartaría aunque dé margen.</span>';
+    else if(mar<0)o+='<span class="warn">Está dentro del tope y aun así pierde dinero: el tope no basta, hace falta además que el efecto lo justifique.</span>';
+    else o+='<span class="ok">Dentro del tope y con margen positivo. Falta confirmar el uplift con un grupo de control.</span>';
+    if(S>A)o+='<span>Nota: no pueden salvarse más clientes de los que aceptan; se usa '+f(A)+'.</span>';
+    $('#mdb-out').innerHTML=o;
+  }
+  ['#mdb-plan','#mdb-d','#mdb-m','#mdb-t','#mdb-s','#mdb-a'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const MARGEN=0.45, MESES=6, TOPE=0.20;
+  const AC={
+    visita:{n:'Visita técnica',t:'s',c:25},
+    credito:{n:'Crédito por interrupción',t:'s',c:2},
+    descuento:{n:'Descuento de retención (20 % por 6 meses)',t:'c'},
+    subir500:{n:'Subir de 200 a 500 Mbps',t:'c',c:0},
+    malla:{n:'Wi-Fi en malla (+US$8)',t:'c',c:0},
+    venta:{n:'Cerrar la venta de Hogar 500',t:'c',c:0},
+    espera:{n:'Lista de espera con aviso',t:'s',c:0.5},
+    pago:{n:'Recordatorio de pago',t:'s',c:0.1}
+  };
+  const CAUSA={servicio_resuelto:['credito'],servicio_abierto:['visita','credito'],wifi_sin_confirmar:['visita'],wifi_confirmado:['malla'],capacidad:['subir500'],precio:['descuento'],mora:['pago'],prospecto:['venta','espera']};
+  const CAUSA_TXT={servicio_resuelto:'falla de servicio ya reparada',servicio_abierto:'falla de servicio abierta',wifi_sin_confirmar:'Wi-Fi degradado sin confirmar',wifi_confirmado:'cobertura Wi-Fi insuficiente confirmada',capacidad:'consumo sostenido al tope del plan',precio:'oferta de la competencia',mora:'deuda vencida',prospecto:'quiere contratar'};
+  const MODELO={
+    hector:{credito:30,visita:5,descuento:10,subir500:2,malla:3},
+    elena:{subir500:18,malla:6,descuento:0},
+    sofia:{malla:22,visita:20},
+    marcos:{pago:40,descuento:0},
+    clara:{espera:10,venta:0},
+    rosa:{visita:40,descuento:30,malla:20},
+    casa301:{descuento:35,visita:3},
+    julio:{}
+  };
+  const CL={
+    hector:{nom:'Héctor Salinas',plan:30,ev:'seguimiento',ent:false,causas:['servicio_resuelto'],cons:['sms','correo'],cont:0,mora:false,sup:false,cob:true,dv:0,tiene:['hogar200'],
+      txt:'Casa 118, Hogar 200 (US$30). El lunes se quedó sin Internet por un cable cortado (caso CS-20455) y llamó para darse de baja; la cuadrilla empalmó el cable esa tarde. El martes el guardián revisa a los clientes que quedaron en riesgo. Tiene permiso de SMS y de correo.'},
+    elena:{nom:'Elena Paredes',plan:30,ev:'campaña',ent:false,causas:['capacidad'],cons:['correo','whatsapp'],cont:1,mora:false,sup:false,cob:true,dv:0,tiene:['hogar200'],
+      txt:'Cuenta 48211, Hogar 200 (US$30). Su consumo está casi todo el día al tope de los 200 Mbps. Tiene permiso de correo y de WhatsApp y ha recibido 1 mensaje comercial en 30 días. No ha llamado: el motor corre por una campaña.'},
+    sofia:{nom:'Sofía',plan:30,ev:'señal de Wi-Fi',ent:false,causas:['wifi_confirmado'],cons:[],cont:0,mora:false,sup:false,cob:true,dv:0,tiene:['hogar200'],
+      txt:'Hogar 200 (US$30). Los datos de su equipo confirman que el Wi-Fi no cubre toda la casa. No ha llamado y no tiene ningún permiso de marketing registrado.'},
+    marcos:{nom:'Marcos Ibáñez',plan:45,ev:'campaña',ent:false,causas:['mora'],cons:['sms'],cont:0,mora:true,sup:false,cob:true,dv:0,tiene:['hogar500'],
+      txt:'Casa 37, Hogar 500 (US$45), suspendido por la factura vencida de octubre. Una campaña comercial lo incluyó en su lista. Tiene permiso de SMS.'},
+    clara:{nom:'Clara Vargas',plan:0,ev:'consulta',ent:true,causas:['prospecto'],cons:['correo'],cont:0,mora:false,sup:false,cob:false,dv:0,tiene:[],
+      txt:'Vecina de Los Robles (DIR-ROB-03-045). Consulta por Hogar 500 por la web. Los Robles no tiene red: la cobertura no está confirmada. Dio permiso de correo para que le avisen.'},
+    rosa:{nom:'Rosa Aguirre',plan:30,ev:'riesgo alto',ent:false,causas:['wifi_sin_confirmar','precio'],cons:['correo','whatsapp','sms'],cont:0,mora:false,sup:false,cob:true,dv:0,tiene:['hogar200'],pref:'llamada',
+      txt:'Casa 266, Hogar 200 (US$30), al día en sus pagos, en Hogar 200 desde febrero sin cambiar de plan; el modelo de riesgo la marca como sensible al precio, pero eso es solo una hipótesis. En julio su puntaje de riesgo sube: la calidad de su Wi-Fi bajó de 87 a 67 y su consumo cayó. Prefiere que la llamen, pero no tiene permiso de llamada: sí de correo, WhatsApp y SMS.'},
+    casa301:{nom:'Casa 301',plan:45,ev:'baja',ent:true,causas:['precio'],cons:['whatsapp'],cont:0,mora:false,sup:false,cob:true,dv:0.25,tiene:['hogar500'],
+      txt:'Hogar 500 contratado en diciembre por la web, con la promoción del 25 % por tres meses. A los dos meses llama: otro operador le ofrece menos. Ya tiene un descuento vigente del 25 %.'},
+    julio:{nom:'Julio Rivero',plan:0,ev:'campaña',ent:false,causas:[],cons:[],cont:0,mora:false,sup:true,cob:false,dv:0,tiene:[],
+      txt:'Casa 190, excliente desde junio. El lunes 7 de diciembre pidió el derecho al olvido (supresión de sus datos). Una campaña de recuperación lo tiene todavía en su lista.'}
+  };
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const f=(x,d)=>x.toLocaleString('es',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+  const llaves=Object.keys(AC);
+  function p1(c,v){const o={};v.forEach(a=>{
+    if(c.sup)o[a]='pidió suprimir sus datos: ninguna acción';
+    else if(a==='venta'&&!c.cob)o[a]='sin cobertura confirmada en su dirección';
+    else if(a==='espera'&&c.cob)o[a]='ya tiene cobertura: no hace falta lista de espera';
+    else if(a==='pago'&&!c.mora)o[a]='no tiene deuda vencida';
+    else if(AC[a].t==='c'&&c.mora)o[a]='tiene mora: primero se regulariza';
+    else if(a==='subir500'&&c.tiene.indexOf('hogar200')<0)o[a]='no está en Hogar 200';
+    else if(['visita','credito','descuento','malla'].indexOf(a)>=0&&!c.tiene.length)o[a]='todavía no es cliente';
+    else if(a==='venta'&&c.tiene.length)o[a]='ya es cliente';});return o;}
+  function p2(c,v){const sirve=new Set();c.causas.forEach(k=>CAUSA[k].forEach(a=>sirve.add(a)));const o={};
+    const t=c.causas.map(k=>CAUSA_TXT[k]).join(' y ')||'sin causa';
+    v.forEach(a=>{if(!sirve.has(a))o[a]='no atiende la causa ('+t+')';});return o;}
+  function p3(c,v){const o={};if(v.indexOf('descuento')>=0){const tot=c.dv+TOPE;if(tot>=MARGEN)o.descuento='descuentos sumados del '+f(tot*100)+' %: el margen quedaría en '+f((MARGEN-tot)*100)+' %';}return o;}
+  function p4(c,v){const o={};v.forEach(a=>{if(AC[a].t!=='c')return;
+    if(c.cont>=2)o[a]='ya recibió 2 mensajes comerciales en 30 días';
+    else if(!c.ent&&!c.cons.length)o[a]='sin permiso de marketing y no es una llamada suya';});return o;}
+  const PASOS=[p1,p2,p3,p4];
+  function valor(c,k,a){
+    const u=(MODELO[k][a]||0)/100, contrib=c.plan*MARGEN*MESES;
+    if(a==='descuento')return u*contrib-0.6*c.plan*TOPE*MESES;
+    if(a==='subir500')return u*(45-c.plan)*MARGEN*MESES;
+    if(a==='malla')return u*(c.plan*MARGEN+8*MARGEN)*MESES;
+    if(a==='venta')return u*45*MARGEN*MESES;
+    if(a==='espera')return u*45*MARGEN*MESES-AC[a].c;
+    if(a==='pago')return u*c.plan-AC[a].c;
+    return u*contrib-AC[a].c;
+  }
+  function canal(c){if(c.ent)return 'la llamada o consulta del propio cliente';
+    const o=[c.pref,'whatsapp','sms','correo'];for(let i=0;i<o.length;i++)if(o[i]&&c.cons.indexOf(o[i])>=0)return o[i];return 'ninguno con permiso';}
+  // corre el motor con los pasos que estén encendidos
+  function correr(k,enc){
+    const c=CL[k];let vivas=llaves.slice();const hist=[];
+    PASOS.forEach((fn,i)=>{
+      if(!enc[i]){hist.push({salta:true,fuera:{},quedan:vivas.slice()});return;}
+      const fuera=fn(c,vivas);vivas=vivas.filter(a=>!(a in fuera));hist.push({salta:false,fuera:fuera,quedan:vivas.slice()});
+    });
+    const rank=vivas.map(a=>({a:a,v:valor(c,k,a)})).sort((x,y)=>y.v-x.v);
+    const gana=rank.length&&rank[0].v>0?rank[0].a:null;
+    return {hist:hist,rank:rank,gana:gana};
+  }
+  let paso=0;
+  function motivoDaño(k,gana){ // ¿alguna regla apagada habría quitado la acción elegida?
+    const c=CL[k];for(let i=0;i<4;i++){const o=PASOS[i](c,[gana]);if(o[gana])return {paso:i+1,m:o[gana]};}return null;}
+  function pintar(){
+    const k=$('#mda-cli').value,c=CL[k],enc=[1,2,3,4].map(i=>$('#mda-s'+i).checked);
+    const r=correr(k,enc);
+    $('#mda-ctx').innerHTML='<b>'+esc(c.nom)+'</b> · evento: '+esc(c.ev)+'. '+esc(c.txt);
+    $('#mda-ant').disabled=paso<=0;$('#mda-sig').disabled=paso>=6;
+    // tabla
+    const perdida={};// paso en que se descarta cada acción
+    llaves.forEach(a=>{perdida[a]=0;for(let i=0;i<4;i++){if(r.hist[i].fuera[a]){perdida[a]=i+1;break;}}});
+    let h='<tr><th class="n">Acción candidata</th>'+[1,2,3,4,5,6].map(i=>'<th title="Paso '+i+'">'+i+'</th>').join('')+'</tr>';
+    llaves.forEach(a=>{
+      const sobrev=!perdida[a], esGana=(r.gana===a);
+      h+='<tr'+(esGana&&paso>=6?' class="gana"':'')+'><td class="n">'+esc(AC[a].n)+'</td>';
+      for(let i=1;i<=6;i++){
+        let cl='',tx='';
+        if(i>paso){cl='';tx='';}
+        else if(i<=4){
+          if(!enc[i-1])cl='sk',tx='salta';
+          else if(perdida[a]&&perdida[a]<i){cl='',tx='';}
+          else if(perdida[a]===i){cl='no',tx='✗';}
+          else{cl='ok',tx='✓';}
+        }else if(i===5){
+          if(sobrev){cl='ok';tx=f(r.rank.filter(x=>x.a===a)[0].v,1);}
+        }else if(i===6){
+          if(esGana){cl='ok';tx='✓';}else if(sobrev){cl='no';tx='✗';}
+        }
+        h+='<td class="'+cl+'">'+tx+'</td>';
+      }
+      h+='</tr>';
+    });
+    $('#mda-tab').innerHTML=h;
+    // lectura
+    let o='';
+    const T=['','Elegibilidad','Necesidad','Tope y margen','Contacto y permiso'];
+    if(paso===0){o='<span>Ocho acciones candidatas entran al motor. Avanza paso por paso, o apaga un paso para ver qué haría el motor sin él.</span>';}
+    else if(paso<=4){
+      const hs=r.hist[paso-1];
+      o='<span class="big">Paso '+paso+' · '+T[paso]+(hs.salta?' (apagado)':'')+'</span>';
+      if(hs.salta)o+='<span>El paso está apagado: no descarta nada. Quedan '+hs.quedan.length+' acciones.</span>';
+      else{
+        const ks=Object.keys(hs.fuera);
+        o+=ks.length?'<span>Se descartan '+ks.length+':</span><ul>'+ks.map(a=>'<li><b>'+esc(AC[a].n)+'</b>: '+esc(hs.fuera[a])+'</li>').join('')+'</ul>':'<span>No se descarta nada en este paso.</span>';
+        o+='<span>Quedan: '+(hs.quedan.length?hs.quedan.map(a=>esc(AC[a].n)).join(', '):'ninguna')+'.</span>';
+      }
+    }else if(paso===5){
+      o='<span class="big">Paso 5 · Efecto esperado</span>';
+      if(!r.rank.length)o+='<span>No quedó ninguna acción permitida: el modelo no tiene nada que ordenar.</span>';
+      else o+='<span>El modelo ordena lo permitido por el margen esperado por cliente (efecto × valor − costo):</span><ul>'+r.rank.map(x=>'<li><b>'+esc(AC[x.a].n)+'</b>: US$ '+f(x.v,2)+' ('+f(MODELO[k][x.a]||0)+' puntos de efecto)</li>').join('')+'</ul>';
+    }else{
+      o='<span class="big">Paso 6 · Ejecutar y registrar</span>';
+      if(r.gana){
+        const dn=motivoDaño(k,r.gana);
+        o+='<span class="ok">Decisión: '+esc(AC[r.gana].n)+', por '+esc(canal(c))+'. Queda pendiente de confirmación del cliente.</span>';
+        if(dn)o+='<span class="warn">Alerta: con todos los pasos encendidos esta acción no habría salido. El paso '+dn.paso+' (' +T[dn.paso]+') la habría descartado: '+esc(dn.m)+'.</span>';
+      }else{
+        o+='<span class="warn">Sin acción automática: '+(c.sup?'sus datos están suprimidos, no se le contacta.':'ninguna opción permitida y útil. El caso pasa a una persona (por ejemplo, la supervisora) o espera.')+'</span>';
+        const vacio=correr(k,[0,0,0,0]);
+        if(vacio.gana&&enc.some(x=>x))o+='<span>Sin ningún paso de reglas, el modelo habría propuesto: '+esc(AC[vacio.gana].n)+'.</span>';
+      }
+    }
+    $('#mda-out').innerHTML=o;
+    // registro
+    if(paso>=6){
+      const desc={};r.hist.forEach((hh,i)=>{Object.keys(hh.fuera).forEach(a=>{desc[a]='paso '+(i+1)+': '+hh.fuera[a];});});
+      const rec={decision_id:'dec-'+k,agente:'motor-comercial',cliente:c.nom,evento:c.ev,
+        accion:r.gana,canal:r.gana?canal(c):null,politica:'comercial-1.0',descartadas:desc,
+        estado:r.gana?'pendiente_confirmacion_cliente':(c.sup?'suprimido':'sin_accion'),idempotency_key:'dec-'+k+'-1'};
+      $('#mda-reg').textContent=JSON.stringify(rec,null,2);
+    }else $('#mda-reg').textContent='(el registro de la decisión aparece en el paso 6)';
+  }
+  $('#mda-cli').addEventListener('change',()=>{paso=0;pintar();});
+  [1,2,3,4].forEach(i=>$('#mda-s'+i).addEventListener('change',()=>{paso=6;pintar();}));
+  $('#mda-ant').addEventListener('click',()=>{if(paso>0)paso--;pintar();});
+  $('#mda-sig').addEventListener('click',()=>{if(paso<6)paso++;pintar();});
+  $('#mda-todo').addEventListener('click',()=>{paso=6;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

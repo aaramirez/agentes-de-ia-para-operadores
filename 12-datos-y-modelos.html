@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datos y modelos · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="datos-y-modelos">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 17</span><h1>Los datos del cliente y los modelos que predicen</h1><p class="lede">Un agente es tan bueno como los datos que lee y los modelos que le dicen a quién atender. Este capítulo arma el mapa mínimo de datos del cliente, las reglas para que no mientan y los cinco modelos que usan los agentes, con una advertencia central: el cliente que más riesgo tiene no siempre es el que más se salva.</p><p class="descargas"><a href="12-datos-y-modelos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Victoria Solís, la analista de datos comerciales de Fibra Ejemplo, termina de entrenar el modelo de <b>churn</b> (<i>churn</i>, bajas de clientes: estima la probabilidad de que un cliente se vaya) y se lo muestra a Ciro Bermúdez, el gerente comercial. La lista ordenada empieza con los dos mil clientes de mayor riesgo de baja. Ciro hace la pregunta natural: «Entonces a esos dos mil les mandamos al agente con el 20 % de descuento, ¿no?». Victoria tarda un momento en contestar: «El modelo dice quién probablemente se irá. No dice a quién le cambia algo que le ofrezcamos. Y antes de confiar en el modelo, tengo que mostrarte que los datos con que lo entrené no le hicieron trampa».</p><p>Esa respuesta resume el capítulo. Los agentes de los capítulos 4 a 8 consultan datos y reciben puntajes de modelos; si los datos tienen defectos o si el puntaje se usa para una pregunta que no responde, el agente actúa con mucha seguridad y sin razón. Aquí aprenderás qué datos hacen falta, cómo se vigila su calidad, cuáles son los cinco modelos y por qué riesgo, <b>propensión</b> (<i>propensity</i>, qué tan probable es que un cliente compre o acepte) y <b>uplift</b> (<i>uplift</i>, efecto incremental: cuánto cambia su decisión por recibir una oferta) son tres preguntas distintas sobre el mismo cliente.</p><p>Una nota sobre los números: todos los datos de este capítulo son <b>simulados</b>, con semilla fija, y coherentes con el escenario de Fibra Ejemplo: 100.000 clientes, <b>ARPU</b> (<i>Average Revenue Per User</i>, ingreso medio por cliente al mes) de US$42 (con el impuesto incluido) y una baja mensual de 1,5 %, que equivale a unas 4,4 bajas por cada 100 clientes en 90 días (1 − 0,985³).</p></div></section>
+<section><h2>El modelo lógico mínimo</h2><div class="analogia"><b>Imagínalo así</b><p>Antes de mover los muebles de una casa hay que tener el plano: qué cuartos existen y cómo se conectan. Un modelo de datos es ese plano. Si el plano dice que cada cuarto tiene una sola puerta y la casa real tiene tres, cualquier mudanza (o cualquier agente) termina chocando con paredes.</p></div><div class="prose"><p>Los agentes necesitan pocas cosas del negocio, pero las necesitan bien conectadas. El <b>modelo lógico mínimo</b> (<i>minimal logical data model</i>) tiene doce entidades. Una <b>entidad</b> (<i>entity</i>) es una «cosa» sobre la que se guarda información, con un identificador propio.</p><div class="tbl"><table><thead><tr><th>Entidad</th><th>Qué es</th><th>Ejemplo con Héctor Salinas</th></tr></thead><tbody><tr><td>Cliente</td><td>La persona o empresa</td><td>Cliente 48118</td></tr><tr><td>Cuenta</td><td>Donde se factura y se pagan los servicios</td><td><code>CF-48118</code></td></tr><tr><td>Dirección</td><td>El lugar donde está el servicio</td><td><code>DIR-ACA-08-118</code></td></tr><tr><td>Servicio</td><td>Lo que está activo en la red</td><td><code>SRV-48118-01</code></td></tr><tr><td>Producto</td><td>Lo que el catálogo vende</td><td>Hogar 500, US$45</td></tr><tr><td>Oferta</td><td>Un producto con condiciones y vigencia</td><td>20 % de descuento por 6 meses</td></tr><tr><td>Contrato</td><td>Lo que se aceptó, con permanencia</td><td>12 meses, con 4 por cumplir</td></tr><tr><td>Pedido</td><td>La venta o el cambio en curso</td><td>El pedido de su alta</td></tr><tr><td>Factura</td><td>El cobro de un periodo</td><td>Factura mensual de US$45</td></tr><tr><td>Consentimiento</td><td>Qué puede hacerse con sus datos y por qué canal</td><td>Contacto comercial por WhatsApp</td></tr><tr><td>Caso del agente</td><td>El trabajo de un agente sobre el cliente</td><td>Retención, con seguimiento a 90 días</td></tr><tr><td>Resultado</td><td>Lo que pasó después</td><td>¿Sigue siendo cliente a los 90 días?</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 930 440" role="img" aria-label="Modelo lógico mínimo de los agentes con doce entidades en cuatro colores: cliente, cuenta, contrato y producto; consentimiento, factura, servicio y oferta; caso del agente, resultado, pedido y dirección; unidas por relaciones como tiene, firma, incluye, otorga, recibe, cubre, produce y nace de; con los datos del cliente Héctor Salinas">
+<defs><marker id="c12a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<line x1="190" y1="69" x2="260" y2="69" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="240" y="62" class="t t-m" text-anchor="middle" style="font-size:12px">tiene</text>
+<line x1="430" y1="69" x2="500" y2="69" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="480" y="62" class="t t-m" text-anchor="middle" style="font-size:12px">firma</text>
+<line x1="670" y1="69" x2="740" y2="69" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="720" y="62" class="t t-m" text-anchor="middle" style="font-size:12px">incluye</text>
+<line x1="190" y1="325" x2="260" y2="325" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="240" y="318" class="t t-m" text-anchor="middle" style="font-size:12px">produce</text>
+<line x1="670" y1="325" x2="740" y2="325" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="720" y="318" class="t t-m" text-anchor="middle" style="font-size:12px">para</text>
+<line x1="105" y1="108" x2="105" y2="158" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="113" y="138" class="t t-m" style="font-size:12px">otorga</text>
+<line x1="105" y1="236" x2="105" y2="286" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="113" y="266" class="t t-m" style="font-size:12px">habilita</text>
+<line x1="345" y1="108" x2="345" y2="158" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="353" y="138" class="t t-m" style="font-size:12px">recibe</text>
+<line x1="585" y1="108" x2="585" y2="158" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="593" y="138" class="t t-m" style="font-size:12px">cubre</text>
+<line x1="825" y1="108" x2="825" y2="158" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="833" y="138" class="t t-m" style="font-size:12px">se ofrece</text>
+<line x1="585" y1="236" x2="585" y2="286" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="593" y="266" class="t t-m" style="font-size:12px">nace de</text>
+<line x1="670" y1="218" x2="780" y2="286" class="ln" style="stroke-width:1.8" marker-end="url(#c12a-fl)"/>
+<text x="650" y="280" class="t t-m" style="font-size:12px">se instala en</text>
+<rect x="20" y="30" width="170" height="78" rx="10" class="d-casa" />
+<text x="32" y="60" class="t t-b">Cliente</text>
+<text x="32" y="84" class="t" style="font-size:12px">48118 · Héctor Salinas</text>
+<rect x="260" y="30" width="170" height="78" rx="10" class="d-sis" />
+<text x="272" y="60" class="t t-b">Cuenta</text>
+<text x="272" y="84" class="t t-s t-mono" style="font-size:12px">CF-48118</text>
+<rect x="500" y="30" width="170" height="78" rx="10" class="d-sis" />
+<text x="512" y="60" class="t t-b">Contrato</text>
+<text x="512" y="84" class="t" style="font-size:12px">Hogar 500 · 12 meses</text>
+<rect x="740" y="30" width="170" height="78" rx="10" class="d-sis" />
+<text x="752" y="60" class="t t-b">Producto</text>
+<text x="752" y="84" class="t" style="font-size:12px">Hogar 500 (US$45)</text>
+<rect x="20" y="158" width="170" height="78" rx="10" class="d-casa" />
+<text x="32" y="188" class="t t-b">Consentimiento</text>
+<text x="32" y="212" class="t" style="font-size:12px">comercial por WhatsApp</text>
+<rect x="260" y="158" width="170" height="78" rx="10" class="d-sis" />
+<text x="272" y="188" class="t t-b">Factura</text>
+<text x="272" y="212" class="t" style="font-size:12px">mensual · US$45</text>
+<rect x="500" y="158" width="170" height="78" rx="10" class="d-oper" />
+<text x="512" y="188" class="t t-b">Servicio</text>
+<text x="512" y="212" class="t t-s t-mono" style="font-size:12px">SRV-48118-01</text>
+<rect x="740" y="158" width="170" height="78" rx="10" class="d-sis" />
+<text x="752" y="188" class="t t-b">Oferta</text>
+<text x="752" y="212" class="t" style="font-size:12px">−20 % por 6 meses</text>
+<rect x="20" y="286" width="170" height="78" rx="10" class="c-apl" />
+<text x="32" y="316" class="t t-b">Caso del agente</text>
+<text x="32" y="340" class="t" style="font-size:12px">retención · 90 días</text>
+<rect x="260" y="286" width="170" height="78" rx="10" class="c-apl" />
+<text x="272" y="316" class="t t-b">Resultado</text>
+<text x="272" y="340" class="t" style="font-size:12px">¿sigue a los 90 días?</text>
+<rect x="500" y="286" width="170" height="78" rx="10" class="d-sis" />
+<text x="512" y="316" class="t t-b">Pedido</text>
+<text x="512" y="340" class="t" style="font-size:12px">el pedido del alta</text>
+<rect x="740" y="286" width="170" height="78" rx="10" class="d-casa" />
+<text x="752" y="316" class="t t-b">Dirección</text>
+<text x="752" y="340" class="t t-s t-mono" style="font-size:12px">DIR-ACA-08-118</text>
+<rect x="20" y="410" width="16" height="16" rx="4" class="d-casa" />
+<text x="44" y="423" class="t t-m" style="font-size:12px">Persona y lugar</text>
+<rect x="240" y="410" width="16" height="16" rx="4" class="d-sis" />
+<text x="264" y="423" class="t t-m" style="font-size:12px">Comercial</text>
+<rect x="460" y="410" width="16" height="16" rx="4" class="d-oper" />
+<text x="484" y="423" class="t t-m" style="font-size:12px">Servicio en la red</text>
+<rect x="680" y="410" width="16" height="16" rx="4" class="c-apl" />
+<text x="704" y="423" class="t t-m" style="font-size:12px">Los agentes</text>
+</svg></div><figcaption><b>Las doce entidades y cómo se unen.</b> Cuatro colores: persona y lugar (cliente, consentimiento, dirección), comercial (cuenta, contrato, producto, oferta, factura, pedido), servicio en la red y los agentes (caso del agente y resultado). Las flechas se leen con su verbo: un cliente <i>tiene</i> cuentas, una cuenta <i>firma</i> contratos, un contrato <i>incluye</i> productos y <i>cubre</i> servicios; el cliente <i>otorga</i> consentimientos, que <i>habilitan</i> los casos de un agente, que <i>producen</i> resultados. Debajo de cada nombre, el ejemplo de Héctor Salinas.</figcaption></figure><div class="prose"><p>Dos reglas hacen que el modelo funcione en un operador que tiene <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de clientes), <b>BSS</b> (<i>Business Support Systems</i>, soporte del negocio) y <b>OSS</b> (<i>Operations Support Systems</i>, soporte de operaciones) por separado. Primera: <b>cada entidad tiene una clave canónica</b> (el 48118 es la misma persona en todo el programa) <b>sin perder los identificadores de origen</b>: el CRM lo llama contacto, el BSS lo llama cuenta de facturación <code>CF-48118</code> y el OSS lo llama servicio <code>SRV-48118-01</code>. Segunda: <b>cada dominio tiene un dueño</b>, un contrato de esquema (qué campos, de qué tipo y con qué significado) y alertas de calidad. Sin dueño, nadie responde cuando un campo cambia de significado. Cómo se reparten los sistemas de registro lo ve el curso «Arquitectura de los sistemas de un telco» (<a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/08-datos-y-transversales.html" target="_blank" rel="noopener">datos y transversales</a>), y la vista de cliente completa, «Sistemas CRM» (<a href="https://aaramirez.github.io/sistemas-crm/02-vista-360-e-integracion.html" target="_blank" rel="noopener">vista 360 e integración</a>).</p></div></section>
+<section><h2>Las relaciones difíciles</h2><div class="prose"><p>El modelo se complica en tres lugares, y los tres ya aparecieron en los cursos de Telco.</p><p><b>Un cliente con varias cuentas.</b> Esteban Molina, el cliente 52410, tiene tres: <code>CF-52410</code> (su casa y la de su madre), <code>CF-52410-2</code> (su panadería, con Hogar 1000 e <b>IP fija</b>: <i>static IP address</i>, una dirección de Internet que no cambia, para que el negocio se encuentre desde afuera) y <code>CF-52410-3</code> (el laboratorio). Si el agente de retención mira «el cliente» y no la cuenta, puede ofrecerle un descuento para la panadería por un problema de la casa. El riesgo se puede sumar por cliente, pero la oferta, el margen y el descuento se deciden por cuenta.</p><p><b>Una dirección con varias unidades.</b> La Torre Acacias es un edificio de 40 departamentos en una sola dirección. La cobertura de un edificio puede decir «sí» mientras que al departamento 7B no le queda puerto libre. El agente de ventas (capítulo 5) consulta cobertura y puerto por unidad, no por edificio.</p><p><b>Un pedido que se parte en órdenes técnicas.</b> El pedido <code>PC-48213</code> de Carmen se descompone en una visita de instalación (<code>OT-61006</code>), una orden de alta en la red (<code>OS-77120</code>) y el comienzo de la facturación. Si el agente mira solo la primera orden terminada, cree que la venta está lista cuando todavía no hay primera factura. Esa es la fuga silenciosa de la que se ocupa el agente de recuperación de activaciones (capítulo 7).</p></div><figure class="fig fig-esquema" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 940 440" role="img" aria-label="Tres relaciones difíciles de los datos: un cliente con tres cuentas, Esteban Molina con las cuentas de su casa, su panadería y el laboratorio; una dirección con muchas unidades, la Torre Acacias con 40 departamentos; y un pedido comercial que se parte en varias órdenes técnicas, el pedido PC-48213 de Carmen">
+<defs><marker id="c12b-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="14" y="14" width="292" height="410" rx="10" class="caja" />
+<text x="28" y="38" class="t t-xs t-b t-m">UN CLIENTE, VARIAS CUENTAS</text>
+<rect x="324" y="14" width="292" height="410" rx="10" class="caja" />
+<text x="338" y="38" class="t t-xs t-b t-m">UNA DIRECCIÓN, VARIAS UNIDADES</text>
+<rect x="634" y="14" width="292" height="410" rx="10" class="caja" />
+<text x="648" y="38" class="t t-xs t-b t-m">UN PEDIDO, VARIAS ÓRDENES</text>
+<rect x="60" y="56" width="200" height="54" rx="10" class="d-casa" />
+<text x="160" y="80" class="t t-b" text-anchor="middle">Cliente 52410</text>
+<text x="160" y="99" class="t" text-anchor="middle" style="font-size:12px">Esteban Molina</text>
+<line x1="160" y1="110" x2="160" y2="128" class="ln" />
+<line x1="36" y1="128" x2="284" y2="128" class="ln" />
+<rect x="36" y="148" width="248" height="54" rx="10" class="d-sis" />
+<text x="48" y="170" class="t t-b t-mono" style="font-size:12px">CF-52410</text>
+<text x="48" y="190" class="t" style="font-size:12px">su casa y la de su madre</text>
+<line x1="160" y1="110" x2="160" y2="128" class="ln" />
+<line x1="36" y1="128" x2="284" y2="128" class="ln" />
+<rect x="36" y="214" width="248" height="54" rx="10" class="d-sis" />
+<text x="48" y="236" class="t t-b t-mono" style="font-size:12px">CF-52410-2</text>
+<text x="48" y="256" class="t" style="font-size:12px">la panadería: Hogar 1000 + IP fija</text>
+<line x1="160" y1="110" x2="160" y2="128" class="ln" />
+<line x1="36" y1="128" x2="284" y2="128" class="ln" />
+<rect x="36" y="280" width="248" height="54" rx="10" class="d-sis" />
+<text x="48" y="302" class="t t-b t-mono" style="font-size:12px">CF-52410-3</text>
+<text x="48" y="322" class="t" style="font-size:12px">el laboratorio</text>
+<text x="28" y="352" class="t t-m" style="font-size:12px">El riesgo se suma por cliente;</text>
+<text x="28" y="370" class="t t-m" style="font-size:12px">la oferta y el descuento se deciden</text>
+<text x="28" y="388" class="t t-m" style="font-size:12px">por cuenta, con su propio margen.</text>
+<rect x="350" y="56" width="240" height="54" rx="10" class="d-casa" />
+<text x="470" y="80" class="t t-b" text-anchor="middle">Torre Acacias</text>
+<text x="470" y="99" class="t" text-anchor="middle" style="font-size:12px">1 dirección, 40 departamentos</text>
+<line x1="470" y1="110" x2="470" y2="130" class="ln" />
+<rect x="358" y="138" width="22" height="22" rx="4" class="caja" />
+<rect x="386" y="138" width="22" height="22" rx="4" class="caja" />
+<rect x="414" y="138" width="22" height="22" rx="4" class="caja" />
+<rect x="442" y="138" width="22" height="22" rx="4" class="caja" />
+<rect x="470" y="138" width="22" height="22" rx="4" class="caja" />
+<rect x="498" y="138" width="22" height="22" rx="4" class="caja" />
+<rect x="526" y="138" width="22" height="22" rx="4" class="caja" />
+<rect x="554" y="138" width="22" height="22" rx="4" class="caja" />
+<rect x="358" y="166" width="22" height="22" rx="4" class="caja" />
+<rect x="386" y="166" width="22" height="22" rx="4" class="caja" />
+<rect x="414" y="166" width="22" height="22" rx="4" class="caja" />
+<rect x="442" y="166" width="22" height="22" rx="4" class="caja" />
+<rect x="470" y="166" width="22" height="22" rx="4" class="caja" />
+<rect x="498" y="166" width="22" height="22" rx="4" class="caja" />
+<rect x="526" y="166" width="22" height="22" rx="4" class="caja" />
+<rect x="554" y="166" width="22" height="22" rx="4" class="caja" />
+<rect x="358" y="194" width="22" height="22" rx="4" class="caja" />
+<rect x="386" y="194" width="22" height="22" rx="4" class="caja" />
+<rect x="414" y="194" width="22" height="22" rx="4" class="caja" />
+<rect x="442" y="194" width="22" height="22" rx="4" class="caja" />
+<rect x="470" y="194" width="22" height="22" rx="4" class="caja" />
+<rect x="498" y="194" width="22" height="22" rx="4" class="caja" />
+<rect x="526" y="194" width="22" height="22" rx="4" class="caja" />
+<rect x="554" y="194" width="22" height="22" rx="4" class="caja" />
+<rect x="358" y="222" width="22" height="22" rx="4" class="caja" />
+<rect x="386" y="222" width="22" height="22" rx="4" class="caja" />
+<rect x="414" y="222" width="22" height="22" rx="4" class="caja" />
+<rect x="442" y="222" width="22" height="22" rx="4" class="caja" />
+<rect x="470" y="222" width="22" height="22" rx="4" class="caja" />
+<rect x="498" y="222" width="22" height="22" rx="4" class="caja" />
+<rect x="526" y="222" width="22" height="22" rx="4" class="caja" />
+<rect x="554" y="222" width="22" height="22" rx="4" class="caja" />
+<rect x="358" y="250" width="22" height="22" rx="4" class="caja" />
+<rect x="386" y="250" width="22" height="22" rx="4" class="caja" />
+<rect x="414" y="250" width="22" height="22" rx="4" class="caja" />
+<rect x="442" y="250" width="22" height="22" rx="4" class="caja" />
+<rect x="470" y="250" width="22" height="22" rx="4" class="caja" />
+<rect x="498" y="250" width="22" height="22" rx="4" class="caja" />
+<rect x="526" y="250" width="22" height="22" rx="4" class="caja" />
+<rect x="554" y="250" width="22" height="22" rx="4" class="caja" />
+<text x="338" y="300" class="t t-m" style="font-size:12px">Una dirección, cuarenta unidades.</text>
+<text x="338" y="330" class="t t-m" style="font-size:12px">Cobertura y puerto libre se</text>
+<text x="338" y="348" class="t t-m" style="font-size:12px">consultan por unidad, no por</text>
+<text x="338" y="366" class="t t-m" style="font-size:12px">edificio: un edificio «cubierto»</text>
+<text x="338" y="384" class="t t-m" style="font-size:12px">puede no tener puerto libre.</text>
+<rect x="660" y="56" width="240" height="54" rx="10" class="d-sis" />
+<text x="780" y="80" class="t t-b" text-anchor="middle">Pedido PC-48213</text>
+<text x="780" y="99" class="t" text-anchor="middle" style="font-size:12px">el alta de Carmen</text>
+<line x1="780" y1="110" x2="780" y2="128" class="ln" />
+<rect x="660" y="148" width="240" height="54" rx="10" class="d-casa" />
+<text x="672" y="170" class="t t-b" style="font-size:13px">Visita OT-61006</text>
+<text x="672" y="190" class="t" style="font-size:12px">instalar en la casa</text>
+<line x1="780" y1="110" x2="780" y2="128" class="ln" />
+<rect x="660" y="214" width="240" height="54" rx="10" class="d-oper" />
+<text x="672" y="236" class="t t-b" style="font-size:13px">Orden OS-77120</text>
+<text x="672" y="256" class="t" style="font-size:12px">alta en la red</text>
+<line x1="780" y1="110" x2="780" y2="128" class="ln" />
+<rect x="660" y="280" width="240" height="54" rx="10" class="d-sis" />
+<text x="672" y="302" class="t t-b" style="font-size:13px">Primera factura</text>
+<text x="672" y="322" class="t" style="font-size:12px">empezar a cobrar</text>
+<text x="652" y="352" class="t t-m" style="font-size:12px">El pedido está «completo» cuando</text>
+<text x="652" y="370" class="t t-m" style="font-size:12px">termina la última orden, no la primera.</text>
+<text x="652" y="388" class="t t-m" style="font-size:12px">Mirar solo una da una venta falsa.</text>
+</svg></div><figcaption><b>Tres relaciones difíciles.</b> A la izquierda, un cliente (Esteban Molina) con tres cuentas, cada una con su propio plan y su propio margen. En el centro, una dirección (Torre Acacias) con cuarenta unidades: la cobertura y el puerto libre se consultan por unidad. A la derecha, un pedido (<code>PC-48213</code>) que se parte en tres órdenes; el pedido está completo solo cuando termina la última.</figcaption></figure></section>
+<section><h2>Reglas de calidad</h2><div class="prose"><p>Un dato puede ser correcto en el sistema donde nació y llegar mal al agente. Las <b>reglas de calidad</b> (<i>data quality rules</i>) son comprobaciones automáticas que se corren sobre los datos antes de usarlos, con un responsable que atiende las alertas. Las que más importan para los agentes son cuatro:</p><div class="tbl"><table><thead><tr><th>Regla</th><th>Qué comprueba</th><th>Ejemplo de falla</th><th>Qué provoca</th></tr></thead><tbody><tr><td>Unicidad</td><td>Una entidad, un identificador</td><td>El mismo cliente repetido en dos filas</td><td>Dos ofertas a la misma persona, o un riesgo partido en dos</td></tr><tr><td>Consistencia temporal</td><td>Los hechos ocurren en orden</td><td>Una baja anterior al alta</td><td>Un modelo que aprende de una historia imposible</td></tr><tr><td>Frescura por fuente</td><td>El dato no es más viejo de lo que su fuente tolera</td><td>La señal de la <b>ONT</b> (<i>Optical Network Terminal</i>, terminal de red óptica: el equipo de la casa) leída hace tres días</td><td>Un diagnóstico sobre un problema que ya no existe</td></tr><tr><td>Contradicciones</td><td>Dos fuentes no se desmienten</td><td>Un plan Hogar 200 con un cargo mensual de US$65</td><td>Una cotización o un cobro equivocados</td></tr></tbody></table></div><p>La <b>frescura</b> (<i>freshness</i>) no es la misma para todo. Los datos de la red se aceptan por minutos; el contrato y la facturación, según la consistencia de su sistema (a veces horas); la segmentación, que se recalcula cada noche, puede ser de un día. Por eso, cada dato en el paquete de contexto del capítulo 11 lleva su fecha de lectura.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Generar datos simulados de Fibra Ejemplo y buscar sus defectos</h3></div><p>Vas a generar 100.000 clientes simulados con semilla fija (el mismo resultado en cualquier computadora), sembrarles cuatro defectos y escribir las comprobaciones que los encuentran. Necesitas Python 3.9 o más reciente y un entorno virtual. No usa claves ni datos reales.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python -m venv agentes-venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>agentes-venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy pandas scikit-learn</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv agentes-venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source agentes-venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy pandas scikit-learn</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda el siguiente bloque como <code>fibra_datos.py</code>: es el generador que usarás en este capítulo y en el de experimentos.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import numpy as np</span>
+<span class="ln">import pandas as pd</span>
+<span class="ln"></span>
+<span class="ln">PRECIO = {"Hogar 200": 30, "Hogar 500": 45, "Hogar 1000": 65}</span>
+<span class="ln">CENTRALES = ["Centro", "Norte", "Sur", "Este", "Oeste", "Puerto", "Lago", "Valle"]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def generar(n=100_000, semilla=2026, defectos=False):</span>
+<span class="ln">    rng = np.random.default_rng(semilla)</span>
+<span class="ln">    df = pd.DataFrame({"cliente": np.arange(40_000, 40_000 + n)})</span>
+<span class="ln">    df["central"] = rng.choice(CENTRALES, n)</span>
+<span class="ln">    df["plan"] = rng.choice(list(PRECIO), n, p=[0.52, 0.38, 0.10])</span>
+<span class="ln">    df["arpu"] = (df["plan"].map(PRECIO) + 7 * (rng.random(n) &lt; 0.15)</span>
+<span class="ln">                  + 12 * (rng.random(n) &lt; 0.12) + 8 * (rng.random(n) &lt; 0.04))</span>
+<span class="ln">    df["antig_meses"] = np.minimum(rng.exponential(24, n) + 1, 72).round()</span>
+<span class="ln">    riesgo_central = dict(zip(CENTRALES, rng.lognormal(0, 0.4, 8)))</span>
+<span class="ln">    df["cortes_30d"] = rng.poisson(0.25 * df["central"].map(riesgo_central))</span>
+<span class="ln">    df["tickets_30d"] = rng.poisson(0.3 + 0.5 * df["cortes_30d"])</span>
+<span class="ln">    df["senal_ont_dbm"] = np.clip(rng.normal(-21.5, 1.6, n), -27.5, -17).round(1)</span>
+<span class="ln">    df["mora_dias"] = np.where(rng.random(n) &lt; 0.10, rng.exponential(12, n), 0).round()</span>
+<span class="ln">    df["fin_promo_30d"] = (rng.random(n) &lt; 0.08).astype(int)</span>
+<span class="ln">    df["permanencia_meses"] = np.where(rng.random(n) &lt; 0.6, rng.integers(1, 13, n), 0)</span>
+<span class="ln">    df["mes_corte"] = rng.integers(1, 7, n)</span>
+<span class="ln">    z = (0.55 * df["cortes_30d"] + 0.35 * df["tickets_30d"] + 1.0 * (df["senal_ont_dbm"] &lt; -25)</span>
+<span class="ln">         + 0.04 * df["mora_dias"] + 0.9 * df["fin_promo_30d"] - 0.02 * df["antig_meses"]</span>
+<span class="ln">         + 0.012 * (df["arpu"] - 42) - 0.5 * (df["permanencia_meses"] &gt; 0)</span>
+<span class="ln">         + rng.normal(0, 0.8, n))</span>
+<span class="ln">    lo, hi = -12.0, 0.0</span>
+<span class="ln">    for _ in range(60):  # ajusta la base para que la baja a 90 días sea 1-(1-0,015)^3</span>
+<span class="ln">        b = (lo + hi) / 2</span>
+<span class="ln">        if (1 / (1 + np.exp(-(z + b)))).mean() &gt; 1 - 0.985 ** 3:</span>
+<span class="ln">            hi = b</span>
+<span class="ln">        else:</span>
+<span class="ln">            lo = b</span>
+<span class="ln">    df["baja_90d"] = (rng.random(n) &lt; 1 / (1 + np.exp(-(z + b)))).astype(int)</span>
+<span class="ln">    df["fecha_corte"] = pd.to_datetime("2026-" + df["mes_corte"].astype(str).str.zfill(2) + "-01")</span>
+<span class="ln">    df["fecha_alta"] = df["fecha_corte"] - pd.to_timedelta(df["antig_meses"] * 30, unit="D")</span>
+<span class="ln">    df["fecha_baja"] = df["fecha_corte"] + pd.to_timedelta(rng.integers(1, 91, n), unit="D")</span>
+<span class="ln">    df.loc[df["baja_90d"] == 0, "fecha_baja"] = pd.NaT</span>
+<span class="ln">    df["red_leida_hace_h"] = rng.exponential(2, n).round(1)</span>
+<span class="ln">    if defectos:</span>
+<span class="ln">        df.loc[rng.choice(n, 120, replace=False), "cliente"] = 40_007</span>
+<span class="ln">        df.loc[rng.choice(df.index[df["baja_90d"] == 1], 60, replace=False), "fecha_baja"] = pd.Timestamp("2020-01-15")</span>
+<span class="ln">        df.loc[rng.choice(df.index[df["plan"] == "Hogar 200"], 40, replace=False), "arpu"] = 65.0</span>
+<span class="ln">        df.loc[rng.choice(n, 300, replace=False), "red_leida_hace_h"] = 72.0</span>
+<span class="ln">    return df</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 46 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ahora guarda este otro como <code>calidad.py</code> y córrelo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from fibra_datos import generar, PRECIO</span>
+<span class="ln"></span>
+<span class="ln">df = generar(defectos=True)</span>
+<span class="ln">print("clientes:", len(df), "| ARPU medio: US$", round(df["arpu"].mean(), 2))</span>
+<span class="ln">print("baja a 90 días: ", round(100 * df["baja_90d"].mean(), 2), "%")</span>
+<span class="ln"></span>
+<span class="ln">print("1. Unicidad: clientes repetidos:", df["cliente"].duplicated().sum())</span>
+<span class="ln">mal = df[df["fecha_baja"] &lt; df["fecha_alta"]]</span>
+<span class="ln">print("2. Consistencia temporal: baja antes del alta:", len(mal))</span>
+<span class="ln">extras = df["arpu"] - df["plan"].map(PRECIO)  # lo máximo que suman Voz, TV y malla es 27</span>
+<span class="ln">print("3. Contradicción de precio: ARPU mayor que plan + 27:", (extras &gt; 27).sum())</span>
+<span class="ln">print("4. Frescura: datos de red con más de 24 h:", (df["red_leida_hace_h"] &gt; 24).sum())</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python calidad.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 calidad.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara el ARPU medio y la baja a 90 días con los del escenario del curso (US$42 y 1,5 % mensual).</span></li><li><span>Cambia <code>defectos=True</code> por <code>defectos=False</code> y vuelve a correr: ¿qué cuentas dan cero?</span></li><li><span>Agrega una quinta comprobación: ¿cuántos clientes tienen una señal de la ONT peor que −27 dBm, el límite de la ONT clase B+? (Para el generador, unos 22.)</span></li></ol><p><b>Qué observar:</b> los números salen iguales en cualquier computadora porque la semilla es fija: el ARPU medio queda cerca de US$42 y la baja a 90 días en 4,4 %. Con los defectos sembrados aparecen 120 clientes repetidos, 60 bajas anteriores al alta, 40 planes Hogar 200 con un ARPU imposible y 301 lecturas de red de más de 24 horas (300 sembradas más una que cae sola, por azar). Sin los defectos, las tres primeras dan cero y la de frescura, una sola. Una regla de calidad no arregla nada: avisa, y alguien con nombre debe responder.</p></div></section>
+<section><h2>Eventos ocurridos y eventos recibidos: no contaminar un modelo con el futuro</h2><div class="prose"><p>Hay un error de datos que no se ve en ninguna tabla y que arruina más modelos que ningún otro: <b>la fuga del futuro</b> (<i>data leakage</i>, fuga de datos), que ocurre cuando el modelo aprende con información que en el momento de predecir todavía no existía.</p><p>El origen es una confusión entre dos fechas que todo evento tiene. <b>Ocurrió</b> (<i>occurred_at</i>): cuándo pasó realmente en el mundo. <b>Se recibió</b> (<i>received_at</i>): cuándo lo supo el sistema. Entre las dos hay un retraso que puede ser de minutos (una alarma de la red) o de días (un técnico que carga la orden al terminar la semana). Para entrenar un modelo hay que reconstruir lo que el sistema <b>sabía</b> en una fecha pasada, la «foto» de ese día, y la foto solo puede incluir eventos <b>recibidos</b> hasta esa fecha.</p></div><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 940 440" role="img" aria-label="Línea de tiempo de eventos ocurridos frente a eventos recibidos: la foto de entrenamiento se toma el día 0; un ticket ocurrido el día menos 3 se registró el día 2, tarde, y todavía no existía para el sistema; la baja del día 40 y la ONT retirada del día 45 son futuro y no pueden usarse como datos del modelo">
+<defs><marker id="c12c-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="c12c-fl-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="150.0" y="60" width="188.0" height="330" rx="6" class="c-enl" style="fill-opacity:.35"/>
+<rect x="338.0" y="60" width="564.0" height="330" rx="6" class="c-fis" style="fill-opacity:.25"/>
+<text x="160.0" y="80" class="t t-xs t-b k-enl">LO QUE EL MODELO PUEDE USAR</text>
+<text x="348.0" y="80" class="t t-xs t-b k-fis">FUTURO: PROHIBIDO COMO DATO</text>
+<line x1="338.0" y1="56" x2="338.0" y2="394" class="ln s-warm" style="stroke-width:2.4;stroke-dasharray:6 4"/>
+<text x="338.0" y="44" class="t t-xs t-b k-warm" text-anchor="middle">FOTO DE ENTRENAMIENTO · DÍA 0</text>
+<text x="20" y="124" class="t t-xs t-b t-m">LO QUE PASÓ</text>
+<text x="20" y="138" class="t t-xs t-m">(occurred_at)</text>
+<text x="20" y="254" class="t t-xs t-b t-m">LO QUE EL SISTEMA</text>
+<text x="20" y="268" class="t t-xs t-m">SUPO (received_at)</text>
+<line x1="150" y1="160" x2="910" y2="160" class="ln" />
+<line x1="150" y1="290" x2="910" y2="290" class="ln" />
+<rect x="237.0" y="153" width="14" height="14" rx="7" class="d-oper" />
+<rect x="246.4" y="283" width="14" height="14" rx="7" class="d-oper" />
+<line x1="244.0" y1="168" x2="253.4" y2="282" class="ln ln-d" marker-end="url(#c12c-fl)"/>
+<text x="244.0" y="148" class="t t-s" text-anchor="middle" style="font-size:12px">Corte de fibra</text>
+<text x="253.4" y="318" class="t t-s t-m" text-anchor="middle" style="font-size:12px">día −9</text>
+<text x="244.0" y="188" class="t t-s t-m" text-anchor="middle" style="font-size:12px">día −10</text>
+<rect x="302.8" y="153" width="14" height="14" rx="7" class="d-casa" />
+<rect x="349.8" y="283" width="14" height="14" rx="7" class="d-casa" />
+<line x1="309.8" y1="168" x2="356.8" y2="282" class="ln ln-d" marker-end="url(#c12c-fl)"/>
+<text x="309.8" y="126" class="t t-s" text-anchor="middle" style="font-size:12px">Ticket abierto</text>
+<text x="356.8" y="318" class="t t-s t-m" text-anchor="middle" style="font-size:12px">día +2</text>
+<text x="309.8" y="188" class="t t-s t-m" text-anchor="middle" style="font-size:12px">día −3</text>
+<rect x="707.0" y="153" width="14" height="14" rx="7" class="d-sis" />
+<rect x="744.6" y="283" width="14" height="14" rx="7" class="d-sis" />
+<line x1="714.0" y1="168" x2="751.6" y2="282" class="ln ln-d" marker-end="url(#c12c-fl)"/>
+<text x="714.0" y="148" class="t t-s" text-anchor="middle" style="font-size:12px">Baja del cliente</text>
+<text x="751.6" y="318" class="t t-s t-m" text-anchor="middle" style="font-size:12px">día +44</text>
+<text x="714.0" y="188" class="t t-s t-m" text-anchor="middle" style="font-size:12px">día +40</text>
+<rect x="754.0" y="153" width="14" height="14" rx="7" class="d-sis" />
+<rect x="791.6" y="283" width="14" height="14" rx="7" class="d-sis" />
+<line x1="761.0" y1="168" x2="798.6" y2="282" class="ln ln-d" marker-end="url(#c12c-fl)"/>
+<text x="761.0" y="126" class="t t-s" text-anchor="middle" style="font-size:12px">ONT retirada</text>
+<text x="798.6" y="318" class="t t-s t-m" text-anchor="middle" style="font-size:12px">día +49</text>
+<text x="761.0" y="188" class="t t-s t-m" text-anchor="middle" style="font-size:12px">día +45</text>
+<text x="370.8" y="342" class="t" style="font-size:12px">llegó tarde: el día 0 todavía</text>
+<text x="370.8" y="360" class="t" style="font-size:12px">no existía para el sistema</text>
+<line x1="338.0" y1="408" x2="902.0" y2="408" class="ln s-warm" style="stroke-width:3" marker-end="url(#c12c-fl-w)"/>
+<text x="344.0" y="428" class="t" style="font-size:12px">ventana de la etiqueta: ¿se da de baja en los próximos 90 días?</text>
+</svg></div><figcaption><b>Ocurrido frente a recibido.</b> Arriba, lo que pasó (fila de ocurrencia); abajo, lo que el sistema supo (fila de recepción), con una flecha punteada de cada evento a su registro. La foto de entrenamiento se toma el día 0. A su izquierda, lo que el modelo puede usar. A su derecha, el futuro: la baja del día 40 y la ONT retirada del día 45 no pueden ser datos de entrada. Y el ticket abierto el día −3 llegó al sistema el día 2: ocurrió antes de la foto, pero el sistema todavía no lo sabía, así que tampoco debe entrar.</figcaption></figure><div class="prose"><p>Los datos que filtran el futuro suelen ser «inocentes»: la ONT retirada por un técnico (se retira <i>después</i> de la baja), la última factura en cero (se emite <i>después</i> de que el servicio terminó), el tráfico que cae a cero (porque ya no hay cliente). El modelo los adora: predicen la baja casi perfectamente, porque son la baja. Y el día que se usa de verdad, ninguno existe aún.</p><p>Hay dos hábitos que lo evitan. <b>Uno</b>: cada dato de entrada se calcula «a la fecha de la foto» con eventos recibidos hasta ese día. <b>Dos</b>: el entrenamiento y la prueba se separan <b>por fecha</b> (se entrena con los meses antiguos y se prueba con los recientes), no al azar. Con un sorteo, un cliente de la prueba puede estar rodeado de datos de su propio futuro.</p><p>Mira cómo se infla un modelo cuando se deja pasar el futuro, y cómo se desinfla al ponerlo a trabajar.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fuga del futuro</h3></div><p class="hint">Entrena un modelo de churn con datos simulados y deja entrar, día a día, información posterior a la baja: el tráfico en cero (3 días después), la ONT retirada (5) y la última factura en cero (20). Compara su precisión en el laboratorio con la que tendría el día de usarlo, cuando esos datos aún no existen.</p><style>
+[id="12-lab-2"] .g12b-barras{display:grid;gap:8px}
+[id="12-lab-2"] .g12b-b{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:.86rem}
+[id="12-lab-2"] .g12b-b .pista{height:20px;border-radius:5px;background:var(--grid);border:1px solid var(--line);overflow:hidden;position:relative}
+[id="12-lab-2"] .g12b-b .pista i{display:block;height:100%;transition:width .15s}
+[id="12-lab-2"] .g12b-b .pista u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.5}
+[id="12-lab-2"] .g12b-b b{font:700 .9rem var(--f-mono);text-align:right}
+[id="12-lab-2"] .g12b-pesos{display:grid;gap:3px}
+[id="12-lab-2"] .g12b-p{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:8px;align-items:center;font-size:.8rem}
+[id="12-lab-2"] .g12b-p .pista{height:12px;border-radius:3px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+[id="12-lab-2"] .g12b-p .pista i{display:block;height:100%}
+[id="12-lab-2"] .g12b-h{font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+</style>
+<div class="ctls">
+  <label class="ctl">Días posteriores a la baja que se dejan entrar <output id="g12b-lv">0 días</output><input type="range" id="g12b-l" min="0" max="30" step="1" value="0" aria-label="Días de datos posteriores a la baja que entran al entrenamiento"></label>
+</div>
+<p class="hint" id="g12b-nota"></p>
+<div class="g12b-barras" id="g12b-bar"></div>
+<p class="g12b-h">Qué aprendió el modelo (peso de cada dato)</p>
+<div class="g12b-pesos" id="g12b-pesos"></div>
+<div class="readout texto" id="g12b-out" aria-live="polite"></div>
+<p class="hint">Datos simulados con semilla fija: 6.000 clientes con una baja a 90 días de 4,4 %. Entrenamiento con el 70 % más antiguo y prueba con el 30 % más reciente. La línea vertical de cada barra marca el 0,5 del azar.</p></div></section>
+<section><h2>Los cinco modelos</h2><div class="prose"><p>Los agentes usan cinco modelos predictivos. Cada uno responde una pregunta distinta, se entrena con una <b>etiqueta</b> (<i>label</i>, la respuesta correcta conocida que el modelo aprende a predecir) distinta y tiene su propia trampa.</p></div><figure class="fig fig-comparacion" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 940 470" role="img" aria-label="Tabla de los cinco modelos predictivos de los agentes con su pregunta, su etiqueta, su trampa y el agente que los usa: churn, propensión, uplift, fallout y anomalías de facturación">
+<defs></defs>
+<text x="18" y="28" class="t t-xs t-b t-m">MODELO</text>
+<text x="158" y="28" class="t t-xs t-b t-m">PREGUNTA</text>
+<text x="383" y="28" class="t t-xs t-b t-m">ETIQUETA (LO QUE SE PREDICE)</text>
+<text x="588" y="28" class="t t-xs t-b t-m">TRAMPA</text>
+<text x="798" y="28" class="t t-xs t-b t-m">AGENTE</text>
+<rect x="14" y="40" width="130" height="78" rx="10" class="c-apl" />
+<text x="26" y="86" class="t t-b">Churn</text>
+<rect x="154" y="40" width="215" height="78" rx="10" class="caja" />
+<text x="166" y="72" class="t" style="font-size:13px">¿Se dará de baja</text>
+<text x="166" y="94" class="t" style="font-size:13px">en los próximos meses?</text>
+<rect x="379" y="40" width="195" height="78" rx="10" class="caja" />
+<text x="391" y="72" class="t" style="font-size:13px">Baja voluntaria</text>
+<text x="391" y="94" class="t" style="font-size:13px">dentro de 90 días</text>
+<rect x="584" y="40" width="200" height="78" rx="10" class="caja" />
+<text x="596" y="72" class="t" style="font-size:13px">Usar datos de después</text>
+<text x="596" y="94" class="t" style="font-size:13px">de la baja</text>
+<rect x="794" y="40" width="126" height="78" rx="10" class="caja" />
+<text x="806" y="84" class="t t-b" style="font-size:12px">Retención</text>
+<rect x="14" y="126" width="130" height="78" rx="10" class="c-tra" />
+<text x="26" y="172" class="t t-b">Propensión</text>
+<rect x="154" y="126" width="215" height="78" rx="10" class="caja" />
+<text x="166" y="158" class="t" style="font-size:13px">¿Es probable que</text>
+<text x="166" y="180" class="t" style="font-size:13px">compre o suba de plan?</text>
+<rect x="379" y="126" width="195" height="78" rx="10" class="caja" />
+<text x="391" y="158" class="t" style="font-size:13px">Alta o cambio de</text>
+<text x="391" y="180" class="t" style="font-size:13px">plan confirmado</text>
+<rect x="584" y="126" width="200" height="78" rx="10" class="caja" />
+<text x="596" y="158" class="t" style="font-size:13px">Confundirla con el</text>
+<text x="596" y="180" class="t" style="font-size:13px">efecto de ofrecer</text>
+<rect x="794" y="126" width="126" height="78" rx="10" class="caja" />
+<text x="806" y="170" class="t t-b" style="font-size:12px">Venta, oferta</text>
+<rect x="14" y="212" width="130" height="78" rx="10" class="c-enl" />
+<text x="26" y="258" class="t t-b">Uplift</text>
+<rect x="154" y="212" width="215" height="78" rx="10" class="caja" />
+<text x="166" y="244" class="t" style="font-size:13px">¿Cuánto cambia la oferta</text>
+<text x="166" y="266" class="t" style="font-size:13px">lo que el cliente hace?</text>
+<rect x="379" y="212" width="195" height="78" rx="10" class="caja" />
+<text x="391" y="244" class="t" style="font-size:13px">Diferencia entre</text>
+<text x="391" y="266" class="t" style="font-size:13px">tratados y control</text>
+<rect x="584" y="212" width="200" height="78" rx="10" class="caja" />
+<text x="596" y="244" class="t" style="font-size:13px">Sin experimento no</text>
+<text x="596" y="266" class="t" style="font-size:13px">se puede estimar</text>
+<rect x="794" y="212" width="126" height="78" rx="10" class="caja" />
+<text x="806" y="256" class="t t-b" style="font-size:12px">Retención, oferta</text>
+<rect x="14" y="298" width="130" height="78" rx="10" class="c-fis" />
+<text x="26" y="344" class="t t-b">Fallout</text>
+<rect x="154" y="298" width="215" height="78" rx="10" class="caja" />
+<text x="166" y="330" class="t" style="font-size:13px">¿Este pedido se</text>
+<text x="166" y="352" class="t" style="font-size:13px">atascará antes de facturar?</text>
+<rect x="379" y="298" width="195" height="78" rx="10" class="caja" />
+<text x="391" y="330" class="t" style="font-size:13px">Orden sin activar</text>
+<text x="391" y="352" class="t" style="font-size:13px">dentro del plazo</text>
+<rect x="584" y="298" width="200" height="78" rx="10" class="caja" />
+<text x="596" y="330" class="t" style="font-size:13px">Fotos de estados</text>
+<text x="596" y="352" class="t" style="font-size:13px">históricos mal tomadas</text>
+<rect x="794" y="298" width="126" height="78" rx="10" class="caja" />
+<text x="806" y="342" class="t t-b" style="font-size:12px">Activaciones</text>
+<rect x="14" y="384" width="130" height="78" rx="10" class="c-red" />
+<text x="26" y="430" class="t t-b">Anomalías</text>
+<rect x="154" y="384" width="215" height="78" rx="10" class="caja" />
+<text x="166" y="416" class="t" style="font-size:13px">¿Esta factura o este</text>
+<text x="166" y="438" class="t" style="font-size:13px">servicio es incoherente?</text>
+<rect x="379" y="384" width="195" height="78" rx="10" class="caja" />
+<text x="391" y="416" class="t" style="font-size:13px">Hallazgo validado</text>
+<text x="391" y="438" class="t" style="font-size:13px">por una persona</text>
+<rect x="584" y="384" width="200" height="78" rx="10" class="caja" />
+<text x="596" y="416" class="t" style="font-size:13px">Falsos positivos</text>
+<text x="596" y="438" class="t" style="font-size:13px">y reversas</text>
+<rect x="794" y="384" width="126" height="78" rx="10" class="caja" />
+<text x="806" y="428" class="t t-b" style="font-size:12px">Ingresos</text>
+</svg></div><figcaption><b>Los cinco modelos.</b> Una fila por modelo, con su pregunta, su etiqueta, su trampa y el agente que lo usa: churn (retención), propensión (venta y oferta), uplift (retención y oferta), fallout (activaciones) y anomalías (ingresos).</figcaption></figure><div class="prose"><ul><li><b>Churn</b>: estima la probabilidad de que un cliente se dé de baja voluntariamente dentro de una ventana, aquí 90 días. La etiqueta es esa baja. La trampa, la del apartado anterior: usar datos de después de la baja.</li><li><b>Propensión</b>: estima qué tan probable es que un cliente compre o suba de plan. La etiqueta es el alta o el cambio confirmado. La trampa: confundir «probable que acepte» con «aceptaría por la oferta». Elena Paredes subió de plan con la campaña «Sube a 500»; que lo haya hecho no prueba que no lo habría hecho sola.</li><li><b>Uplift</b>: estima cuánto cambia la decisión de un cliente por recibir la oferta. No tiene etiqueta observable por cliente: nunca se ve al mismo cliente con y sin oferta. Se estima comparando tratados con un grupo de control, y exige datos de un experimento (capítulo 13).</li><li><b>Fallout</b> (<i>fallout</i>, pedidos que no llegan a activarse): estima el riesgo de que un pedido se atasque. La etiqueta es «no se activó dentro del plazo». La trampa: usar el estado actual del pedido en lugar de la foto del día en que se predijo, que es la fuga del futuro otra vez.</li><li><b>Anomalías de facturación</b> (<i>billing anomalies</i>): señala facturas o servicios incoherentes. La etiqueta es un hallazgo que una persona validó. La trampa: los falsos positivos, que cuestan revisión, y las reversas, que cuestan clientes (capítulo 8).</li></ul></div></section>
+<section><h2>Riesgo, propensión y uplift: tres preguntas sobre el mismo cliente</h2><div class="prose"><p>Los tres modelos hablan del mismo cliente y se confunden constantemente. La diferencia está en la pregunta:</p><div class="tbl"><table><thead><tr><th>Modelo</th><th>Pregunta</th><th>Héctor Salinas</th><th>Elena Paredes</th></tr></thead><tbody><tr><td>Riesgo (churn)</td><td>¿Se irá?</td><td>Alto: sin Internet desde las 8:40</td><td>Bajo</td></tr><tr><td>Propensión</td><td>¿Comprará o aceptará?</td><td>Poca: está molesto</td><td>Alta</td></tr><tr><td>Uplift</td><td>¿Cambia algo si le ofrezco?</td><td>Quizá sí, pero con una visita, no con un descuento</td><td>Dudoso: ¿habría subido sola?</td></tr></tbody></table></div><p>Para ver por qué no son lo mismo, piensa en cuatro tipos de cliente según lo que le pasaría <b>con y sin</b> la oferta:</p><ul><li><b>Persuadibles</b> (<i>persuadables</i>): se irían sin oferta y se quedan con ella. A ellos se les ofrece. Rosa Aguirre, la clienta que se fue en agosto por una oferta de la competencia, es el ejemplo: un agente que la hubiera visto a tiempo habría cambiado el final.</li><li><b>Seguros</b> (<i>sure things</i>): se quedan de todos modos. Tratarlos solo regala margen.</li><li><b>Perdidos</b> (<i>lost causes</i>): se van pase lo que pase, por ejemplo porque se mudan fuera de la cobertura. Tratarlos es tirar el costo de la oferta.</li><li><b>No molestar</b> (<i>sleeping dogs</i>): se quedan si nadie los toca; el contacto les recuerda que podían irse, que la permanencia terminó o que podían pedir más. Para ellos la oferta resta.</li></ul></div><figure class="fig fig-comparacion" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 520" role="img" aria-label="Los cuatro tipos de cliente según su respuesta a una oferta: en un plano donde el eje horizontal es la probabilidad de quedarse sin oferta y el eje vertical la probabilidad de quedarse con oferta, los persuadibles están arriba a la izquierda, los seguros arriba a la derecha, los perdidos abajo a la izquierda y los que no hay que molestar abajo a la derecha">
+<defs><marker id="c12e-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="110" y="40" width="190.0" height="190.0" rx="0" class="c-enl" style="fill-opacity:.7"/>
+<rect x="300.0" y="40" width="190.0" height="190.0" rx="0" class="caja" />
+<rect x="110" y="230.0" width="190.0" height="190.0" rx="0" class="caja" style="fill:var(--grid)"/>
+<rect x="300.0" y="230.0" width="190.0" height="190.0" rx="0" class="c-fis" style="fill-opacity:.7"/>
+<line x1="110" y1="420" x2="490" y2="40" class="ln ln-d" />
+<text x="205.0" y="123.6" class="t t-b" text-anchor="middle">Persuadibles</text>
+<text x="205.0" y="145.6" class="t" text-anchor="middle" style="font-size:12px">a ellos se les ofrece</text>
+<text x="395.0" y="123.6" class="t t-b" text-anchor="middle">Seguros</text>
+<text x="395.0" y="145.6" class="t" text-anchor="middle" style="font-size:12px">se quedan igual</text>
+<text x="205.0" y="313.59999999999997" class="t t-b" text-anchor="middle">Perdidos</text>
+<text x="205.0" y="335.59999999999997" class="t" text-anchor="middle" style="font-size:12px">se van igual</text>
+<text x="395.0" y="313.59999999999997" class="t t-b" text-anchor="middle">No molestar</text>
+<text x="395.0" y="335.59999999999997" class="t" text-anchor="middle" style="font-size:12px">la oferta los empuja</text>
+<text x="395.0" y="353.59999999999997" class="t" text-anchor="middle" style="font-size:12px">a irse</text>
+<text x="300.0" y="448" class="t t-b" text-anchor="middle">se queda si NO le ofrecemos nada →</text>
+<text x="300.0" y="468" class="t t-m" text-anchor="middle" style="font-size:12px">(probabilidad de quedarse, de 0 % a 100 %)</text>
+<text transform="translate(40,230.0) rotate(-90)" text-anchor="middle" class="t t-b">se queda si le ofrecemos →</text>
+<text x="560" y="70" class="t t-b k-enl">Persuadibles</text>
+<text x="560" y="90" class="t t-m" style="font-size:12px">Se irían sin oferta y se quedan con ella.</text>
+<text x="560" y="108" class="t t-m" style="font-size:12px">Rosa Aguirre, si la hubieran visto</text>
+<text x="560" y="126" class="t t-m" style="font-size:12px">a tiempo, antes de agosto.</text>
+<text x="560" y="164" class="t t-b ">Seguros</text>
+<text x="560" y="184" class="t t-m" style="font-size:12px">Se quedan de todos modos. Tratarlos</text>
+<text x="560" y="202" class="t t-m" style="font-size:12px">solo regala margen.</text>
+<text x="560" y="240" class="t t-b ">Perdidos</text>
+<text x="560" y="260" class="t t-m" style="font-size:12px">Se van hagas lo que hagas: se mudan</text>
+<text x="560" y="278" class="t t-m" style="font-size:12px">fuera de la cobertura, por ejemplo.</text>
+<text x="560" y="316" class="t t-b k-fis">No molestar</text>
+<text x="560" y="336" class="t t-m" style="font-size:12px">El contacto les recuerda que pueden irse</text>
+<text x="560" y="354" class="t t-m" style="font-size:12px">o que la permanencia ya terminó.</text>
+<text x="560" y="400" class="t t-b" style="font-size:13px">El modelo de churn ve la mitad izquierda</text>
+<text x="560" y="420" class="t" style="font-size:12px">(los que se irían): persuadibles y perdidos</text>
+<text x="560" y="438" class="t" style="font-size:12px">juntos. El de uplift busca solo el cuadrante</text>
+<text x="560" y="456" class="t" style="font-size:12px">de arriba a la izquierda.</text>
+</svg></div><figcaption><b>Los cuatro tipos de cliente.</b> El eje horizontal es la probabilidad de quedarse sin oferta; el vertical, con oferta. Arriba a la izquierda, los persuadibles (la oferta ayuda); arriba a la derecha, los seguros; abajo a la izquierda, los perdidos; abajo a la derecha, los que no hay que molestar (la oferta perjudica). A la derecha, qué significa cada cuadrante y qué ve cada modelo: el de churn mira la mitad izquierda, donde conviven persuadibles y perdidos; el de uplift busca solo el cuadrante de arriba a la izquierda.</figcaption></figure><div class="prose"><p>Un modelo de riesgo ve a los persuadibles y a los perdidos como iguales: los dos «se irán». Uno de propensión ve a los seguros como clientes excelentes: aceptan cualquier cosa. Solo uno de uplift distingue a quién le sirve de verdad la oferta, y solo se puede construir con un experimento. Con los números del piloto de los capítulos 4 y 13 (bajas a 90 días de 12,0 % en control y 9,0 % en tratados) el efecto promedio es de 3,0 puntos. Ese promedio puede esconder, por ejemplo, un efecto de +7 puntos en la mitad de los clientes, cero en el 40 % y −5 puntos en el 10 % que no se debía molestar: 0,5 × 7 + 0,4 × 0 + 0,1 × (−5) = 3,0. Los números de esta descomposición son ilustrativos; lo que importa es que un promedio positivo puede ocultar una subpoblación a la que se está perjudicando.</p><p>Mueve el criterio con el que el modelo elige a quién ofrecer y mira qué efecto total se obtiene.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cuatro tipos de cliente</h3></div><p class="hint">Sesenta clientes simulados en el plano de «se queda sin oferta» y «se queda con oferta». Elige si el modelo escoge por riesgo, por propensión o por uplift y cuántos clientes se pueden tratar, y mira a qué tipos de cliente llega la oferta y cuántas bajas se evitan por cada 100 tratados.</p><style>
+[id="12-lab-1"] svg{width:100%;max-width:560px;height:auto;display:block;margin:0 auto;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="12-lab-1"] svg .g12a-q{fill:var(--grid);opacity:.5}
+[id="12-lab-1"] svg .g12a-q.pers{fill:var(--good-soft);opacity:1}
+[id="12-lab-1"] svg .g12a-q.nom{fill:var(--warm-soft);opacity:1}
+[id="12-lab-1"] svg .g12a-ej{stroke:var(--muted);stroke-width:1.2}
+[id="12-lab-1"] svg .g12a-tx{fill:var(--muted);font-size:12px}
+[id="12-lab-1"] svg .g12a-qt{fill:var(--ink);font-size:13px;font-weight:700}
+[id="12-lab-1"] svg .g12a-d{stroke:var(--card);stroke-width:1.2}
+[id="12-lab-1"] svg .g12a-sel{fill:none;stroke:var(--ink);stroke-width:2.4}
+[id="12-lab-1"] .g12a-ley{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--muted)}
+[id="12-lab-1"] .g12a-ley span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+[id="12-lab-1"] .g12a-tab{width:100%;border-collapse:collapse;font-size:.84rem}
+[id="12-lab-1"] .g12a-tab th,[id="12-lab-1"] .g12a-tab td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--f-mono)}
+[id="12-lab-1"] .g12a-tab th:first-child,[id="12-lab-1"] .g12a-tab td:first-child{text-align:left;font-family:var(--f-display)}
+[id="12-lab-1"] .g12a-tab th{font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>El modelo elige a los clientes por su
+    <select id="g12a-m">
+      <option value="r">Riesgo de baja (quien más se iría)</option>
+      <option value="p">Propensión (quien más probablemente aceptaría la oferta)</option>
+      <option value="u">Uplift (a quien más le cambia la oferta)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Clientes a los que se puede ofrecer (de 60) <output id="g12a-nv">15</output><input type="range" id="g12a-n" min="3" max="30" step="1" value="15" aria-label="Cuántos clientes se pueden tratar"></label>
+</div>
+<svg id="g12a-svg" viewBox="0 0 560 480" role="img" aria-label="Plano de 60 clientes: horizontal, la probabilidad de quedarse sin oferta; vertical, con oferta. Los elegidos por el modelo están rodeados"></svg>
+<div class="g12a-ley">
+  <span style="--c:var(--good)">Persuadible</span><span style="--c:var(--muted)">Seguro</span><span style="--c:var(--c-fis)">Perdido</span><span style="--c:var(--warm)">No molestar</span><span style="--c:var(--ink)">Aro negro: elegido por el modelo</span>
+</div>
+<div class="readout texto" id="g12a-out" aria-live="polite"></div>
+<table class="g12a-tab" id="g12a-tab" aria-label="Qué tipos de clientes eligió el modelo"></table>
+<p class="hint">Los 60 clientes son simulados con semilla fija y sus efectos están exagerados para que se vean en el plano: en un piloto real el efecto promedio es de unos pocos puntos (capítulo 13). Aquí sí conocemos las dos probabilidades de cada cliente, cosa que en la vida real nunca se sabe: se estiman con un experimento (capítulo 13). La «bajas evitadas por 100 tratados» es la suma de cuánto sube la probabilidad de quedarse.</p></div></section>
+<section><h2>Interpretables primero, calibración y rendimiento por segmento</h2><div class="prose"><p>Para un modelo de churn o de propensión se empieza por lo más simple que funcione. Una <b>regresión logística</b> (<i>logistic regression</i>) suma el efecto de cada dato (cortes, tickets, señal de la ONT, mora) y entrega una probabilidad. Su gran ventaja es que se lee: cada coeficiente dice cuánto sube el riesgo por cada dato, y Lucía, Mónica o Ciro pueden entender por qué el agente recomienda lo que recomienda. Los <b>árboles</b> y los <b>modelos de gradiente</b> (<i>gradient boosting</i>, muchos árboles pequeños que corrigen los errores de los anteriores) captan relaciones más complejas, pero solo valen la pena si mejoran de forma relevante; en churn suelen mejorar poco. La regresión y los árboles se ven a fondo en el curso «Aprendizaje automático» (<a href="https://aaramirez.github.io/aprendizaje-estadistico/02-regresion-y-regularizacion.html" target="_blank" rel="noopener">regresión</a> y <a href="https://aaramirez.github.io/aprendizaje-estadistico/07-arboles-y-ensambles.html" target="_blank" rel="noopener">árboles y ensambles</a>).</p><p>Un modelo se evalúa con dos preguntas distintas. <b>¿Ordena bien?</b> El <b>AUC</b> (<i>Area Under the Curve</i>, área bajo la curva <b>ROC</b>, de <i>Receiver Operating Characteristic</i>: un gráfico de aciertos frente a falsas alarmas) es la probabilidad de que un cliente que sí se dio de baja tenga un puntaje más alto que uno que no: 0,5 es lanzar una moneda y 1,0 es perfecto. <b>¿Dice la verdad?</b> La <b>calibración</b> (<i>calibration</i>) comprueba que cuando el modelo dice «12 %», de cada 100 clientes con ese puntaje se van unos 12. El <b>puntaje de Brier</b> (<i>Brier score</i>) mide el error de las probabilidades: menor es mejor.</p><p>Importa porque el agente <b>usa la probabilidad para calcular dinero</b>: el margen esperado de una oferta es probabilidad por valor. Un modelo que ordena bien pero exagera las probabilidades hace que todo programa parezca rentable.</p></div><figure class="fig fig-comparacion" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 920 470" role="img" aria-label="Diagrama de calibración: en el eje horizontal lo que predice el modelo y en el vertical lo que ocurrió; los diez grupos del modelo logístico quedan sobre la diagonal, entre 1 y 12 por ciento; los del mismo modelo con pesos balanceados predicen entre 22 y 73 por ciento cuando lo observado es de 1 a 12 por ciento, muy por debajo de la diagonal">
+<defs></defs>
+<rect x="80" y="30" width="400" height="360" rx="0" class="caja" />
+<line x1="80.0" y1="390" x2="80.0" y2="396" class="ln" />
+<text x="80.0" y="412" class="t t-m" text-anchor="middle" style="font-size:12px">0 %</text>
+<line x1="74" y1="390.0" x2="80" y2="390.0" class="ln" />
+<text x="70" y="394.0" class="t t-m" text-anchor="end" style="font-size:12px">0 %</text>
+<line x1="180.0" y1="390" x2="180.0" y2="396" class="ln" />
+<text x="180.0" y="412" class="t t-m" text-anchor="middle" style="font-size:12px">20 %</text>
+<line x1="74" y1="300.0" x2="80" y2="300.0" class="ln" />
+<text x="70" y="304.0" class="t t-m" text-anchor="end" style="font-size:12px">20 %</text>
+<line x1="280.0" y1="390" x2="280.0" y2="396" class="ln" />
+<text x="280.0" y="412" class="t t-m" text-anchor="middle" style="font-size:12px">40 %</text>
+<line x1="74" y1="210.0" x2="80" y2="210.0" class="ln" />
+<text x="70" y="214.0" class="t t-m" text-anchor="end" style="font-size:12px">40 %</text>
+<line x1="380.0" y1="390" x2="380.0" y2="396" class="ln" />
+<text x="380.0" y="412" class="t t-m" text-anchor="middle" style="font-size:12px">60 %</text>
+<line x1="74" y1="120.0" x2="80" y2="120.0" class="ln" />
+<text x="70" y="124.0" class="t t-m" text-anchor="end" style="font-size:12px">60 %</text>
+<line x1="480.0" y1="390" x2="480.0" y2="396" class="ln" />
+<text x="480.0" y="412" class="t t-m" text-anchor="middle" style="font-size:12px">80 %</text>
+<line x1="74" y1="30.0" x2="80" y2="30.0" class="ln" />
+<text x="70" y="34.0" class="t t-m" text-anchor="end" style="font-size:12px">80 %</text>
+<line x1="80.0" y1="390.0" x2="480.0" y2="30.0" class="ln ln-d" />
+<text x="340.0" y="129.0" class="t t-m" style="font-size:12px">calibración perfecta</text>
+<rect x="187.0" y="380.05" width="10" height="10" rx="2" class="c-fis" />
+<rect x="228.0" y="375.1" width="10" height="10" rx="2" class="c-fis" />
+<rect x="251.5" y="373.75" width="10" height="10" rx="2" class="c-fis" />
+<rect x="270.0" y="370.6" width="10" height="10" rx="2" class="c-fis" />
+<rect x="287.5" y="371.5" width="10" height="10" rx="2" class="c-fis" />
+<rect x="303.5" y="365.65" width="10" height="10" rx="2" class="c-fis" />
+<rect x="321.0" y="366.55" width="10" height="10" rx="2" class="c-fis" />
+<rect x="344.5" y="361.15" width="10" height="10" rx="2" class="c-fis" />
+<rect x="378.5" y="356.65" width="10" height="10" rx="2" class="c-fis" />
+<rect x="441.0" y="329.2" width="10" height="10" rx="2" class="c-fis" />
+<circle cx="86.5" cy="385.1" r="5" class="c-enl"/>
+<circle cx="90.0" cy="380.1" r="5" class="c-enl"/>
+<circle cx="92.0" cy="378.8" r="5" class="c-enl"/>
+<circle cx="94.0" cy="375.6" r="5" class="c-enl"/>
+<circle cx="96.5" cy="376.5" r="5" class="c-enl"/>
+<circle cx="98.5" cy="370.6" r="5" class="c-enl"/>
+<circle cx="101.5" cy="371.6" r="5" class="c-enl"/>
+<circle cx="105.5" cy="366.1" r="5" class="c-enl"/>
+<circle cx="113.5" cy="361.6" r="5" class="c-enl"/>
+<circle cx="142.0" cy="334.2" r="5" class="c-enl"/>
+<text x="280.0" y="438" class="t t-b" text-anchor="middle">lo que PREDICE el modelo →</text>
+<text transform="translate(28,210.0) rotate(-90)" text-anchor="middle" class="t t-b">lo que OCURRIÓ →</text>
+<circle cx="536" cy="60" r="6" class="c-enl"/>
+<text x="552" y="65" class="t t-b">Logística: 10 grupos de riesgo</text>
+<text x="552" y="86" class="t t-m" style="font-size:12px">Predice 4,4 % de media; ocurre 4,4 %.</text>
+<text x="552" y="105" class="t t-m" style="font-size:12px">Sobre la diagonal: sus números sirven</text>
+<text x="552" y="124" class="t t-m" style="font-size:12px">para calcular dinero.</text>
+<rect x="530" y="170" width="12" height="12" rx="2" class="c-fis" />
+<text x="552" y="181" class="t t-b">Misma logística con pesos balanceados</text>
+<text x="552" y="202" class="t t-m" style="font-size:12px">Predice 45,2 % de media; ocurre 4,4 %.</text>
+<text x="552" y="221" class="t t-m" style="font-size:12px">Ordena igual (mismo AUC), pero sus</text>
+<text x="552" y="240" class="t t-m" style="font-size:12px">probabilidades son diez veces mayores.</text>
+<rect x="530" y="290" width="370" height="100" rx="10" class="caja" />
+<text x="544" y="316" class="t" style="font-size:13px">Un cálculo de margen con la probabilidad</text>
+<text x="544" y="338" class="t" style="font-size:13px">sin calibrar sobreestima las bajas por diez:</text>
+<text x="544" y="360" class="t" style="font-size:13px">el programa parece rentable y no lo es.</text>
+</svg></div><figcaption><b>Calibración.</b> En el eje horizontal, lo que predice el modelo; en el vertical, lo que ocurrió. Los diez grupos de la regresión logística del capítulo caen sobre la diagonal (predice entre 1 y 12 %, ocurre entre 1 y 12 %). Los diez grupos del mismo modelo entrenado con pesos balanceados predicen entre 22 y 73 % cuando ocurre entre 1 y 12 %: ordena igual pero sus probabilidades son diez veces mayores.</figcaption></figure><div class="prose"><p>El tercer control es el <b>rendimiento por segmento</b>. Un AUC global bueno puede esconder un segmento donde el modelo no sirve: una central, un plan, una tecnología. Si el modelo trabaja mal en la central Puerto, el agente de retención de esa central decide con puntajes poco confiables.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Entrenar un modelo de churn y comprobar si dice la verdad</h3></div><p>Con el generador del apartado de calidad (<code>fibra_datos.py</code>, en la misma carpeta y con el mismo entorno virtual activado), vas a entrenar tres modelos de churn con una separación por fechas (meses 1 a 4 para entrenar y 5 y 6 para probar) y comparar lo que predicen con lo que ocurrió. Guarda el bloque como <code>calibrar.py</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import numpy as np</span>
+<span class="ln">from sklearn.ensemble import HistGradientBoostingClassifier</span>
+<span class="ln">from sklearn.linear_model import LogisticRegression</span>
+<span class="ln">from sklearn.metrics import brier_score_loss, roc_auc_score</span>
+<span class="ln">from sklearn.pipeline import make_pipeline</span>
+<span class="ln">from sklearn.preprocessing import StandardScaler</span>
+<span class="ln">from fibra_datos import generar</span>
+<span class="ln"></span>
+<span class="ln">df = generar()</span>
+<span class="ln">columnas = ["cortes_30d", "tickets_30d", "senal_ont_dbm", "mora_dias", "fin_promo_30d",</span>
+<span class="ln">            "antig_meses", "arpu", "permanencia_meses"]</span>
+<span class="ln">entreno, prueba = df[df["mes_corte"] &lt;= 4], df[df["mes_corte"] &gt;= 5]  # por fecha, no al azar</span>
+<span class="ln">X1, y1, X2, y2 = entreno[columnas], entreno["baja_90d"], prueba[columnas], prueba["baja_90d"]</span>
+<span class="ln">print("base real de la prueba:", round(100 * y2.mean(), 2), "%")</span>
+<span class="ln"></span>
+<span class="ln">modelos = {</span>
+<span class="ln">    "logística": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),</span>
+<span class="ln">    "logística con pesos balanceados": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, class_weight="balanced")),</span>
+<span class="ln">    "gradiente (árboles)": HistGradientBoostingClassifier(max_iter=150, random_state=0),</span>
+<span class="ln">}</span>
+<span class="ln">for nombre, m in modelos.items():</span>
+<span class="ln">    p = m.fit(X1, y1).predict_proba(X2)[:, 1]</span>
+<span class="ln">    print(f"{nombre}: AUC {roc_auc_score(y2, p):.3f} | Brier {brier_score_loss(y2, p):.4f} | predicción media {100 * p.mean():.1f} %")</span>
+<span class="ln"></span>
+<span class="ln">p = modelos["logística"].predict_proba(X2)[:, 1]</span>
+<span class="ln">pb = modelos["logística con pesos balanceados"].predict_proba(X2)[:, 1]</span>
+<span class="ln">print("\ndecil | predicho (logística) | observado | predicho (balanceada)")</span>
+<span class="ln">orden = np.argsort(p)</span>
+<span class="ln">for k, idx in enumerate(np.array_split(orden, 10), 1):</span>
+<span class="ln">    print(f"{k:&gt;5} | {100 * p[idx].mean():&gt;19.1f} % | {100 * y2.to_numpy()[idx].mean():&gt;7.1f} % | {100 * pb[idx].mean():&gt;16.1f} %")</span>
+<span class="ln"></span>
+<span class="ln">print("\nAUC por central (logística):")</span>
+<span class="ln">for c, g in prueba.groupby("central"):</span>
+<span class="ln">    print(f"  {c:&lt;7} {roc_auc_score(g['baja_90d'], modelos['logística'].predict_proba(g[columnas])[:, 1]):.3f}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 34 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python calibrar.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 calibrar.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee las tres primeras líneas con resultados: AUC, Brier y predicción media de cada modelo.</span></li><li><span>Mira la tabla por deciles: en cada decil (un décimo de los clientes, del menos al más riesgoso), compara lo que predice la logística con lo que ocurrió.</span></li><li><span>Mira el AUC por central: ¿en cuál rinde peor?</span></li><li><span>Quita <code>"cortes_30d", "tickets_30d",</code> de la lista <code>columnas</code> y vuelve a correr: ¿cuánto cae el AUC al perder los datos de servicio?</span></li></ol><p><b>Qué observar:</b> las dos regresiones tienen el mismo AUC (alrededor de 0,68) y el gradiente de árboles no mejora, lo cual es habitual en churn. Pero la logística con pesos balanceados predice 45 % de media cuando lo real es 4,4 %, y su puntaje de Brier es cinco veces peor. En la tabla de deciles, la logística normal queda pegada a lo observado (el décimo decil predice 12,4 % y ocurre 12,4 %); la balanceada predice entre 22 y 73 %. Con US$42 de ARPU y un descuento de US$54 por cliente, calcular el margen con esas probabilidades inflaría por diez la cantidad de bajas evitables. El AUC por central varía de unos 0,66 a unos 0,71: el modelo no rinde igual en todas. Y al quitar cortes y tickets el AUC baja a unos 0,64: los datos de calidad del servicio son lo que más aporta, y por eso el agente de retención empieza por ellos.</p></div></section>
+<section><h2>El modelo de lenguaje interpreta y coordina; no reemplaza la evaluación estadística</h2><div class="prose"><p>Los agentes usan un modelo de lenguaje para leer, resumir, clasificar y conversar, y la tentación es pedirle también que prediga: «dado este expediente, ¿qué probabilidad de baja tiene Héctor?». Responderá con un número verosímil, 0,72, por ejemplo, en un tono seguro. No es una probabilidad: no está calibrada, no se puede comprobar contra lo que ocurrió y cambia de una llamada a otra. Con una calificación así no se puede calcular un margen ni demostrar nada.</p><p>La división de trabajo que funciona es esta:</p><ol class="steps"><li><span><b>El modelo de lenguaje extrae</b>: convierte el texto libre de un ticket en datos estructurados («motivo: corte repetido, tono: molesto»). Esos datos se validan como cualquier otro campo.</span></li><li><span><b>El modelo estadístico puntúa</b>: churn, propensión, uplift, calibrados y evaluados por segmento.</span></li><li><span><b>El motor de reglas decide</b> qué está permitido (capítulo 3).</span></li><li><span><b>El modelo de lenguaje explica</b> el resultado en lenguaje de persona, por ejemplo para Lucía en la llamada.</span></li></ol><p>Cada parte hace lo que sabe hacer. Para demostrar que <b>la acción del agente causó</b> algo, ningún modelo alcanza: hace falta el experimento con grupo de control del capítulo 13. Este capítulo termina donde empieza ese.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región entrenó un modelo de churn que en la prueba acertaba casi siempre, con un AUC muy por encima de lo que suele verse. En producción, la lista de «clientes de riesgo» no se parecía a nada que el equipo de retención reconociera. Al revisar los datos de entrada apareció una variable que marcaba si el equipo del cliente había sido retirado: se cargaba al cerrar la baja. El modelo había aprendido a reconocer clientes que ya se habían ido. Quitaron la variable, el AUC bajó a lo habitual y agregaron una regla de calidad: ninguna variable puede construirse con eventos recibidos después de la fecha de la foto.</p></div><div class="ml"><b>En la práctica</b><p>Antes de aceptar un modelo para un agente, haz cuatro preguntas. <b>¿Qué predice y con qué etiqueta?</b> (una baja a 90 días, no «un cliente descontento»). <b>¿Con qué fotos se entrenó?</b> (datos recibidos hasta la fecha de la foto, separación por fechas). <b>¿Está calibrado?</b> (pide la tabla de predicho contra observado). <b>¿Funciona en mi segmento?</b> (pide el AUC por central, por plan y por tecnología). Si lo que quieres saber es a quién conviene ofrecerle algo, pregunta además si alguien lo midió con un grupo de control: un modelo de riesgo no lo responde.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las doce entidades del modelo lógico mínimo?</summary><p>Cliente, cuenta, dirección, servicio, producto, oferta, contrato, pedido, factura, consentimiento, caso del agente y resultado.</p></details><details><summary>¿Por qué el riesgo de un cliente se suma por cliente pero la oferta se decide por cuenta?</summary><p>Porque un cliente puede tener varias cuentas con planes, márgenes y problemas distintos; el descuento de una cuenta no resuelve el riesgo de otra.</p></details><details><summary>¿Qué diferencia hay entre «ocurrió» y «se recibió», y por qué importa para entrenar un modelo?</summary><p>Ocurrió es cuándo pasó el hecho; se recibió es cuándo lo supo el sistema. La foto de entrenamiento solo puede usar eventos recibidos hasta su fecha; si no, el modelo aprende con información del futuro.</p></details><details><summary>Un modelo de churn tiene un AUC de 0,99 en la prueba y 0,65 en producción. ¿Qué sospechas primero?</summary><p>Fuga del futuro: alguna variable de entrada se construye con eventos posteriores a la baja (equipo retirado, factura final en cero, tráfico en cero).</p></details><details><summary>¿Qué lleva el contrato de datos de un dominio y por qué debe tener un dueño?</summary><p>Un esquema con los campos, sus tipos y su significado, más alertas de calidad; sin dueño, nadie responde cuando un campo cambia de significado.</p></details><details><summary>¿Qué tipo de cliente es el «persuadible» y por qué es el único al que conviene ofrecerle?</summary><p>El que se iría sin oferta y se queda con ella. A los seguros se les regala margen, a los perdidos se les tira el costo y a los de «no molestar» se les perjudica.</p></details><details><summary>Un modelo ordena bien pero predice 45 % de baja cuando lo real es 4,4 %. ¿Qué le pasa y por qué es un problema para un agente?</summary><p>Está mal calibrado: su orden es bueno, pero sus probabilidades son exageradas. El agente las usa para calcular dinero, así que sobreestimaría las bajas evitables y la rentabilidad.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una matriz de confusión y cómo se relaciona con la precisión y la exhaustividad (<i>precision</i> y <i>recall</i>) de un modelo?<small>Pista: busca «matriz de confusión precision recall».</small></li><li>¿Cómo se recalibra un modelo ya entrenado? ¿Qué son la calibración de Platt y la regresión isotónica?<small>Pista: busca «Platt scaling isotonic regression calibration».</small></li><li>¿Qué diferencia hay entre los enfoques «S-learner», «T-learner» y «X-learner» para estimar el uplift?<small>Pista: busca «meta-learners uplift modeling».</small></li><li>¿Qué es un almacén de características (<i>feature store</i>) y cómo resuelve el problema de las fotos «a la fecha» (<i>point-in-time correctness</i>)?<small>Pista: busca «feature store point-in-time join».</small></li><li>¿Qué es la deriva de un modelo (<i>model drift</i>) y cómo se detecta que sus datos de hoy ya no se parecen a los de su entrenamiento?<small>Pista: busca «data drift concept drift monitoring».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://scikit-learn.org/stable/modules/calibration.html" target="_blank" rel="noopener">Probability calibration, guía de scikit-learn (inglés) <small>referencia</small></a><a class="vid" href="https://scikit-learn.org/stable/modules/linear_model.html" target="_blank" rel="noopener">Regresión logística y modelos lineales, scikit-learn (inglés) <small>referencia</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Uplift_modelling" target="_blank" rel="noopener">Uplift modelling, Wikipedia (inglés) <small>lectura</small></a><a class="vid" href="https://causalml.readthedocs.io/en/latest/" target="_blank" rel="noopener">CausalML, biblioteca de uplift y efectos causales (inglés) <small>herramienta</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-crm/19-predecir-y-recomendar.html" target="_blank" rel="noopener">Predecir y recomendar, «Sistemas CRM» <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/aprendizaje-estadistico/02-regresion-y-regularizacion.html" target="_blank" rel="noopener">Aprendizaje automático: regresión y regularización <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const R=rng(20261219);
+  const norm=()=>Math.sqrt(-2*Math.log(R()+1e-12))*Math.cos(2*Math.PI*R());
+  const pois=l=>{const L=Math.exp(-l);let k=0,p=1;do{k++;p*=R();}while(p>L);return k-1;};
+  const N=6000;
+  const LEG=['Cortes en 30 días','Tickets en 30 días','Señal de la ONT floja','Días de mora','Fin de promoción','Antigüedad'];
+  const FUGA=[['Tráfico en cero tras la baja',3,.95,.01],['ONT retirada por un técnico',5,.85,.003],['Última factura en cero',20,.90,.02]];
+  const X=[],Y=[];
+  const z0=[];
+  for(let i=0;i<N;i++){
+    const cor=pois(.25),tic=pois(.3+.5*cor),sen=(-21.5+1.6*norm()<-25)?1:0,mor=R()<.1?Math.round(-12*Math.log(R()+1e-9)):0,pro=R()<.08?1:0,ant=Math.min(72,Math.round(1-24*Math.log(R()+1e-9)));
+    const z=.55*cor+.35*tic+1.0*sen+.04*mor+.9*pro-.02*ant+.8*norm();
+    z0.push(z);X.push([cor,tic,sen,mor,pro,ant]);
+  }
+  // base: baja a 90 días = 4,4 %
+  let lo=-12,hi=0;for(let k=0;k<50;k++){const b=(lo+hi)/2;const m=z0.reduce((s,z)=>s+1/(1+Math.exp(-(z+b))),0)/N;if(m>.0443)hi=b;else lo=b;}
+  const b0=(lo+hi)/2;
+  for(let i=0;i<N;i++){const y=R()<1/(1+Math.exp(-(z0[i]+b0)))?1:0;Y.push(y);
+    FUGA.forEach(f=>X[i].push(R()<(y?f[2]:f[3])?1:0));}
+  const NT=Math.floor(N*.7);
+  function auc(s,y){const idx=s.map((v,i)=>i).sort((a,b)=>s[a]-s[b]);let r=0,np=0,nn=0;for(let k=0;k<idx.length;k++){if(y[idx[k]]){r+=k+1;np++;}else nn++;}return (r-np*(np+1)/2)/(np*nn);}
+  function entrenar(cols,fugaOff){
+    const tr=[],mu=[],sd=[];
+    cols.forEach(c=>{let m=0;for(let i=0;i<NT;i++)m+=X[i][c];m/=NT;let v=0;for(let i=0;i<NT;i++)v+=(X[i][c]-m)**2;mu.push(m);sd.push(Math.sqrt(v/NT)||1);});
+    const Z=(i,ceros)=>cols.map((c,j)=>((ceros&&c>=6?0:X[i][c])-mu[j])/sd[j]);
+    const A=[];for(let i=0;i<N;i++)A.push(Z(i,false));
+    let w=cols.map(()=>0),b=Math.log(.044/.956);
+    for(let it=0;it<160;it++){const g=w.map(()=>0);let gb=0;
+      for(let i=0;i<NT;i++){let s=b;for(let j=0;j<w.length;j++)s+=w[j]*A[i][j];const e=1/(1+Math.exp(-s))-Y[i];for(let j=0;j<w.length;j++)g[j]+=e*A[i][j];gb+=e;}
+      for(let j=0;j<w.length;j++)w[j]-=.6*(g[j]/NT+.001*w[j]);b-=.6*gb/NT;}
+    const ys=Y.slice(NT);
+    const score=(ceros)=>{const s=[];for(let i=NT;i<N;i++){const a=Z(i,ceros);let v=b;for(let j=0;j<w.length;j++)v+=w[j]*a[j];s.push(v);}return s;};
+    return {w,auc1:auc(score(false),ys),auc2:auc(score(true),ys)};
+  }
+  const cache={};
+  function modelo(L){
+    const cols=[0,1,2,3,4,5];FUGA.forEach((f,k)=>{if(L>=f[1])cols.push(6+k);});
+    const key=cols.join(',');if(!cache[key])cache[key]=entrenar(cols);return {cols,m:cache[key]};
+  }
+  const honesto=modelo(0).m.auc1;
+  const nombres=c=>c<6?LEG[c]:FUGA[c-6][0];
+  const col=v=>v>=.9?'var(--warm)':v>=.75?'var(--c-fis)':'var(--accent)';
+  function barra(tit,v,color){return '<div class="g12b-b"><span>'+tit+'</span><span class="pista"><i style="width:'+Math.max(0,(v-.4)/.6*100)+'%;background:'+color+'"></i><u style="left:'+((0.5-.4)/.6*100)+'%"></u></span><b>'+v.toFixed(2).replace('.',',')+'</b></div>';}
+  function calc(){
+    const L=+$('#g12b-l').value;$('#g12b-lv').textContent=L+(L===1?' día':' días');
+    const {cols,m}=modelo(L);
+    const nueva=FUGA.filter(f=>L>=f[1]).map(f=>f[0]);
+    $('#g12b-nota').textContent=nueva.length?'Datos del futuro que ya entraron: '+nueva.join('; ')+'.':'Ningún dato posterior a la baja entra: el modelo ve solo lo que pasó antes.';
+    $('#g12b-bar').innerHTML=barra('Prueba en el laboratorio',m.auc1,col(m.auc1))+barra('En producción (el futuro aún no pasó)',m.auc2,col(m.auc2))+barra('Modelo honesto, sin fuga',honesto,'var(--good)');
+    const mx=Math.max(...m.w.map(Math.abs))||1;
+    $('#g12b-pesos').innerHTML=cols.map((c,j)=>'<div class="g12b-p"><span>'+nombres(c)+'</span><span class="pista"><i style="width:'+Math.abs(m.w[j])/mx*100+'%;background:'+(c>=6?'var(--warm)':'var(--accent)')+'"></i></span></div>').join('');
+    let h='<span class="big">En el laboratorio: AUC '+m.auc1.toFixed(2).replace('.',',')+'. En producción: AUC '+m.auc2.toFixed(2).replace('.',',')+'.</span>';
+    if(!nueva.length)h+='<span class="ok">Sin fuga, lo que ves en el laboratorio es lo que obtendrás: un modelo de churn modesto, y eso es lo normal.</span>';
+    else h+='<span class="warn">La precisión «sube» de '+honesto.toFixed(2).replace('.',',')+' a '+m.auc1.toFixed(2).replace('.',',')+' en el laboratorio, pero es un espejismo: el modelo aprendió a reconocer clientes que ya se fueron, y el día de la predicción esos datos aún no existen.</span>';
+    if(m.auc2<honesto-.02)h+='<span class="warn">Y en producción rinde peor que el modelo honesto ('+honesto.toFixed(2).replace('.',',')+'): un modelo que depende de señales ausentes se desorienta con las que sí hay.</span>';
+    $('#g12b-out').innerHTML=h;
+  }
+  $('#g12b-l').addEventListener('input',calc);calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const R=rng(120012), U=(a,b)=>a+(b-a)*R();
+  const TIPOS=[
+    {k:'pers',n:'Persuadible',col:'var(--good)',peso:.35,x:()=>U(.22,.48),f:x=>U(.54,.82),a:()=>U(.55,.85)},
+    {k:'seg',n:'Seguro',col:'var(--muted)',peso:.3,x:()=>U(.55,.97),f:x=>x+U(-.02,.04),a:()=>U(.6,.92)},
+    {k:'perd',n:'Perdido',col:'var(--c-fis)',peso:.2,x:()=>U(.04,.45),f:x=>x+U(-.03,.04),a:()=>U(.18,.5)},
+    {k:'nom',n:'No molestar',col:'var(--warm)',peso:.15,x:()=>U(.62,.92),f:x=>Math.min(.47,x-U(.14,.3)),a:()=>U(.22,.5)}
+  ];
+  const C=[];
+  TIPOS.forEach(t=>{const n=Math.round(60*t.peso);for(let i=0;i<n;i++){const x=t.x();const y=Math.min(.985,Math.max(.01,t.f(x)));C.push({t,x,y,a:t.a()});}});
+  C.forEach((c,i)=>{c.id=i+1;});
+  // reordena con una mezcla estable para que los ids no agrupen por tipo
+  const orden=C.map((c,i)=>[R(),c]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);orden.forEach((c,i)=>{c.id=i+1;});
+  const X0=60,Y0=24,W=470,H=410,px=v=>X0+v*W,py=v=>Y0+H-v*H;
+  const pct=v=>Math.round(v*100);
+  function calc(){
+    const modo=$('#g12a-m').value,N=+$('#g12a-n').value;$('#g12a-nv').textContent=N;
+    const score={r:c=>1-c.x,p:c=>c.a,u:c=>c.y-c.x}[modo];
+    const sel=orden.slice().sort((a,b)=>score(b)-score(a)||a.id-b.id).slice(0,N);
+    const S=new Set(sel.map(c=>c.id));
+    let h='<rect x="'+px(0)+'" y="'+py(1)+'" width="'+W/2+'" height="'+H/2+'" class="g12a-q pers"/><rect x="'+px(.5)+'" y="'+py(.5)+'" width="'+W/2+'" height="'+H/2+'" class="g12a-q nom"/><rect x="'+px(.5)+'" y="'+py(1)+'" width="'+W/2+'" height="'+H/2+'" class="g12a-q"/><rect x="'+px(0)+'" y="'+py(.5)+'" width="'+W/2+'" height="'+H/2+'" class="g12a-q"/>';
+    h+='<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(1)+'" y2="'+py(1)+'" class="g12a-ej" style="stroke-dasharray:5 5"/>';
+    h+='<rect x="'+X0+'" y="'+Y0+'" width="'+W+'" height="'+H+'" fill="none" class="g12a-ej"/>';
+    h+='<text x="'+(px(.25))+'" y="'+(Y0+20)+'" text-anchor="middle" class="g12a-qt">Persuadibles</text><text x="'+px(.75)+'" y="'+(Y0+20)+'" text-anchor="middle" class="g12a-qt">Seguros</text><text x="'+px(.25)+'" y="'+(Y0+H-10)+'" text-anchor="middle" class="g12a-qt">Perdidos</text><text x="'+px(.75)+'" y="'+(Y0+H-10)+'" text-anchor="middle" class="g12a-qt">No molestar</text>';
+    [0,.25,.5,.75,1].forEach(v=>{h+='<text x="'+px(v)+'" y="'+(Y0+H+18)+'" text-anchor="middle" class="g12a-tx">'+pct(v)+' %</text><text x="'+(X0-8)+'" y="'+(py(v)+4)+'" text-anchor="end" class="g12a-tx">'+pct(v)+' %</text>';});
+    h+='<text x="'+px(.5)+'" y="'+(Y0+H+40)+'" text-anchor="middle" class="g12a-tx">se queda si NO le ofrecemos nada →</text><text transform="translate(14,'+py(.5)+') rotate(-90)" text-anchor="middle" class="g12a-tx">se queda si le ofrecemos →</text>';
+    orden.forEach(c=>{h+='<circle cx="'+px(c.x).toFixed(1)+'" cy="'+py(c.y).toFixed(1)+'" r="6.5" fill="'+c.t.col+'" class="g12a-d"><title>Cliente '+c.id+' · '+c.t.n+' · se queda '+pct(c.x)+' % sin oferta y '+pct(c.y)+' % con oferta</title></circle>';});
+    sel.forEach(c=>{h+='<circle cx="'+px(c.x).toFixed(1)+'" cy="'+py(c.y).toFixed(1)+'" r="10" class="g12a-sel"/>';});
+    $('#g12a-svg').innerHTML=h;
+    const cuenta={pers:0,seg:0,perd:0,nom:0};sel.forEach(c=>cuenta[c.t.k]++);
+    const ganancia=sel.reduce((s,c)=>s+(c.y-c.x),0)/N*100;
+    const mejor=orden.slice().sort((a,b)=>(b.y-b.x)-(a.y-a.x)).slice(0,N).reduce((s,c)=>s+(c.y-c.x),0)/N*100;
+    const azar=orden.reduce((s,c)=>s+(c.y-c.x),0)/orden.length*100;
+    $('#g12a-tab').innerHTML='<tr><th>Tipo</th><th>Elegidos</th><th>Efecto por cliente</th></tr>'+TIPOS.map(t=>{const e=sel.filter(c=>c.t===t).reduce((s,c)=>s+(c.y-c.x),0);return '<tr><td>'+t.n+'</td><td>'+cuenta[t.k]+'</td><td>'+(cuenta[t.k]?(e/cuenta[t.k]*100>=0?'+':'−')+Math.abs(e/cuenta[t.k]*100).toFixed(1).replace('.',',')+' puntos':'—')+'</td></tr>';}).join('');
+    const f=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',');
+    let o='<span class="big">Con este criterio, cada 100 tratados evitan unas '+f(ganancia).replace('+','')+' bajas.</span>'+
+      '<span>Si se eligiera por uplift se evitarían '+f(mejor).replace('+','')+' por cada 100; tratando a cualquiera al azar, '+f(azar).replace('+','')+'.</span>';
+    if(cuenta.nom)o+='<span class="warn">Atención: '+cuenta.nom+' de los elegidos son «no molestar»: la oferta los empuja a irse. Cada uno resta, no suma.</span>';
+    if(modo==='r')o+='<span>El riesgo elige a los que más se irían, pero muchos son perdidos (se van igual) y se desperdicia la oferta en ellos.</span>';
+    if(modo==='p')o+='<span>La propensión elige a quienes aceptarían con gusto, y entre ellos hay muchos seguros: aceptan un descuento que no necesitaban.</span>';
+    if(modo==='u'&&N>=sel.filter(c=>c.y-c.x>0.05).length&&cuenta.pers<N)o+='<span>Con presupuesto de sobra, el uplift empieza a tratar clientes cuyo efecto es casi cero: conviene dejar de ofrecer antes de llegar a ellos.</span>';
+    $('#g12a-out').innerHTML=o;
+  }
+  ['#g12a-m','#g12a-n'].forEach(s=>$(s).addEventListener('input',calc));calc();
+})();
+</script>
+</body>
+</html>

@@ -9,3 +9,35 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/agentes-de-ia-para-operadores/temario.md)
+
+## Parte 1 · El programa y su valor
+
+- [01. Cinco agentes, una capacidad](https://aaramirez.github.io/agentes-de-ia-para-operadores/01-cinco-agentes-una-capacidad.md)
+- [02. El árbol de resultados](https://aaramirez.github.io/agentes-de-ia-para-operadores/02-arbol-de-resultados.md)
+- [03. Motor de decisión comercial](https://aaramirez.github.io/agentes-de-ia-para-operadores/03-motor-de-decision-comercial.md)
+
+## Parte 2 · Los cinco agentes
+
+- [04. Guardián de la retención](https://aaramirez.github.io/agentes-de-ia-para-operadores/04-guardian-de-la-retencion.md)
+- [05. Cerrador de ventas de fibra](https://aaramirez.github.io/agentes-de-ia-para-operadores/05-cerrador-de-ventas.md)
+- [06. Siguiente mejor oferta](https://aaramirez.github.io/agentes-de-ia-para-operadores/06-siguiente-mejor-oferta.md)
+- [07. Recuperación de activaciones](https://aaramirez.github.io/agentes-de-ia-para-operadores/07-recuperacion-de-activaciones.md)
+- [08. Aseguramiento de ingresos](https://aaramirez.github.io/agentes-de-ia-para-operadores/08-aseguramiento-de-ingresos.md)
+
+## Parte 3 · La arquitectura que comparten
+
+- [09. Arquitectura de referencia](https://aaramirez.github.io/agentes-de-ia-para-operadores/09-arquitectura-de-referencia.md)
+- [10. Herramientas y eventos](https://aaramirez.github.io/agentes-de-ia-para-operadores/10-herramientas-contratos-y-eventos.md)
+- [11. Contexto y coordinación](https://aaramirez.github.io/agentes-de-ia-para-operadores/11-contexto-y-coordinacion.md)
+
+## Parte 4 · Datos, modelos y medición causal
+
+- [12. Datos y modelos](https://aaramirez.github.io/agentes-de-ia-para-operadores/12-datos-y-modelos.md)
+- [13. Experimentos y atribución](https://aaramirez.github.io/agentes-de-ia-para-operadores/13-experimentos-y-atribucion.md)
+
+## Parte 5 · Gobierno, economía y puesta en marcha
+
+- [14. Autonomía y permisos](https://aaramirez.github.io/agentes-de-ia-para-operadores/14-autonomia-y-permisos.md)
+- [15. Evaluar y operar](https://aaramirez.github.io/agentes-de-ia-para-operadores/15-evaluar-y-operar.md)
+- [16. La economía del programa](https://aaramirez.github.io/agentes-de-ia-para-operadores/16-economia-del-programa.md)
+- [17. Hoja de ruta y organización](https://aaramirez.github.io/agentes-de-ia-para-operadores/17-hoja-de-ruta-y-organizacion.md)

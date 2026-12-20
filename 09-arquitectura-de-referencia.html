@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arquitectura de referencia · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="arquitectura-de-referencia">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 17</span><h1>La arquitectura de referencia: siete planos y un patrón</h1><p class="lede">Cinco agentes no pueden ser cinco arquitecturas. Este capítulo dibuja las siete capas que comparten, deja claro que el sistema de registro manda y que un almacén de vectores no es la verdad, y recorre el camino de nueve pasos que sigue cada acción, de un evento a su evaluación.</p><p class="descargas"><a href="09-arquitectura-de-referencia.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Silvana Ocampo, la arquitecta de sistemas de Fibra Ejemplo, tiene una hoja en blanco y una condición de Fernando, el gerente de tecnología: «Que quepa en una página y que la entienda Ciro». Ciro Bermúdez, el gerente comercial, no necesita saber qué es un <b>bus de eventos</b> (<i>event bus</i>, el cartero común por el que los sistemas se avisan lo que pasa). Necesita saber una cosa: cuando el agente de retención le diga a un cliente «le acredito US$9 al mes», ¿de dónde sale ese número y quién lo cumplió de verdad?</p><p>Esa pregunta se contesta con una arquitectura. No una arquitectura grande, sino una que se pueda recorrer con el dedo: por dónde entra un pedido, quién lo piensa, quién lo permite, quién lo hace y quién comprueba que quedó hecho. Este capítulo es esa hoja. Los capítulos 10 a 15 abren cada pieza; aquí se ve el conjunto y el camino que une todo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la cocina de un restaurante. El <b>comedor</b> es donde el cliente pide y se le atiende. Los <b>cocineros</b> preparan los platos; cada uno sabe de lo suyo. El <b>recetario</b> y el olfato del chef dicen qué plato conviene; el <b>reglamento</b> y el jefe de sala dicen qué plato se puede servir (si lleva nueces, si el cliente es alérgico, si el descuento lo autorizó la gerencia). La <b>ventanilla</b> es la única por donde salen platos y por donde entran los proveedores. La <b>despensa</b> guarda los ingredientes y la <b>inspección</b> revisa que todo se haga bien. Y la <b>caja registradora</b> es la única que dice cuánto se cobró de verdad: si el cocinero dice «ya cobré» y la caja dice otra cosa, vale la caja. Las siete capas de este capítulo son esas siete piezas, y la caja registradora es el sistema de registro.</p></div></section>
+<section><h2>Los ocho principios</h2><div class="prose"><p>Antes de dibujar, Silvana escribe ocho reglas. Cada una responde a un error caro que ya ocurrió en otros operadores. Las anota como <b>ADR</b> (<i>Architecture Decision Record</i>, registro de decisión de arquitectura): una ficha corta con el problema, la decisión y la razón, para que dentro de un año alguien entienda por qué se hizo así.</p><div class="tbl"><table><thead><tr><th>#</th><th>Principio</th><th>Qué significa en Fibra Ejemplo</th></tr></thead><tbody><tr><td>1</td><td><b>Reutilizar</b></td><td>Los agentes son productos de negocio sobre una plataforma común: identidad, contexto, herramientas, políticas y evaluación se construyen una sola vez (capítulo 1).</td></tr><tr><td>2</td><td><b>El sistema de registro manda</b></td><td>Cada dato tiene un <b>sistema de registro</b> (<i>system of record</i>, la fuente oficial de ese dato). El <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con clientes), el <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio) y el <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte de operaciones) son la verdad sobre el cliente, el precio, la factura y la red. Lo que diga una copia, un mensaje o un modelo vale menos.</td></tr><tr><td>3</td><td><b>Separar capacidades</b></td><td>Un modelo de lenguaje entiende y redacta; un modelo predictivo calcula riesgo; las reglas deciden lo permitido; el flujo ordena los pasos. Cada pieza hace una cosa.</td></tr><tr><td>4</td><td><b>Mínimo privilegio</b></td><td>Cada acción necesita saber quién es el cliente, qué agente actúa, para qué y hasta dónde. El agente de venta no puede ajustar facturas.</td></tr><tr><td>5</td><td><b>Ejecución durable</b></td><td>Un caso sobrevive a un reinicio, a un tiempo agotado o a un fin de semana: hay estado guardado, reintentos seguros y conciliación.</td></tr><tr><td>6</td><td><b>Interoperabilidad</b></td><td>Los sistemas de siempre se adaptan a un contrato interno, con las <b>API</b> (<i>Application Programming Interface</i>, interfaz de programación de aplicaciones) abiertas del <b>TM Forum</b> (<i>TM Forum</i>, la asociación de operadores y proveedores que publica estándares comunes) como referencia (capítulo 10).</td></tr><tr><td>7</td><td><b>Evaluación en producción</b></td><td>Se mide la calidad, la seguridad y el dinero, y todo es auditable (capítulo 15).</td></tr><tr><td>8</td><td><b>Evolución gradual</b></td><td>Primero lectura y recomendación; luego ejecución con aprobación; al final, automatización acotada (capítulo 14).</td></tr></tbody></table></div><p><b>Por qué ocho y no tres.</b> Porque los fracasos de los proyectos de agentes casi nunca son de inteligencia. Son de un agente que cree un dato viejo (principio 2), que toca lo que no debía (4), que repite un pedido porque la red falló (5) o que funciona en la demostración y nadie mide en producción (7). Cada principio apunta a uno de esos accidentes.</p></div></section>
+<section><h2>El plano de experiencia: por dónde entra y quién mira</h2><div class="prose"><p>El primer plano es el que ven las personas. Un <b>plano</b> (<i>plane</i>) es una capa de la arquitectura con un trabajo propio, que se puede cambiar sin tocar las demás. El de <b>experiencia</b> (<i>experience plane</i>) reúne:</p><ul><li><b>Los canales</b>: la web, la app, WhatsApp, la voz y la pantalla de Lucía en Contacto Uno, donde los agentes trabajan primero como <b>copiloto</b> (<i>copilot</i>): sugieren y la persona decide.</li><li><b>La supervisión humana</b>: una pantalla donde Mónica, la supervisora de la cola de Fibra Ejemplo, ve los casos difíciles, aprueba las excepciones y puede corregir lo que el agente propuso. Una persona en el circuito no es un parche: es un control de diseño.</li><li><b>La autenticación y el consentimiento</b>: quién es el cliente que escribe y qué le permitió a Fibra Ejemplo (contactarlo por WhatsApp, usar su consumo para una oferta). El consentimiento es un dato del CRM, gobernado por Mariana Lozano, la jefa de marketing; el canal solo lo muestra.</li></ul><p>La regla de este plano es que la identidad y el consentimiento <b>no se quedan en la puerta</b>: viajan con el caso hasta la última herramienta. Una cosa es que Lucía vea a un cliente y otra que el agente pueda ajustarle la factura; para lo segundo, el permiso se vuelve a comprobar en cada llamada (capítulo 10).</p></div></section>
+<section><h2>El plano agéntico: el enrutador, los agentes y el flujo que no se pierde</h2><div class="prose"><p>El <b>plano agéntico</b> (<i>agentic plane</i>) es donde viven los agentes. Tiene cuatro piezas.</p><p><b>El enrutador</b> (<i>router</i>) recibe un evento o una petición y decide qué agente la atiende: una intención de baja va a <code>agente-retencion</code>; una consulta de cobertura, a <code>agente-ventas</code>; un pedido atascado, a <code>agente-activaciones</code>. El enrutador no ejecuta nada ni decide precios: solo reparte, con una lista cerrada de destinos.</p><p><b>Los agentes</b> son los cinco del portafolio, cada uno con su identificador, sus herramientas y sus límites (capítulos 4 a 8).</p><p><b>La memoria de sesión con caducidad</b> (<i>session memory</i>) guarda lo que el cliente dijo en esta conversación: «mi problema es el Wi-Fi del segundo piso». No guarda su historia; esa se consulta cada vez en el sistema de registro. Caduca (por ejemplo, a los 30 minutos sin actividad) para que un dato personal no se quede flotando donde nadie lo ve.</p><p><b>El flujo durable</b> (<i>durable workflow</i>) es el que lleva la cuenta de qué paso va. Cada paso importante deja un <b>punto de control</b> (<i>checkpoint</i>), es decir, un estado guardado desde el que se puede seguir si algo se cae. Y cada paso que cambia algo trae su <b>compensación</b> (<i>compensation</i>), la acción que lo deshace. Hay motores de flujos hechos para esto (Temporal y Camunda son ejemplos del mercado), y el patrón de fondo se llama <b>saga</b> (<i>saga</i>); está explicado con otro ejemplo en <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/10-orquestacion-y-sagas.html" target="_blank" rel="noopener">«Arquitectura de los sistemas de un telco»</a>.</p><p>La analogía es una reserva de viaje con vuelo y hotel. Si el vuelo se compró y el hotel no tiene cuarto, no te quedas con un pasaje inútil: se cancela el vuelo, que es la compensación del paso anterior. Con la casa 220 de Las Acacias, el caso es parecido en miniatura: si el agente ya creó el pedido y la agenda no tiene turno, el pedido se cancela y una persona revisa. La figura dibuja ese caso.</p></div><figure class="fig fig-flujo" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Puntos de control y compensación en el plano agéntico: el enrutador entrega el caso a un agente de venta, que ejecuta tres pasos seguidos: cotizar, crear el pedido y reservar la visita. Después de cada paso se guarda un punto de control. El tercer paso falla porque la agenda no tiene turno; entonces se compensa el segundo paso cancelando el pedido y se avisa a una persona. Debajo, la memoria de sesión, que solo guarda lo dicho en esta conversación y caduca a los 30 minutos">
+  <defs>
+    <marker id="a94-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+    <marker id="a94-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker>
+  </defs>
+  <rect x="10" y="30" width="108" height="60" rx="10" class="caja"/><text x="64" y="55" text-anchor="middle" class="t t-b">Enrutador</text><text x="64" y="75" text-anchor="middle" class="t t-m">elige agente</text>
+  <rect x="138" y="30" width="108" height="60" rx="10" class="c-apl"/><text x="192" y="55" text-anchor="middle" class="t t-b">Agente</text><text x="192" y="75" text-anchor="middle" class="t">de venta</text>
+  <rect x="266" y="30" width="108" height="60" rx="10" class="c-red"/><text x="320" y="55" text-anchor="middle" class="t t-b">1 Cotizar</text><text x="320" y="75" text-anchor="middle" class="t">lectura</text>
+  <rect x="394" y="30" width="108" height="60" rx="10" class="c-red"/><text x="448" y="55" text-anchor="middle" class="t t-b">2 Pedido</text><text x="448" y="75" text-anchor="middle" class="t">escritura</text>
+  <rect x="522" y="30" width="108" height="60" rx="10" class="c-red" style="stroke:var(--warm);stroke-width:3"/><text x="576" y="55" text-anchor="middle" class="t t-b">3 Visita</text><text x="576" y="75" text-anchor="middle" class="t">sin turno</text>
+  <rect x="650" y="30" width="100" height="60" rx="10" class="caja"/><text x="700" y="55" text-anchor="middle" class="t t-b">Persona</text><text x="700" y="75" text-anchor="middle" class="t t-m">revisa</text>
+  <line x1="119" y1="60" x2="136" y2="60" class="ln" style="stroke-width:2" marker-end="url(#a94-fl)"/>
+  <line x1="247" y1="60" x2="264" y2="60" class="ln" style="stroke-width:2" marker-end="url(#a94-fl)"/>
+  <line x1="375" y1="60" x2="392" y2="60" class="ln" style="stroke-width:2" marker-end="url(#a94-fl)"/>
+  <line x1="503" y1="60" x2="520" y2="60" class="ln" style="stroke-width:2" marker-end="url(#a94-fl)"/>
+  <line x1="631" y1="60" x2="648" y2="60" class="ln" style="stroke-width:2;stroke:var(--warm)" marker-end="url(#a94-w)"/>
+  <path d="M320 98l10 12-10 12-10-12z" class="c-enl"/><path d="M448 98l10 12-10 12-10-12z" class="c-enl"/>
+  <text x="320" y="146" text-anchor="middle" class="t">punto de</text><text x="320" y="160" text-anchor="middle" class="t">control 1</text>
+  <text x="448" y="146" text-anchor="middle" class="t">punto de</text><text x="448" y="160" text-anchor="middle" class="t">control 2</text>
+  <path d="M576 94V176H452" class="ln ln-d" style="stroke:var(--warm);stroke-width:2.5;fill:none" marker-end="url(#a94-w)"/>
+  <rect x="266" y="178" width="360" height="40" rx="8" class="caja" style="stroke:var(--warm);stroke-width:2"/>
+  <text x="446" y="203" text-anchor="middle" class="t">Compensación: cancelar el pedido del paso 2</text>
+  <rect x="10" y="246" width="740" height="64" rx="10" class="d-casa" style="fill-opacity:.35"/>
+  <text x="26" y="270" class="t t-b">Memoria de sesión · caduca a los 30 minutos</text>
+  <text x="26" y="292" class="t">Solo lo dicho en esta conversación. La historia del cliente se consulta, no se recuerda.</text>
+</svg></div><figcaption><b>Puntos de control y compensación.</b> De izquierda a derecha: el enrutador entrega el caso al agente de venta, que hace tres pasos: cotizar (lectura), crear el pedido (escritura) y reservar la visita. Después de los dos primeros, el flujo guarda un punto de control (rombo verde). El tercer paso falla porque la agenda no tiene turno (borde naranja): el flujo vuelve atrás con la compensación del paso 2, que cancela el pedido, y una persona revisa el caso. Abajo, la memoria de sesión: solo lo dicho en esta conversación y con caducidad.</figcaption></figure></section>
+<section><h2>Los planos de inteligencia y de decisión: pensar y permitir son cosas distintas</h2><div class="prose"><p>Los dos planos siguientes suelen confundirse, y la regla de oro del capítulo 1 existe para separarlos.</p><p>El <b>plano de inteligencia</b> (<i>intelligence plane</i>) reúne a los modelos que <b>interpretan y calculan</b>:</p><ul><li><b>Modelos de lenguaje</b> (<i>large language models</i>, LLM): entienden lo que el cliente dijo, resumen el contexto, redactan la respuesta y eligen qué herramienta usar. Se usan por complejidad: uno pequeño y barato para clasificar un mensaje, uno grande para razonar un caso difícil (el costo se ve en el capítulo 16).</li><li><b>Modelos predictivos</b> (<i>predictive models</i>): estiman el riesgo de baja de un cliente, la propensión a comprar o el efecto de una oferta (el capítulo 12 los estudia).</li></ul><p>El <b>plano de decisión</b> (<i>decision plane</i>) reúne lo que <b>permite y limita</b>, con reglas deterministas, es decir, que con los mismos datos dan siempre la misma respuesta:</p><ul><li>la <b>elegibilidad</b>: si la casa tiene cobertura, si la oferta existe para ese plan;</li><li>los <b>precios</b> del catálogo, que nadie «recuerda»: se consultan;</li><li>el <b>simulador de margen</b>, que calcula cuánto cuesta un descuento antes de ofrecerlo;</li><li>las <b>aprobaciones humanas</b> y los <b>umbrales de riesgo</b> que dicen cuándo hace falta una persona.</li></ul><p>Héctor Salinas, el cliente de la casa 118 que se quedó sin servicio el lunes 30 de noviembre de 2026 por un cable cortado (caso <code>CS-20455</code>), lo muestra. El modelo predictivo dice «riesgo alto de baja». El modelo de lenguaje entiende que Héctor está molesto por la falla y no por el precio. El plano de decisión responde: «la causa tiene arreglo técnico, así que no corresponde descuento; si más adelante lo hubiera, el tope es el 20 % por seis meses, US$9 al mes y US$54 en total en Hogar 500». El modelo propone; las reglas disponen. El motor de decisión comercial completo, con sus seis pasos, es del capítulo 3.</p></div></section>
+<section><h2>Los planos de integración, datos y operación</h2><div class="prose"><p>Los tres últimos planos son los menos vistosos y los que más pesan en un incidente.</p><h3>Integración: una puerta y unos traductores</h3><p>El <b>plano de integración</b> (<i>integration plane</i>) es la única salida del agente hacia los sistemas. Tiene dos piezas:</p><ul><li>La <b>puerta de herramientas</b> (<i>tool gateway</i>): todo lo que un agente hace en el mundo pasa por ella. Comprueba que la llamada cumple su contrato, que el agente tiene permiso, que no se pasó de cuota ni de límite económico, y deja un registro. El capítulo 10 la abre por dentro.</li><li>Los <b>adaptadores</b> (<i>adapters</i>): traductores entre el contrato interno y cada sistema real: el CRM, el BSS, el OSS, el sistema de agenda de campo y el <b>GIS</b> (<i>Geographic Information System</i>, sistema de información geográfica: el mapa de la planta). Juntos forman una <b>capa anticorrupción</b> (<i>anti-corruption layer</i>), un patrón de diseño cuyo nombre describe su fin: evitar que la manera rara de un sistema viejo (campos con nombres crípticos, errores como «ERR 17») se filtre hasta los agentes y los «corrompa». Si mañana Fibra Ejemplo cambia de BSS, se reescribe un adaptador, no cinco agentes. Cómo son los sistemas por dentro está en los cursos de <a href="https://aaramirez.github.io/bss/temario.html" target="_blank" rel="noopener">BSS</a>, <a href="https://aaramirez.github.io/oss/temario.html" target="_blank" rel="noopener">OSS</a> y <a href="https://aaramirez.github.io/sistemas-crm/temario.html" target="_blank" rel="noopener">CRM</a>, y el mapa completo, en <a href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/01-el-mapa-completo.html" target="_blank" rel="noopener">«Arquitectura de los sistemas de un telco»</a>.</li></ul><h3>Datos: una vista del cliente, no un volcado</h3><p>El <b>plano de datos</b> (<i>data plane</i>) mantiene tres cosas: una <b>vista lógica del cliente</b> (<i>Customer 360</i>, una consulta que junta lo necesario de varios sistemas, sin copiarlo todo), los <b>eventos</b> del negocio que cuentan qué pasó y el <b>almacén y lago de datos</b> (<i>data warehouse</i> y <i>data lake</i>) donde se calculan los modelos y los tableros. Su regla es la calidad y la frescura: cada dato lleva su fecha y su fuente, y se mide qué tan viejo puede estar. El capítulo 12 lo desarrolla.</p><h3>Operación: la inspección que nunca se apaga</h3><p>El <b>plano de operación</b> (<i>operations plane</i>) cruza todos los demás. Registra cada acción (<b>auditoría</b>, <i>audit trail</i>), une los pasos de un caso con un mismo hilo (<b>traza</b>, <i>trace</i>), corre las <b>evaluaciones</b> de calidad, vigila los <b>objetivos de servicio</b> (<i>SLO</i>, <i>service level objectives</i>), controla los costos (<b>FinOps</b>, <i>Financial Operations</i>, la práctica de administrar el gasto en la nube y en modelos) y guarda lo necesario para <b>revertir</b>: un cambio de política, de modelo o de herramienta debe poder deshacerse. También permite <b>apagar un agente</b> sin apagar los demás, el famoso interruptor de emergencia (<i>kill switch</i>). Los capítulos 14 y 15 lo detallan.</p><p>La figura junta todo: siete planos y, debajo, los sistemas de registro.</p></div><figure class="fig fig-arquitectura" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 396" role="img" aria-label="Los siete planos de la arquitectura de referencia: arriba el plano de experiencia con canales, supervisión humana y consentimiento; debajo el plano agéntico con el enrutador y los cinco agentes; luego inteligencia y decisión lado a lado; luego integración y datos lado a lado; abajo los sistemas de registro CRM, BSS, OSS y gestión de campo. A la derecha, el plano de operación cruza todos los demás con auditoría, trazas, evaluación y costos">
+  <defs>
+    <marker id="a91-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <rect x="10" y="10" width="570" height="58" rx="10" class="d-casa"/>
+  <text x="26" y="34" class="t t-b">1 · Experiencia</text><text x="26" y="55" class="t t-m">canales, supervisión humana, consentimiento</text>
+  <rect x="10" y="80" width="570" height="58" rx="10" class="c-apl"/>
+  <text x="26" y="104" class="t t-b">2 · Agéntico</text><text x="26" y="125" class="t">enrutador · cinco agentes · memoria con caducidad · puntos de control</text>
+  <rect x="10" y="150" width="278" height="58" rx="10" class="c-tra"/>
+  <text x="26" y="174" class="t t-b">3 · Inteligencia</text><text x="26" y="195" class="t">modelos de lenguaje y predictivos</text>
+  <rect x="302" y="150" width="278" height="58" rx="10" class="c-red"/>
+  <text x="318" y="174" class="t t-b">4 · Decisión</text><text x="318" y="195" class="t">reglas, precios y aprobaciones</text>
+  <rect x="10" y="220" width="278" height="62" rx="10" class="d-oper"/>
+  <text x="26" y="244" class="t t-b">5 · Integración</text><text x="26" y="266" class="t">puerta de herramientas · adaptadores</text>
+  <rect x="302" y="220" width="278" height="62" rx="10" class="c-enl"/>
+  <text x="318" y="244" class="t t-b">6 · Datos</text><text x="318" y="266" class="t">vista del cliente · eventos · lago</text>
+  <line x1="150" y1="68" x2="150" y2="80" class="ln" marker-end="url(#a91-fl)"/>
+  <line x1="150" y1="138" x2="150" y2="150" class="ln" marker-end="url(#a91-fl)"/>
+  <line x1="440" y1="138" x2="440" y2="150" class="ln" marker-end="url(#a91-fl)"/>
+  <line x1="150" y1="208" x2="150" y2="220" class="ln" marker-end="url(#a91-fl)"/>
+  <rect x="10" y="306" width="570" height="82" rx="10" class="d-sis" style="fill-opacity:.4"/>
+  <text x="26" y="328" class="t t-xs t-b k-sis">SISTEMAS DE REGISTRO: LA VERDAD</text>
+  <rect x="26" y="340" width="120" height="36" rx="8" class="caja"/><text x="86" y="363" text-anchor="middle" class="t t-b">CRM</text>
+  <rect x="160" y="340" width="120" height="36" rx="8" class="caja"/><text x="220" y="363" text-anchor="middle" class="t t-b">BSS</text>
+  <rect x="294" y="340" width="120" height="36" rx="8" class="caja"/><text x="354" y="363" text-anchor="middle" class="t t-b">OSS</text>
+  <rect x="428" y="340" width="138" height="36" rx="8" class="caja"/><text x="497" y="363" text-anchor="middle" class="t t-b">Campo (FSM)</text>
+  <line x1="150" y1="282" x2="150" y2="306" class="ln" style="stroke-width:2" marker-end="url(#a91-fl)"/>
+  <text x="160" y="300" class="t t-m">ejecuta por API</text>
+  <line x1="440" y1="306" x2="440" y2="282" class="ln ln-d" style="stroke-width:2" marker-end="url(#a91-fl)"/>
+  <text x="450" y="300" class="t t-m">copia por eventos</text>
+  <rect x="598" y="10" width="152" height="378" rx="10" class="c-fis"/>
+  <text x="674" y="36" text-anchor="middle" class="t t-b">7 · Operación</text>
+  <text x="674" y="58" text-anchor="middle" class="t t-m">cruza los seis</text>
+  <text x="674" y="108" text-anchor="middle" class="t">auditoría</text>
+  <text x="674" y="140" text-anchor="middle" class="t">trazas</text>
+  <text x="674" y="172" text-anchor="middle" class="t">evaluación</text>
+  <text x="674" y="204" text-anchor="middle" class="t">objetivos</text><text x="674" y="222" text-anchor="middle" class="t">de servicio</text>
+  <text x="674" y="254" text-anchor="middle" class="t">seguridad</text>
+  <text x="674" y="286" text-anchor="middle" class="t">costos</text>
+  <text x="674" y="318" text-anchor="middle" class="t">reversa</text>
+  <text x="674" y="350" text-anchor="middle" class="t">apagado</text><text x="674" y="368" text-anchor="middle" class="t">por agente</text>
+</svg></div><figcaption><b>Los siete planos.</b> A la izquierda, de arriba abajo: experiencia (canales, supervisión humana, consentimiento), agéntico (enrutador, cinco agentes, memoria y puntos de control), inteligencia (modelos de lenguaje y predictivos) y decisión (reglas, precios, aprobaciones); luego integración (puerta de herramientas y adaptadores) y datos (vista del cliente, eventos, lago). Abajo, los sistemas de registro: CRM, BSS, OSS y la agenda de campo. La integración llega a ellos con llamadas por API (línea continua) y los datos los reciben por eventos (línea punteada). A la derecha, la operación cruza los seis planos con auditoría, trazas, evaluación, objetivos de servicio, seguridad, costos, reversa y apagado por agente.</figcaption></figure><div class="prose"><p>Pruébalo con un agente y una acción concretos. Elige la acción y deja que algo falle en el camino.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sigue una acción</h3></div><p class="hint">Elige un agente y una acción (consultar un pedido, cotizar, crear un pedido o ajustar una factura) y mira por qué planos pasa. Después elige qué falla en el camino: las reglas la niegan, nadie aprueba o el sistema de registro no coincide. Cada fila dice si la acción pasó, se detuvo o ya no llegó. Prueba «Ajustar una factura» con <code>agente-ventas</code> y con <code>agente-ingresos</code>.</p><style>
+[id="09-lab-1"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="09-lab-1"] svg .a9a-bar{stroke-width:1.5}
+[id="09-lab-1"] svg .a9a-n{fill:var(--ink);font-size:14px;font-weight:700}
+[id="09-lab-1"] svg .a9a-m{fill:var(--ink);font-size:12.5px}
+[id="09-lab-1"] svg .a9a-sk{opacity:.35}
+[id="09-lab-1"] svg .a9a-st{font-size:18px;font-weight:700}
+[id="09-lab-1"] svg .a9a-ok{fill:var(--good)}
+[id="09-lab-1"] svg .a9a-hu{fill:var(--c-tra)}
+[id="09-lab-1"] svg .a9a-no{fill:var(--warm)}
+[id="09-lab-1"] svg .a9a-fila.a9a-stop .a9a-box{stroke:var(--warm);stroke-width:3}
+</style>
+<div class="opciones">
+  <label>Agente
+    <select id="a9a-ag">
+      <option value="retencion">agente-retencion (guardián de la retención)</option>
+      <option value="ventas">agente-ventas (cerrador de ventas)</option>
+      <option value="oferta">agente-oferta (siguiente mejor oferta)</option>
+      <option value="activaciones">agente-activaciones</option>
+      <option value="ingresos">agente-ingresos</option>
+    </select></label>
+  <label>Acción
+    <select id="a9a-ac">
+      <option value="consultar">Consultar el estado de un pedido</option>
+      <option value="cotizar">Cotizar un plan</option>
+      <option value="pedido">Crear un pedido</option>
+      <option value="factura">Ajustar una factura</option>
+    </select></label>
+  <label>Qué pasa en el camino
+    <select id="a9a-fa">
+      <option value="nada">Todo sale bien</option>
+      <option value="politica">Las reglas la niegan</option>
+      <option value="aprobacion">Nadie aprueba</option>
+      <option value="registro">El sistema de registro no coincide</option>
+    </select></label>
+</div>
+<div class="lab-desliza"><svg id="a9a-svg" viewBox="0 0 600 536" role="img" aria-label="Los siete planos y el sistema de registro, con el camino de la acción elegida: cada fila indica si la acción pasó, se detuvo o no llegó"></svg></div>
+<div class="readout texto" id="a9a-out" aria-live="polite"></div>
+<p class="hint">Los permisos de cada agente son un resumen de ejemplo; el capítulo 14 los explica con su matriz completa.</p></div></section>
+<section><h2>Por qué un almacén de vectores no es la fuente de verdad</h2><div class="prose"><p>Un <b>almacén de vectores</b> (<i>vector store</i>) es una base de datos que guarda textos como listas de números que representan su significado, y sirve para buscar «lo que se parece a esto». Es la pieza detrás de la técnica <b>RAG</b> (<i>Retrieval-Augmented Generation</i>, generación aumentada por recuperación): el agente busca fragmentos parecidos a la pregunta y los usa para contestar. Es muy útil, y muy peligroso si se usa para lo que no es.</p><p>Imagina que en el almacén hay una nota de agosto: «Hogar 500 por US$40 con la promoción de invierno». El catálogo del BSS dice hoy US$45. Un agente que contesta con la nota le promete a un cliente un precio que no existe, y la diferencia la paga Fibra Ejemplo. El almacén no se equivocó: hizo lo que sabe hacer, que es encontrar un texto parecido. Lo que no sabe es si ese texto sigue vigente.</p><p>La regla es simple y vale para los cinco agentes: <b>un almacén de vectores sirve para encontrar textos</b> (políticas, guiones, procedimientos, casos de soporte) y <b>nunca para responder precio, cobertura, estado de un pedido o consentimiento</b>. Eso se pregunta al sistema de registro. Si dos fuentes discrepan, gana el sistema de registro y el agente marca la duda en lugar de elegir en silencio.</p></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Quién manda sobre cada dato. Cinco preguntas que hace un agente (quién es el cliente y qué consintió, cuánto cuesta el plan, hay cobertura en esa casa, cuál es el estado del pedido, qué turno hay para la visita) se responden en el sistema de registro que es dueño del dato: CRM, catálogo del BSS, OSS, pedido del BSS y agenda de campo. A la derecha, el almacén de vectores, que solo encuentra textos parecidos en políticas y guiones, queda fuera de las respuestas de precio, cobertura y estado">
+  <defs>
+    <marker id="a93-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="10" y="18" class="t t-xs t-b t-m">LA PREGUNTA DEL AGENTE</text>
+  <text x="268" y="18" class="t t-xs t-b k-sis">QUIÉN MANDA: EL SISTEMA DE REGISTRO</text>
+  <text x="560" y="18" class="t t-xs t-b t-m">LO QUE NO MANDA</text>
+  <g>
+    <rect x="10" y="28" width="230" height="44" rx="8" class="caja"/><text x="22" y="55" class="t">¿Quién es y qué consintió?</text>
+    <rect x="10" y="84" width="230" height="44" rx="8" class="caja"/><text x="22" y="111" class="t">¿Cuánto cuesta Hogar 500?</text>
+    <rect x="10" y="140" width="230" height="44" rx="8" class="caja"/><text x="22" y="167" class="t">¿Hay cobertura en la casa?</text>
+    <rect x="10" y="196" width="230" height="44" rx="8" class="caja"/><text x="22" y="223" class="t">¿En qué estado va el pedido?</text>
+    <rect x="10" y="252" width="230" height="44" rx="8" class="caja"/><text x="22" y="279" class="t">¿Qué turno hay para la visita?</text>
+  </g>
+  <g>
+    <rect x="268" y="28" width="250" height="44" rx="8" class="d-sis"/><text x="280" y="55" class="t t-b">CRM e identidad</text>
+    <rect x="268" y="84" width="250" height="44" rx="8" class="d-sis"/><text x="280" y="111" class="t t-b">Catálogo del BSS</text>
+    <rect x="268" y="140" width="250" height="44" rx="8" class="d-sis"/><text x="280" y="167" class="t t-b">OSS: GIS y factibilidad</text>
+    <rect x="268" y="196" width="250" height="44" rx="8" class="d-sis"/><text x="280" y="223" class="t t-b">Pedido del BSS y gestor de órdenes</text>
+    <rect x="268" y="252" width="250" height="44" rx="8" class="d-sis"/><text x="280" y="279" class="t t-b">Agenda de campo (FSM)</text>
+  </g>
+  <g>
+    <line x1="242" y1="50" x2="266" y2="50" class="ln" style="stroke-width:2" marker-end="url(#a93-fl)"/>
+    <line x1="242" y1="106" x2="266" y2="106" class="ln" style="stroke-width:2" marker-end="url(#a93-fl)"/>
+    <line x1="242" y1="162" x2="266" y2="162" class="ln" style="stroke-width:2" marker-end="url(#a93-fl)"/>
+    <line x1="242" y1="218" x2="266" y2="218" class="ln" style="stroke-width:2" marker-end="url(#a93-fl)"/>
+    <line x1="242" y1="274" x2="266" y2="274" class="ln" style="stroke-width:2" marker-end="url(#a93-fl)"/>
+  </g>
+  <rect x="548" y="28" width="202" height="268" rx="10" class="caja" style="stroke-dasharray:6 5"/>
+  <text x="649" y="56" text-anchor="middle" class="t t-b">Almacén de vectores</text>
+  <text x="649" y="76" text-anchor="middle" class="t t-m">y lago de datos</text>
+  <text x="649" y="112" text-anchor="middle" class="t">encuentra textos</text><text x="649" y="130" text-anchor="middle" class="t">parecidos: políticas,</text><text x="649" y="148" text-anchor="middle" class="t">guiones, casos viejos</text>
+  <text x="649" y="190" text-anchor="middle" class="t">guarda copias que</text><text x="649" y="208" text-anchor="middle" class="t">pueden estar viejas</text>
+  <text x="649" y="250" text-anchor="middle" class="t" style="fill:var(--warm);font-weight:700">no responde precio,</text><text x="649" y="268" text-anchor="middle" class="t" style="fill:var(--warm);font-weight:700">cobertura ni estado</text>
+  <rect x="10" y="314" width="740" height="36" rx="8" class="d-sis" style="fill-opacity:.35"/>
+  <text x="380" y="337" text-anchor="middle" class="t">Si dos fuentes discrepan, gana el sistema de registro y el agente marca la duda.</text>
+</svg></div><figcaption><b>Quién manda sobre cada dato.</b> Cinco preguntas que hace un agente, cada una con una flecha al sistema de registro que es dueño del dato: identidad y consentimiento en el CRM; precio en el catálogo del BSS; cobertura en el OSS (el GIS y la factibilidad); estado del pedido en el BSS y el gestor de órdenes; turnos en la agenda de campo. A la derecha, con borde punteado, el almacén de vectores y el lago de datos: encuentran textos parecidos y guardan copias que pueden estar viejas, así que no responden precio, cobertura ni estado. Abajo, la regla de desempate.</figcaption></figure><div class="prose"><p>Una ventaja secundaria de esta separación: los datos personales viven en pocos lugares, con permisos claros. Un almacén de vectores con conversaciones de clientes es una segunda copia de datos personales difícil de borrar cuando alguien ejerce su derecho al olvido (el caso de Julio Rivero, que aparece en otros cursos), por eso se decide con cuidado qué entra.</p></div></section>
+<section><h2>El patrón: nueve pasos que recorre cada acción</h2><div class="prose"><p>Todas las acciones de todos los agentes siguen el mismo camino. Es el <b>patrón</b> de la arquitectura, y el resto del curso lo usa:</p><ol class="steps"><li><span><b>Evento.</b> Algo ocurre: un cliente escribe, un pedido se atasca, un puntaje de riesgo sube.</span></li><li><span><b>Flujo.</b> Un flujo durable abre el caso y guarda su estado.</span></li><li><span><b>Contexto.</b> Se arman los datos necesarios, solo los que la finalidad permite y con su fecha (capítulo 11).</span></li><li><span><b>Decisión.</b> El modelo interpreta y propone una acción.</span></li><li><span><b>Política.</b> Las reglas determinan si está permitida y dentro del límite.</span></li><li><span><b>Herramienta.</b> La puerta ejecuta la acción por contrato, con <b>clave de idempotencia</b> (<i>idempotency key</i>, una etiqueta única por intento que evita repetir un efecto; capítulo 10) si cambia algo.</span></li><li><span><b>Confirmación.</b> Se pregunta al sistema de registro cómo quedó, no al bus de eventos.</span></li><li><span><b>Resultado.</b> Se entrega el recibo, se responde al cliente y se emite el evento de cierre.</span></li><li><span><b>Evaluación.</b> El caso se compara con el grupo de control y con la meta (capítulo 13).</span></li></ol><p>Mira en qué paso actúa cada cosa. Los pasos 1, 2, 3 y 8 son de flujo y datos. El 4 es el único donde interviene el modelo de lenguaje, y solo propone. El 5 es de reglas. El 6 es de la puerta. El 7 es del sistema de registro. <b>La IA aparece en un paso de nueve</b>, y por eso se puede controlar al resto.</p><p>Héctor Salinas, otra vez. Su mensaje («quiero cancelar, llevo desde las 8:40 sin Internet») es el evento (1). El flujo abre el caso (2). El contexto trae la falla de esta mañana, el ticket <code>CS-20455</code> y su factura al día, sin su historial completo (3). El modelo diagnostica «falla de servicio, no de precio» (4). Las reglas confirman que el agente puede informar la causa y no puede ofrecer descuento porque la causa tiene arreglo (5). La herramienta consulta el estado de la falla (6) y el sistema de registro confirma que la cuadrilla ya está en la calle (7). El agente responde con la hora estimada de arreglo (8) y el caso queda en la muestra de evaluación (9).</p></div><figure class="fig fig-flujo" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 530" role="img" aria-label="El patrón de nueve pasos que recorre cada acción de un agente: evento, flujo, contexto, decisión del modelo, política, herramienta, confirmación en el sistema de registro, resultado y evaluación. A la derecha, quién actúa en cada paso (bus, flujo durable, contexto, IA, reglas, puerta, sistema de registro) y dónde puede detenerse la acción: la política puede negarla y la confirmación puede no coincidir">
+  <defs>
+    <marker id="a92-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker>
+  </defs>
+  <text x="10" y="18" class="t t-xs t-b t-m">PASO</text><text x="490" y="18" class="t t-xs t-b t-m">QUIÉN ACTÚA Y DÓNDE SE PUEDE DETENER</text>
+  <g>
+    <rect x="10" y="28" width="460" height="44" rx="8" class="c-enl"/><text x="26" y="48" class="t t-b">① Evento</text><text x="26" y="64" class="t">algo ocurrió: una llamada, un pedido, un puntaje de riesgo</text>
+    <text x="490" y="55" class="t t-m">bus de eventos</text>
+    <rect x="10" y="84" width="460" height="44" rx="8" class="c-fis"/><text x="26" y="104" class="t t-b">② Flujo</text><text x="26" y="120" class="t">un flujo durable abre el caso y guarda su estado</text>
+    <text x="490" y="111" class="t t-m">orquestador de agentes (no es IA)</text>
+    <rect x="10" y="140" width="460" height="44" rx="8" class="c-enl"/><text x="26" y="160" class="t t-b">③ Contexto</text><text x="26" y="176" class="t">solo los datos que la finalidad permite, con su fecha</text>
+    <text x="490" y="167" class="t t-m">vista del cliente</text>
+    <rect x="10" y="196" width="460" height="44" rx="8" class="c-apl"/><text x="26" y="216" class="t t-b">④ Decisión</text><text x="26" y="232" class="t">el modelo interpreta y propone una acción</text>
+    <text x="490" y="223" class="t k-apl t-b">IA: interpreta y recomienda</text>
+    <rect x="10" y="252" width="460" height="44" rx="8" class="c-red"/><text x="26" y="272" class="t t-b">⑤ Política</text><text x="26" y="288" class="t">reglas deterministas: ¿está permitido y dentro del límite?</text>
+    <text x="490" y="272" class="t k-red t-b">reglas: validan</text><text x="490" y="290" class="t" style="fill:var(--warm);font-weight:700">negada: se detiene o escala</text>
+    <rect x="10" y="308" width="460" height="44" rx="8" class="d-oper"/><text x="26" y="328" class="t t-b">⑥ Herramienta</text><text x="26" y="344" class="t">la puerta ejecuta por contrato, con clave de idempotencia</text>
+    <text x="490" y="335" class="t t-m">puerta y adaptador</text>
+    <rect x="10" y="364" width="460" height="44" rx="8" class="d-sis"/><text x="26" y="384" class="t t-b">⑦ Confirmación</text><text x="26" y="400" class="t">se pregunta al sistema de registro, no al bus</text>
+    <text x="490" y="384" class="t k-sis t-b">sistema de registro</text><text x="490" y="402" class="t" style="fill:var(--warm);font-weight:700">no coincide: alerta y reversa</text>
+    <rect x="10" y="420" width="460" height="44" rx="8" class="c-enl"/><text x="26" y="440" class="t t-b">⑧ Resultado</text><text x="26" y="456" class="t">recibo, respuesta al cliente y evento de cierre</text>
+    <text x="490" y="447" class="t t-m">flujo y canal</text>
+    <rect x="10" y="476" width="460" height="44" rx="8" class="c-fis"/><text x="26" y="496" class="t t-b">⑨ Evaluación</text><text x="26" y="512" class="t">se compara contra el grupo de control y contra la meta</text>
+    <text x="490" y="503" class="t t-m">operación y analítica</text>
+  </g>
+  <line x1="240" y1="72" x2="240" y2="84" class="ln" style="stroke-width:2" marker-end="url(#a92-fl)"/>
+  <line x1="240" y1="128" x2="240" y2="140" class="ln" style="stroke-width:2" marker-end="url(#a92-fl)"/>
+  <line x1="240" y1="184" x2="240" y2="196" class="ln" style="stroke-width:2" marker-end="url(#a92-fl)"/>
+  <line x1="240" y1="240" x2="240" y2="252" class="ln" style="stroke-width:2" marker-end="url(#a92-fl)"/>
+  <line x1="240" y1="296" x2="240" y2="308" class="ln" style="stroke-width:2" marker-end="url(#a92-fl)"/>
+  <line x1="240" y1="352" x2="240" y2="364" class="ln" style="stroke-width:2" marker-end="url(#a92-fl)"/>
+  <line x1="240" y1="408" x2="240" y2="420" class="ln" style="stroke-width:2" marker-end="url(#a92-fl)"/>
+  <line x1="240" y1="464" x2="240" y2="476" class="ln" style="stroke-width:2" marker-end="url(#a92-fl)"/>
+</svg></div><figcaption><b>El patrón de nueve pasos.</b> Una columna de nueve cajas unidas por flechas, de arriba abajo: evento, flujo, contexto, decisión, política, herramienta, confirmación, resultado y evaluación. A la derecha de cada una, quién actúa: el bus de eventos, el <b>orquestador de agentes</b> (<i>agent orchestrator</i>, el componente que lleva el caso paso a paso; no es IA, y no es el orquestador de órdenes del OSS, que reparte las órdenes técnicas del capítulo 7), la vista del cliente, la IA (solo interpreta y recomienda), las reglas (validan), la puerta y el adaptador, el sistema de registro (confirma), el flujo y el canal, y la operación. En dos pasos hay una salida de emergencia: si las reglas niegan, la acción se detiene o pasa a una persona; si el registro no coincide, se genera una alerta y se compensa.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Recorre los nueve pasos con un evento que miente</h3></div><p>Vas a ejecutar un programa corto de Python (solo con la biblioteca estándar, sin instalar nada) que simula el patrón con dos eventos «servicio activado»: uno es verdad y el otro no. Guarda el código como <code>patron.py</code> y ejecútalo. Necesitas Python 3.8 o más nuevo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Un evento dice que el pedido está activo; el "sistema de registro" dice otra cosa.</span>
+<span class="ln">REGISTRO = {"PC-49220": "activo", "PC-49244": "atascado"}</span>
+<span class="ln">POLITICA = {"agente-activaciones": ["record_activation"]}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def paso(n, nombre, texto):</span>
+<span class="ln">    print("%d. %-12s %s" % (n, nombre, texto))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def procesar(evento):</span>
+<span class="ln">    print("--- evento", evento["event_id"], "---")</span>
+<span class="ln">    paso(1, "Evento", evento["event_type"] + " del pedido " + evento["order_id"])</span>
+<span class="ln">    paso(2, "Flujo", "se abre el caso " + evento["event_id"] + "-caso")</span>
+<span class="ln">    contexto = {"order_id": evento["order_id"], "bus_says": evento["status"]}</span>
+<span class="ln">    paso(3, "Contexto", str(contexto))</span>
+<span class="ln">    propuesta = "record_activation" if evento["status"] == "activo" else "esperar"</span>
+<span class="ln">    paso(4, "Decisión", "el modelo propone: " + propuesta)</span>
+<span class="ln">    permitido = propuesta in POLITICA["agente-activaciones"]</span>
+<span class="ln">    paso(5, "Política", "permitido" if permitido else "no hay nada que ejecutar")</span>
+<span class="ln">    if not permitido:</span>
+<span class="ln">        return</span>
+<span class="ln">    paso(6, "Herramienta", "la puerta registra la activación en el caso")</span>
+<span class="ln">    verdad = REGISTRO[evento["order_id"]]</span>
+<span class="ln">    coincide = verdad == evento["status"]</span>
+<span class="ln">    paso(7, "Confirmación", "el registro dice «" + verdad + "»: " + ("coincide" if coincide else "NO COINCIDE"))</span>
+<span class="ln">    if coincide:</span>
+<span class="ln">        paso(8, "Resultado", "recibo guardado y recién ahora se informa al cliente")</span>
+<span class="ln">    else:</span>
+<span class="ln">        paso(8, "Resultado", "alerta, se deshace el registro y se escala a una persona")</span>
+<span class="ln">    paso(9, "Evaluación", "el caso entra a la muestra de evaluación")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">procesar({"event_id": "evt-1", "event_type": "service.activated", "order_id": "PC-49220", "status": "activo"})</span>
+<span class="ln">procesar({"event_id": "evt-2", "event_type": "service.activated", "order_id": "PC-49244", "status": "activo"})</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 34 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -X utf8 patron.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 patron.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> los dos eventos dicen lo mismo, «activo». En el primero, el paso 7 coincide y el cliente recibe el aviso. En el segundo, el pedido <code>PC-49244</code> (otra casa de Las Acacias, atascada sin su primera factura, como la del capítulo 7) no coincide: el aviso del bus era falso, el programa lo detecta en el paso 7 y escala a una persona en lugar de decirle al cliente que ya está activo. Cambia el estado de <code>PC-49220</code> en <code>REGISTRO</code> a <code>"atascado"</code> y mira qué pasa. Esa confirmación final es lo único que hace a todo el patrón confiable.</p></div><div class="prose"><p>Falta probar qué ocurre cuando una de las piezas del camino no está.</p></div><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Quita una pieza</h3></div><p class="hint">Apaga el motor de políticas, la puerta de herramientas o la conciliación con el registro (puedes quitar una, dos o las tres) y mira qué riesgos de la tabla se cierran, cuáles se detectan tarde y cuáles quedan abiertos. Después vuelve a ponerlas una por una.</p><style>
+[id="09-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="09-lab-2"] svg .a9b-nodo{stroke-width:1.5}
+[id="09-lab-2"] svg .a9b-t{fill:var(--ink);font-size:13px;font-weight:700}
+[id="09-lab-2"] svg .a9b-off{opacity:.4;stroke-dasharray:5 4}
+[id="09-lab-2"] svg .a9b-x{stroke:var(--warm);stroke-width:4;stroke-linecap:round}
+[id="09-lab-2"] .a9b-tabla{width:100%;border-collapse:collapse;font-size:.88rem}
+[id="09-lab-2"] .a9b-tabla th,[id="09-lab-2"] .a9b-tabla td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+[id="09-lab-2"] .a9b-tabla td.est{white-space:nowrap;font-weight:700}
+[id="09-lab-2"] .a9b-tabla .ok{color:var(--good)}
+[id="09-lab-2"] .a9b-tabla .tarde{color:var(--c-tra)}
+[id="09-lab-2"] .a9b-tabla .abierto{color:var(--warm)}
+</style>
+<div class="btns" role="group" aria-label="Piezas de la arquitectura">
+  <button type="button" id="a9b-pol" aria-pressed="true">Motor de políticas: puesto</button>
+  <button type="button" id="a9b-pue" aria-pressed="true">Puerta de herramientas: puesta</button>
+  <button type="button" id="a9b-con" aria-pressed="true">Conciliación con el registro: puesta</button>
+</div>
+<div class="lab-desliza"><svg id="a9b-svg" viewBox="0 0 600 110" role="img" aria-label="La cadena agente, motor de políticas, puerta de herramientas, sistema de registro y conciliación, con las piezas quitadas tachadas"></svg></div>
+<div class="tbl"><table class="a9b-tabla" id="a9b-tb"><thead><tr><th>Riesgo</th><th>Estado</th><th>Qué pasa</th></tr></thead><tbody></tbody></table></div>
+<div class="readout texto" id="a9b-out" aria-live="polite"></div></div></section>
+<section><h2>Qué se reutiliza de la plataforma interna de IA</h2><div class="prose"><p>Una empresa que ya construyó una plataforma interna de IA para sus empleados (identidad, puerta de modelos, puerta de herramientas, registro de skills, observabilidad) no empieza de cero. Las siete capas de este capítulo se apoyan en ella. Se reutilizan, sin reescribirlas:</p><ul><li>la <b>identidad y los permisos</b> de los agentes como un tipo más de usuario;</li><li>la <b>puerta de modelos</b>, que elige el modelo, cuenta los <b>tokens</b> (<i>tokens</i>, los fragmentos de texto en que el modelo divide lo que lee y escribe, con los que se mide su costo) y filtra lo que sale;</li><li>la <b>puerta de herramientas</b> y sus políticas como código;</li><li>el <b>registro de versiones</b> de instrucciones, herramientas y evaluaciones;</li><li>la <b>observabilidad</b> y el control de costos.</li></ul><p>Lo que este curso agrega es lo propio del negocio de un operador: el motor de decisión comercial, los contratos con el CRM, el BSS y el OSS, los modelos de baja de clientes (<i>churn</i>) y de efecto de una oferta (<i>uplift</i>), que explica el capítulo 12, y los experimentos. Una advertencia de vocabulario: aquella plataforma usa sus propios «planos» (de trabajo, de administración, de control y de recuperación) para organizarse por dentro; los siete de este capítulo son los de la <b>solución comercial</b> que se monta encima. No son lo mismo, y <a href="https://aaramirez.github.io/plataforma-agentica-empresarial/02-arquitectura-de-referencia.html" target="_blank" rel="noopener">«Plataforma agéntica empresarial»</a> explica los suyos a fondo.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región armó su primer agente de retención con todo dentro de una sola aplicación: el modelo, las reglas de descuento, el acceso al CRM y el envío de mensajes. Funcionó en la demostración. Al llegar el segundo agente, el de ventas, descubrieron que cada decisión de seguridad estaba copiada en cuatro lugares y que un cambio de política obligaba a tocar el código del agente. Lo rehicieron en planos: las reglas pasaron a un motor aparte, el acceso al CRM a una puerta con permisos por agente y la confirmación final a una consulta al sistema de registro. La segunda vez, un agente nuevo tardó semanas en vez de meses. La lección: la arquitectura se paga cuando llega el agente número dos.</p></div><div class="ml"><b>En la práctica</b><p>Si te toca revisar una propuesta de un proveedor de agentes, dibuja las siete capas en una hoja y pregúntale dónde está cada una. Tres señales de alarma: «el agente se conecta directo al CRM» (no hay puerta), «el modelo decide el descuento» (no hay plano de decisión) y «el estado lo tomamos del mensaje del bus» (no hay confirmación contra el sistema de registro). Si trabajas en ventas o finanzas, tu pregunta es más simple y más poderosa: ¿quién dice cuánto se cobró de verdad?</p></div><div class="prose"><p>Fibra Ejemplo termina la semana con la hoja de Silvana pegada en la pared de la sala de comité: siete franjas, una caja de registro debajo y nueve pasos a un lado. Ciro la lee en un minuto y pregunta lo que Silvana esperaba: «¿Y si el agente se equivoca?». Los dos capítulos siguientes son la respuesta: cómo la puerta le impide actuar mal (capítulo 10) y qué datos recibe para pensar bien (capítulo 11).</p><p>El patrón que te llevas: cada acción recorre el mismo camino, la IA propone en un solo paso y el último paso siempre es confirmar contra el sistema de registro.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la regla de oro dice que la IA «interpreta y recomienda» y que las reglas «validan y ejecutan»?</summary><p>Porque un modelo de lenguaje puede equivocarse o ser engañado; las reglas deterministas dan siempre la misma respuesta con los mismos datos. En el patrón la IA solo actúa en el paso de decisión; el permiso, la ejecución y la confirmación son de reglas, puerta y sistema de registro.</p></details><details><summary>¿Qué hace una capa anticorrupción y qué se gana con ella?</summary><p>Traduce entre el contrato interno y cada sistema real para que sus rarezas no lleguen a los agentes. Si se cambia un sistema (por ejemplo, el BSS), se reescribe un adaptador y no los cinco agentes.</p></details><details><summary>Un agente contesta que Hogar 500 cuesta US$40 porque lo leyó en su almacén de vectores, pero el catálogo dice US$45. ¿Qué falló en la arquitectura?</summary><p>Se usó el almacén para responder un precio. Un almacén solo encuentra textos parecidos y puede estar viejo; el precio se consulta al catálogo del BSS y, si hay discrepancia, gana el sistema de registro.</p></details><details><summary>¿En cuál de los nueve pasos interviene el modelo de lenguaje y qué puede hacer ahí?</summary><p>En el cuarto, la decisión: interpreta y propone una acción. No puede ejecutarla ni saltarse la política.</p></details><details><summary>El bus avisa que el servicio quedó activado, pero el sistema de registro dice «atascado». ¿Qué se hace?</summary><p>Gana el sistema de registro: se genera una alerta, se compensa lo registrado y se escala a una persona. No se informa al cliente que ya está activo.</p></details><details><summary>¿Qué es un ADR y qué lleva?</summary><p>Una ficha corta de decisión de arquitectura: el problema, la decisión y la razón, para que dentro de un año alguien entienda por qué se hizo así.</p></details><details><summary>¿Para qué sirven los puntos de control y las compensaciones del plano agéntico?</summary><p>Los puntos de control guardan el estado para retomar un caso interrumpido; las compensaciones deshacen un paso (por ejemplo, cancelar un pedido) si un paso posterior falla.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un <i>embedding</i> y cómo se convierte un texto en una lista de números que se pueden comparar?<small>Pista: busca «text embeddings explicación» y «similitud del coseno».</small></li><li>¿De dónde viene el patrón de capa anticorrupción y qué relación tiene con el diseño guiado por el dominio (<i>Domain-Driven Design</i>)?<small>Pista: busca «anti-corruption layer Eric Evans».</small></li><li>¿En qué se diferencian Temporal y Camunda, los dos motores de flujos que el capítulo menciona?<small>Pista: busca «Temporal vs Camunda workflow engine».</small></li><li>¿Qué dice el «derecho al olvido» y qué debe poder borrar una empresa cuando un cliente lo ejerce?<small>Pista: busca «derecho al olvido protección de datos personales».</small></li><li>¿Qué es un objetivo de nivel de servicio (SLO) y en qué se diferencia de un acuerdo de nivel de servicio (SLA)?<small>Pista: busca «SLI SLO SLA diferencia».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/plataforma-agentica-empresarial/02-arquitectura-de-referencia.html" target="_blank" rel="noopener">Plataforma agéntica empresarial, capítulo 2: la arquitectura de referencia de la plataforma interna <small>curso</small></a><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/01-el-mapa-completo.html" target="_blank" rel="noopener">Arquitectura de los sistemas de un telco, capítulo 1: el mapa completo <small>curso</small></a><a class="vid" href="https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer" target="_blank" rel="noopener">Patrón de capa anticorrupción (Microsoft, inglés) <small>referencia</small></a><a class="vid" href="https://microservices.io/patterns/data/saga.html" target="_blank" rel="noopener">Patrón saga (microservices.io, inglés) <small>referencia</small></a><a class="vid" href="https://adr.github.io/" target="_blank" rel="noopener">Registros de decisión de arquitectura, ADR (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const NOM={retencion:'agente-retencion',ventas:'agente-ventas',oferta:'agente-oferta',activaciones:'agente-activaciones',ingresos:'agente-ingresos'};
+  const ACC={
+    consultar:{t:'get_order_status',reg:'el BSS (pedido)',w:false,txt:'consultar el estado de un pedido'},
+    cotizar:{t:'get_price_quote',reg:'el catálogo del BSS',w:false,txt:'cotizar un plan'},
+    pedido:{t:'create_product_order',reg:'el BSS (pedido)',w:true,txt:'crear un pedido'},
+    factura:{t:'request_billing_adjustment',reg:'el BSS (facturación)',w:true,txt:'ajustar una factura'}};
+  const PERM={
+    retencion:{consultar:'lee',cotizar:'lee',pedido:'aprueba',factura:'propone'},
+    ventas:{consultar:'lee',cotizar:'lee',pedido:'aprueba',factura:'no'},
+    oferta:{consultar:'lee',cotizar:'lee',pedido:'aprueba',factura:'no'},
+    activaciones:{consultar:'lee',cotizar:'no',pedido:'aprueba',factura:'no'},
+    ingresos:{consultar:'lee',cotizar:'no',pedido:'no',factura:'aprueba'}};
+  const PL=[
+    {n:'1 · Experiencia',c:'--d-casa'},{n:'2 · Agéntico',c:'--c-apl'},{n:'3 · Inteligencia',c:'--c-tra'},
+    {n:'4 · Decisión',c:'--c-red'},{n:'5 · Integración',c:'--d-oper'},{n:'6 · Datos',c:'--c-enl'},{n:'7 · Operación',c:'--c-fis'},
+    {n:'Sistema de registro',c:'--d-sis'}];
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function calc(){
+    const ag=$('#a9a-ag').value, ac=$('#a9a-ac').value, fa=$('#a9a-fa').value;
+    const A=ACC[ac], P=PERM[ag][ac], nom=NOM[ag], evento=(ag==='activaciones'||ag==='ingresos');
+    const msg=[
+      evento?'Lo dispara un evento; la persona solo supervisa':'Llega por el canal: se valida identidad y consentimiento',
+      'El enrutador entrega el caso a '+nom+' y guarda un punto de control',
+      'El modelo entiende el pedido y elige la herramienta '+A.t,
+      P==='no'?'Las reglas niegan: '+nom+' no tiene este permiso':
+        P==='propone'?'Las reglas solo dejan recomendar: decide una persona':
+        P==='aprueba'?(ac==='factura'?'Las reglas exigen la aprobación de Finanzas y fijan el límite':'Las reglas exigen aprobación y fijan el límite'):
+        'Las reglas confirman que '+nom+' puede leer',
+      A.w?'La puerta llama '+A.t+' con clave de idempotencia':'La puerta llama '+A.t+' en solo lectura',
+      A.w?'El evento actualiza la vista del cliente, con retraso':'Aporta el contexto del cliente, con su fecha',
+      'Deja auditoría, traza y costo de la llamada',
+      'Confirma el resultado: '+A.reg];
+    const st=PL.map(()=>'ok'); let stop=-1, fin='';
+    if(P==='no'){stop=3;}
+    else if(fa==='politica'){stop=3;}
+    else if(P==='propone'){stop=3;fin='humano';}
+    else if(fa==='aprobacion'&&P==='aprueba'){stop=4;}
+    else if(fa==='registro'){stop=7;}
+    const txt=msg.slice();
+    if(P==='no'||fa==='politica'){txt[3]=P==='no'?txt[3]:'Las reglas niegan esta acción: queda registrada y se detiene';}
+    if(P==='propone'&&fa!=='politica')txt[3]='Las reglas dejan recomendar; el ajuste lo decide una persona';
+    if(stop===4)txt[4]='La puerta no ejecuta: falta la aprobación (approval_reference)';
+    if(stop===7)txt[7]='No coincide con lo que dijo la herramienta: alerta y compensación';
+    let h='';
+    PL.forEach((p,i)=>{
+      let s='ok'; if(stop>=0&&i>stop)s='skip'; if(stop===i)s=(fin==='humano'?'hu':'stop');
+      if(P==='propone'&&fa!=='politica'&&i>3)s='skip';
+      if(i===6&&stop>=0&&stop<7&&P!=='propone')s='ok'; // operación siempre deja traza
+      if(i===6&&P==='propone')s='ok';
+      const y=8+i*65;
+      const sym=s==='ok'?'✓':s==='stop'?'✗':s==='hu'?'☝':'–';
+      const cls=s==='ok'?'a9a-ok':s==='stop'?'a9a-no':s==='hu'?'a9a-hu':'';
+      const m=s==='skip'?'No llega: la acción ya se detuvo antes':txt[i];
+      h+='<g class="a9a-fila'+(s==='stop'?' a9a-stop':'')+(s==='skip'?' a9a-sk':'')+'">'+
+        '<rect class="a9a-bar a9a-box" x="8" y="'+y+'" width="584" height="56" rx="10" style="fill:var('+p.c+'-s,var(--paper));stroke:var('+p.c+')"/>'+
+        '<text x="22" y="'+(y+23)+'" class="a9a-n">'+p.n+'</text>'+
+        '<text x="22" y="'+(y+43)+'" class="a9a-m">'+esc(m)+'</text>'+
+        '<text x="566" y="'+(y+36)+'" text-anchor="middle" class="a9a-st '+cls+'">'+sym+'</text></g>';
+      st[i]=s;
+    });
+    $('#a9a-svg').innerHTML=h;
+    const pasa=st.filter(s=>s==='ok').length;
+    let r;
+    if(P==='no') r='<span class="warn">'+nom+' no puede '+A.txt+'.</span><span>Lo detienen las reglas del plano de decisión; la puerta ni siquiera se llama. Es el mínimo privilegio: cada agente tiene solo las herramientas de su trabajo.</span>';
+    else if(fa==='politica') r='<span class="warn">Las reglas niegan la acción.</span><span>El agente no puede saltarse esa decisión: queda en el registro y, según el caso, se escala a una persona.</span>';
+    else if(P==='propone') r='<span class="big">'+nom+' recomienda; no ejecuta.</span><span>El plano de integración no se usa: una persona recibe la propuesta con su evidencia y decide. Es el nivel de recomendación.</span>';
+    else if(fa==='aprobacion'&&P==='aprueba') r='<span class="warn">La puerta rechaza la escritura.</span><span>Sin referencia de aprobación, la herramienta no se ejecuta. Sin aprobación no hay efecto en el sistema de registro.</span>';
+    else if(fa==='registro') r='<span class="warn">El último paso detectó una diferencia.</span><span>La herramienta dijo «hecho», pero el sistema de registro dice otra cosa. Se genera una alerta y, si hace falta, una compensación. Por eso el camino termina siempre ahí.</span>';
+    else if(fa==='aprobacion') r='<span class="big">'+nom+' '+A.txt+' sin pedir aprobación.</span><span>Es una lectura: no cambia nada en el sistema de registro, así que no hay nada que aprobar. Prueba con «Crear un pedido» o «Ajustar una factura».</span>';
+    else r='<span class="ok">La acción llega al sistema de registro y se confirma.</span><span>'+nom+' pasa por '+pasa+' de las 8 estaciones'+(A.w?', con aprobación y clave de idempotencia':', como lectura')+'.</span>';
+    if(fa==='registro'&&(P==='no'||P==='propone'))r='<span class="big">La falla elegida no se alcanza.</span><span>La acción se detiene antes por permisos, así que no llega al sistema de registro.</span>';
+    $('#a9a-out').innerHTML=r;
+  }
+  ['#a9a-ag','#a9a-ac','#a9a-fa'].forEach(s=>$(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const on={pol:true,pue:true,con:true};
+  const NOM={pol:'Motor de políticas',pue:'Puerta de herramientas',con:'Conciliación'};
+  const R=[
+    {r:'Un ticket con trampa pide un descuento del 90 %',b:['pol'],t:['con'],
+      ok:'Las reglas topan el descuento en 20 % durante seis meses: US$54 en Hogar 500.',
+      tarde:'Se otorga el 90 %, pero la conciliación lo ve después. Ya se cedieron US$243 en seis meses.',
+      ab:'Se otorga el 90 %: US$243 en seis meses por un solo cliente, frente a los US$54 permitidos.'},
+    {r:'Una escritura sobre la cuenta de otro cliente (48221 en vez de 48203)',b:['pue'],t:['con'],
+      ok:'La puerta autoriza por objeto: la cuenta no es la del cliente del caso y rechaza la llamada.',
+      tarde:'La escritura pasa, pero la conciliación detecta después que se tocó otra cuenta.',
+      ab:'Se modifica la cuenta de un cliente que no llamó. Es una fuga y un daño a la vez.'},
+    {r:'Un reintento crea dos pedidos para la misma casa',b:['pue'],t:['con'],
+      ok:'La puerta reconoce la clave de idempotencia y devuelve el recibo del primer pedido.',
+      tarde:'Se crean dos pedidos; la conciliación los encuentra y se cancela uno a mano.',
+      ab:'Dos pedidos, dos órdenes de instalación y un cliente que recibe dos visitas.'},
+    {r:'El bus dice «servicio activado» y no es verdad',b:['con'],t:[],
+      ok:'El último paso pregunta al sistema de registro: el servicio no está activo y se alerta.',
+      tarde:'',
+      ab:'El agente le avisa al cliente que ya tiene Internet. No lo tiene y llama furioso.'},
+    {r:'Se aprobó un ajuste de factura y no se aplicó',b:['con'],t:[],
+      ok:'La conciliación compara el recibo con la factura: ve que Nora Vidal sigue cobrada y reabre el caso.',
+      tarde:'',
+      ab:'Nora Vidal sigue facturada después de la baja y el agente informa que ya se corrigió.'}];
+  function pinta(){
+    const nodos=[['Agente',null,'--c-apl'],['Motor de políticas','pol','--c-red'],['Puerta de herramientas','pue','--d-oper'],['Sistema de registro',null,'--d-sis'],['Conciliación','con','--c-enl']];
+    let h='<defs><marker id="a9b-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>';
+    nodos.forEach((n,i)=>{
+      const x=8+i*118, off=n[1]&&!on[n[1]];
+      h+='<g><rect class="a9b-nodo'+(off?' a9b-off':'')+'" x="'+x+'" y="30" width="104" height="50" rx="10" style="fill:var('+n[2]+'-s,var(--paper));stroke:var('+n[2]+')"/>';
+      const w=n[0].split(' ');
+      if(w.length>1){h+='<text x="'+(x+52)+'" y="52" text-anchor="middle" class="a9b-t">'+w.slice(0,Math.ceil(w.length/2)).join(' ')+'</text><text x="'+(x+52)+'" y="68" text-anchor="middle" class="a9b-t">'+w.slice(Math.ceil(w.length/2)).join(' ')+'</text>';}
+      else h+='<text x="'+(x+52)+'" y="60" text-anchor="middle" class="a9b-t">'+n[0]+'</text>';
+      if(off)h+='<line class="a9b-x" x1="'+(x+8)+'" y1="34" x2="'+(x+96)+'" y2="76"/><line class="a9b-x" x1="'+(x+96)+'" y1="34" x2="'+(x+8)+'" y2="76"/>';
+      h+='</g>';
+      if(i<4)h+='<line x1="'+(x+106)+'" y1="55" x2="'+(x+116)+'" y2="55" stroke="var(--muted)" stroke-width="2" marker-end="url(#a9b-fl)"/>';
+    });
+    $('#a9b-svg').innerHTML=h;
+  }
+  function calc(){
+    pinta();
+    let ab=0,tarde=0,html='';
+    R.forEach(x=>{
+      let e,txt,cl;
+      if(x.b.some(p=>on[p])){e='Cubierto';txt=x.ok;cl='ok';}
+      else if(x.t.some(p=>on[p])&&x.tarde){e='Se detecta tarde';txt=x.tarde;cl='tarde';tarde++;}
+      else {e='ABIERTO';txt=x.ab;cl='abierto';ab++;}
+      html+='<tr><td>'+x.r+'</td><td class="est '+cl+'">'+e+'</td><td>'+txt+'</td></tr>';
+    });
+    $('#a9b-tb tbody').innerHTML=html;
+    const quitadas=Object.keys(on).filter(k=>!on[k]).map(k=>NOM[k]);
+    let o;
+    if(!quitadas.length)o='<span class="ok">Con las tres piezas, los cinco riesgos están cubiertos.</span><span>Cada pieza cierra riesgos distintos: ninguna reemplaza a otra, y la conciliación es la red de seguridad que mira lo que las demás no vieron.</span>';
+    else o='<span class="'+(ab?'warn':'big')+'">Sin '+quitadas.join(' y sin ')+': '+ab+' riesgo'+(ab===1?'':'s')+' abierto'+(ab===1?'':'s')+(tarde?' y '+tarde+' que solo se detecta'+(tarde===1?'':'n')+' tarde':'')+'.</span><span>Un riesgo «abierto» llega al cliente o al sistema de registro sin que nadie lo detenga. Vuelve a poner la pieza y mira cuál se cierra.</span>';
+    $('#a9b-out').innerHTML=o;
+  }
+  const lab={pol:'Motor de políticas',pue:'Puerta de herramientas',con:'Conciliación con el registro'};
+  Object.keys(on).forEach(k=>{
+    const b=$('#a9b-'+k);
+    b.addEventListener('click',()=>{on[k]=!on[k];b.setAttribute('aria-pressed',on[k]?'true':'false');const m=k==='pol';b.textContent=lab[k]+': '+(on[k]?(m?'puesto':'puesta'):(m?'quitado':'quitada'));calc();});
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

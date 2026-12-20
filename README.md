@@ -4,7 +4,7 @@ Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un po
 
 **Ver en línea:** https://aaramirez.github.io/agentes-de-ia-para-operadores/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 17 capítulos con laboratorios interactivos, diagramas y prácticas.
 
 | # | Capítulo |
 |---|---|

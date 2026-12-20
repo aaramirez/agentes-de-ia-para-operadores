@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cerrador de ventas de fibra · Agentes de IA para crecer un operador · Agentes de IA para crecer un operador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Cómo un operador de fibra usa agentes de IA para crecer con rentabilidad: un portafolio de cinco agentes (retención, venta, siguiente mejor oferta, recuperación de activaciones y aseguramiento de ingresos) sobre una plataforma compartida, con el motor de decisión comercial, los contratos con CRM, BSS y OSS, los modelos de churn y de uplift, los experimentos con grupo de control, la autonomía gobernada, la economía del programa y la hoja de ruta de doce meses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cerrador-de-ventas">
+<header class="topbar"><a class="brand" href="index.html">Agentes de IA para <b>crecer</b> un operador</a><span class="eyebrow">Curso visual e interactivo · Telco</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 17</span><h1>El cerrador de ventas: de la consulta de cobertura al cliente que factura</h1><p class="lede">Una venta de fibra no termina cuando la persona dice «sí»: termina cuando la casa está instalada, activa y con su primera factura. Este capítulo sigue al agente que acompaña ese camino sin inventar nunca una cobertura, un precio ni una fecha.</p><p class="descargas"><a href="05-cerrador-de-ventas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Una noche de octubre, a las 19:42, Clara Vargas deja su dirección en la página de cobertura de Fibra Ejemplo: calle Nogal, manzana 3, casa 45, en Los Robles, el barrio vecino de Las Acacias. Pregunta lo único que importa: ¿ya llega la fibra a su casa? La noche puede terminar de dos maneras.</p><p>En la primera, un asistente entusiasta le responde «¡Claro! Le instalamos la semana próxima por US$ 33,75 al mes». Clara se alegra y acepta. Se crea un pedido para una casa a la que no llega ninguna fibra. La visita se agenda, la cuadrilla llega, no encuentra dónde conectar y se va. Clara espera semanas, llama enojada y Fibra Ejemplo pierde una instalación, un viaje de campo y la confianza de una vecina.</p><p>En la segunda, el agente consulta el inventario de red, ve que Los Robles todavía no tiene red y le dice la verdad: «Aún no llega la fibra a su calle y no tengo una fecha para prometerle. Si quiere, la anoto y le aviso apenas se pueda contratar». Clara marca la casilla de permiso y queda en la lista de espera con el código <code>LE-0089</code>. No se vendió nada, y fue lo correcto.</p><p>Esa misma noche, otra persona escribe desde la casa 220 de Las Acacias. Hay fibra, hay un puerto libre en la caja de su manzana y hay turnos de visita. El agente le cotiza el plan con el precio del catálogo, crea el pedido, reserva el turno que le devolvió la agenda y sigue la instalación hasta que sale su primera factura. Ese sí es el trabajo bien hecho.</p><p>Este capítulo cuenta cómo hace las dos cosas el <b>cerrador de ventas de fibra</b> (<i>Fiber Sales Closer</i> en el plan original, <code>agente-ventas</code> en los sistemas), qué le consulta a cada sistema y por qué una buena parte de su valor está en saber decir «todavía no».</p></div></section>
+<section><h2>La misión: altas que facturan, no prospectos ni cotizaciones</h2><div class="prose"><p>Una <b>alta</b> (<i>activation</i>, un cliente nuevo en servicio) cuenta cuando se cumplen tres cosas a la vez: la ONT (<i>Optical Network Terminal</i>, terminal de red óptica, el equipo que recibe la fibra en la casa) está <b>instalada</b>, el servicio está <b>activo</b> en la red y el cliente está en el sistema de cobro, o sea <b>facturable</b>. Mientras falte una, hay un prospecto, una cotización o un pedido, pero no un ingreso.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en quien vende cocinas integrales. Un vendedor que cuenta «visitas al salón» y «presupuestos entregados» puede sentirse muy ocupado y no haber vendido ninguna cocina. Uno que cuenta «cocinas instaladas y funcionando» se fija en cosas distintas: que las medidas sean correctas, que el material esté en bodega y que haya fecha de montaje. La firma del contrato es el comienzo del trabajo, no el final.</p></div><div class="prose"><p>La diferencia importa porque lo que se mide es lo que se mejora (el capítulo 1 lo explicó: se administran resultados, no actividades). Si al agente se le premiara por cotizaciones enviadas, mandaría miles. Como se le mide por altas que llegan a su primera factura, le conviene que cada paso del camino salga bien, incluso los que pasan después de que él habló.</p><p>El agente tiene un dueño en el negocio: Ciro Bermúdez, el gerente comercial. Va en el primer tramo del programa, el piloto de 90 días, junto con el guardián de la retención (capítulo 4). La hipótesis del piloto es modesta y se mide con un grupo de control (capítulo 13): que la conversión de consultas elegibles a altas activas suba, como supuesto ilustrativo, un 5 % relativo respecto de la línea base. Es una hipótesis, no una promesa: el experimento decide.</p><p>El camino completo tiene nueve pasos. Cada uno le pregunta algo a un sistema y se detiene si la respuesta no alcanza.</p></div><figure class="fig fig-flujo" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 520" role="img" aria-label="Flujo de nueve pasos del cerrador de ventas: identificar al prospecto y pedir permiso, normalizar la dirección, consultar cobertura y puerto, recomendar el plan, cotizar, crear el pedido, reservar la visita, seguir hasta la primera factura y recuperar abandonos. Cada paso muestra el sistema que responde y qué pasa si no se cumple.">
+  <defs><marker id="a51-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="a51-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-apl"/></marker><marker id="a51-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-sis"/></marker><marker id="a51-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-enl"/></marker></defs>
+  <text x="44" y="24" class="t t-xs t-b t-m">PASO DEL AGENTE</text>
+  <text x="364" y="24" class="t t-xs t-b t-m">SISTEMA QUE RESPONDE</text>
+  <text x="528" y="24" class="t t-xs t-b t-m">SI NO SE CUMPLE</text>
+  <rect x="20" y="44" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="61" class="t t-b k-apl" text-anchor="middle">1</text>
+  <rect x="54" y="40" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="57" class="t t-b">Identificar al prospecto</text>
+  <text x="66" y="72" class="t t-s t-m">datos mínimos y permiso de privacidad</text>
+  <rect x="364" y="40" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="64.5" class="t" text-anchor="middle">CRM</text>
+  <rect x="528" y="40" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="64.5" class="t t-s" text-anchor="middle">sin permiso: no se guarda nada</text>
+  <line x1="204" y1="80" x2="204" y2="90" class="ln s-apl" marker-end="url(#a51-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="94" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="111" class="t t-b k-apl" text-anchor="middle">2</text>
+  <rect x="54" y="90" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="107" class="t t-b">Normalizar la dirección</text>
+  <text x="66" y="122" class="t t-s t-m">del texto al código de dirección</text>
+  <rect x="364" y="90" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="114.5" class="t" text-anchor="middle">GIS y CRM</text>
+  <rect x="528" y="90" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="114.5" class="t t-s" text-anchor="middle">dirección dudosa: se confirma</text>
+  <line x1="204" y1="130" x2="204" y2="140" class="ln s-apl" marker-end="url(#a51-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="144" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="161" class="t t-b k-apl" text-anchor="middle">3</text>
+  <rect x="54" y="140" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="157" class="t t-b">Consultar cobertura y puerto</text>
+  <text x="66" y="172" class="t t-s t-m">casas pasadas, factibilidad, puerto libre</text>
+  <rect x="364" y="140" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="164.5" class="t" text-anchor="middle">GIS y OSS</text>
+  <rect x="528" y="140" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="164.5" class="t t-s" text-anchor="middle">sin red: lista de espera</text>
+  <line x1="204" y1="180" x2="204" y2="190" class="ln s-apl" marker-end="url(#a51-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="194" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="211" class="t t-b k-apl" text-anchor="middle">4</text>
+  <rect x="54" y="190" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="207" class="t t-b">Preguntar y recomendar el plan</text>
+  <text x="66" y="222" class="t t-s t-m">el que cubre el uso, sin exagerar</text>
+  <rect x="364" y="190" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="214.5" class="t" text-anchor="middle">Catálogo (BSS)</text>
+  <rect x="528" y="190" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="214.5" class="t t-s" text-anchor="middle">plan no elegible: se explica</text>
+  <line x1="204" y1="230" x2="204" y2="240" class="ln s-apl" marker-end="url(#a51-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="244" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="261" class="t t-b k-apl" text-anchor="middle">5</text>
+  <rect x="54" y="240" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="257" class="t t-b">Cotizar</text>
+  <text x="66" y="272" class="t t-s t-m">impuesto, instalación, promoción y vigencia</text>
+  <rect x="364" y="240" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="264.5" class="t" text-anchor="middle">Cotizador (BSS)</text>
+  <rect x="528" y="240" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="258.0" class="t t-s" text-anchor="middle">sin precio de catálogo:</text>
+  <text x="634.0" y="271.0" class="t t-s" text-anchor="middle">no se dice ninguno</text>
+  <line x1="204" y1="280" x2="204" y2="290" class="ln s-apl" marker-end="url(#a51-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="294" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="311" class="t t-b k-apl" text-anchor="middle">6</text>
+  <rect x="54" y="290" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="307" class="t t-b">Crear el pedido</text>
+  <text x="66" y="322" class="t t-s t-m">contrato aceptado, identidad, sin duplicados</text>
+  <rect x="364" y="290" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="314.5" class="t" text-anchor="middle">BSS</text>
+  <rect x="528" y="290" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="308.0" class="t t-s" text-anchor="middle">antifraude pendiente:</text>
+  <text x="634.0" y="321.0" class="t t-s" text-anchor="middle">lo revisa una persona</text>
+  <line x1="204" y1="330" x2="204" y2="340" class="ln s-apl" marker-end="url(#a51-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="344" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="361" class="t t-b k-apl" text-anchor="middle">7</text>
+  <rect x="54" y="340" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="357" class="t t-b">Reservar la visita</text>
+  <text x="66" y="372" class="t t-s t-m">solo un turno que devuelve la agenda</text>
+  <rect x="364" y="340" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="364.5" class="t" text-anchor="middle">Agenda de campo</text>
+  <rect x="528" y="340" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="358.0" class="t t-s" text-anchor="middle">sin turno: no se</text>
+  <text x="634.0" y="371.0" class="t t-s" text-anchor="middle">promete ninguna fecha</text>
+  <line x1="204" y1="380" x2="204" y2="390" class="ln s-apl" marker-end="url(#a51-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="394" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="411" class="t t-b k-apl" text-anchor="middle">8</text>
+  <rect x="54" y="390" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="407" class="t t-b">Seguir hasta la primera factura</text>
+  <text x="66" y="422" class="t t-s t-m">pedido, instalación, activación, cobro</text>
+  <rect x="364" y="390" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="414.5" class="t" text-anchor="middle">BSS y OSS</text>
+  <rect x="528" y="390" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="408.0" class="t t-s" text-anchor="middle">atascado: lo toma el agente</text>
+  <text x="634.0" y="421.0" class="t t-s" text-anchor="middle">de activaciones (cap. 7)</text>
+  <line x1="204" y1="430" x2="204" y2="440" class="ln s-apl" marker-end="url(#a51-a)" style="stroke-width:1.6"/>
+  <rect x="20" y="444" width="24" height="24" rx="12" class="c-apl"/>
+  <text x="32" y="461" class="t t-b k-apl" text-anchor="middle">9</text>
+  <rect x="54" y="440" width="300" height="40" rx="8" class="c-apl"/>
+  <text x="66" y="457" class="t t-b">Recuperar abandonos</text>
+  <text x="66" y="472" class="t t-s t-m">un recordatorio, por el canal permitido</text>
+  <rect x="364" y="440" width="150" height="40" rx="8" class="d-sis"/>
+  <text x="439.0" y="464.5" class="t" text-anchor="middle">CRM y canal</text>
+  <rect x="528" y="440" width="212" height="40" rx="8" class="caja"/>
+  <text x="634.0" y="458.0" class="t t-s" text-anchor="middle">sin permiso vigente:</text>
+  <text x="634.0" y="471.0" class="t t-s" text-anchor="middle">no se escribe</text>
+  <text x="380" y="500" class="t t-s t-m" text-anchor="middle">El agente pregunta y repite lo que responde cada sistema; en ningún paso inventa una cobertura, un precio ni una fecha.</text>
+</svg></div><figcaption><b>Los nueve pasos del cerrador.</b> Cada fila es un paso del agente, de arriba hacia abajo. A la izquierda va el paso, con lo que hace; en el centro, el sistema que responde (todos los sistemas del negocio, en color siena); a la derecha, qué pasa si el paso no se cumple: sin permiso no se guarda nada, sin red se anota en la lista de espera, sin precio de catálogo no se dice ninguno, sin turno no se promete fecha. La regla de fondo está al pie: el agente pregunta y repite; no inventa. Siglas de la columna central: <b>CRM</b> (<i>Customer Relationship Management</i>, gestión de la relación con el cliente), el sistema que guarda a cada cliente y su historia; <b>GIS</b> (<i>Geographic Information System</i>, sistema de información geográfica), el mapa de la planta; <b>OSS</b> (<i>Operations Support Systems</i>, sistemas de soporte de operaciones), los que gestionan la red y sus órdenes; y <b>BSS</b> (<i>Business Support Systems</i>, sistemas de soporte del negocio), los de catálogo, pedidos, facturación y cobranza.</figcaption></figure></section>
+<section><h2>Canales y disparadores: por dónde llega la venta</h2><div class="prose"><p>Las consultas llegan por varios canales y cada uno tiene su manera de equivocarse.</p><div class="tbl"><table><thead><tr><th>Canal</th><th>Cómo llega</th><th>Cuidado propio</th></tr></thead><tbody><tr><td>Web y app</td><td>Formulario de cobertura, planes, carrito</td><td>La promoción web de diciembre (25 % por tres meses) solo vale aquí</td></tr><tr><td>WhatsApp</td><td>Mensaje de la persona o aviso del operador</td><td>Fuera de la ventana de 24 horas solo se escribe con una plantilla (<i>template</i>, mensaje preaprobado) y con permiso</td></tr><tr><td>Llamada</td><td>La atiende una persona en Contacto Uno</td><td>El agente es copiloto: sugiere y la agente, como Lucía, decide qué decir</td></tr><tr><td>Tienda y vendedores</td><td>Andrés en el mostrador, vendedores puerta a puerta</td><td>Un mismo puerto puede venderse a la vez por dos canales</td></tr></tbody></table></div><p>Los <b>disparadores</b> (<i>triggers</i>) son los hechos que ponen al agente a trabajar:</p><ul><li>Un formulario de cobertura enviado o una llamada entrante.</li><li>Una visita a la página de planes que no termina en pedido.</li><li>Un <b>carrito abandonado</b> (<i>abandoned cart</i>): alguien arma su plan y se va sin contratar.</li><li>Una zona nueva que se enciende: Los Robles el día que tenga red.</li></ul><p>Todo lo que el agente escribe a una persona pasa antes por las reglas de contacto y consentimiento del motor de decisión (capítulo 3). Aquí solo conviene recordar que un permiso no es eterno ni general: sirve para un propósito y por un tiempo.</p></div></section>
+<section><h2>Dirección y cobertura: casas pasadas, factibilidad y puerto libre</h2><div class="prose"><p>El error más caro en una venta de fibra es creer que «hay cobertura» cuando solo la fibra pasa cerca. Para no equivocarse, el agente hace cuatro preguntas distintas, en orden. Cada una la contesta un sistema.</p><p>Antes, la dirección. Una dirección escrita a mano no es un dato: «Los Cedros mz 14 c 220» y «los cedros, manzana 14 casa 220» son la misma casa para una persona y dos textos distintos para un sistema. La función <code>normalize_address</code> la convierte en un código único como <code>DIR-ACA-14-220</code>, y recién con él se puede preguntar por la red.</p><ol class="steps"><li><span><b>Casas pasadas</b> (<i>homes passed</i>): ¿la fibra pasa frente a esa casa? Es un dato del GIS, el mapa de la planta. Que la fibra pase no significa que se pueda vender: es solo el punto de partida.</span></li><li><span><b>Disponibilidad comercial</b>: ¿Fibra Ejemplo vende hoy en esa zona? Una zona puede tener fibra y no estar abierta a la venta.</span></li><li><span><b>Factibilidad</b> (<i>feasibility</i>): ¿esa casa en particular se puede conectar? Hay que llevar un cable desde la caja hasta la roseta de la casa, la <b>acometida</b> (<i>drop</i>, el último tramo de fibra), y eso depende de la distancia y de los permisos.</span></li><li><span><b>Puerto libre</b>: ¿la caja de esa manzana tiene un puerto sin cliente? La <b>NAP</b> (<i>Network Access Point</i>, la cajita de la calle donde la fibra se reparte a unas pocas casas) tiene en Las Acacias 16 puertos por manzana, y cada puerto es una casa.</span></li></ol></div><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Cuadro de cuatro preguntas sobre cuatro direcciones: casas pasadas, disponibilidad comercial, factibilidad y puerto libre. La casa 220 de Las Acacias pasa las cuatro y se cotiza; la casa 172 de Las Acacias pasa tres pero su caja no tiene puertos libres y pasa al despacho; la casa 45 de Los Robles no tiene red y va a la lista de espera; El Mirador está en construcción y va a la lista de espera sin fecha.">
+  <defs><marker id="a52-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="a52-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-apl"/></marker><marker id="a52-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-sis"/></marker><marker id="a52-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-enl"/></marker></defs>
+  <rect x="240" y="14" width="118" height="76" rx="8" class="caja"/>
+  <text x="299" y="36" class="t t-b" text-anchor="middle">Las Acacias</text>
+  <text x="299" y="54" class="t t-s" text-anchor="middle">mz. 14, casa 220</text>
+  <text x="299" y="72" class="t t-s t-mono t-m" text-anchor="middle">DIR-ACA-14-220</text>
+  <rect x="366" y="14" width="118" height="76" rx="8" class="caja"/>
+  <text x="425" y="36" class="t t-b" text-anchor="middle">Las Acacias</text>
+  <text x="425" y="54" class="t t-s" text-anchor="middle">mz. 11, casa 172</text>
+  <text x="425" y="72" class="t t-s t-mono t-m" text-anchor="middle">DIR-ACA-11-172</text>
+  <rect x="492" y="14" width="118" height="76" rx="8" class="caja"/>
+  <text x="551" y="36" class="t t-b" text-anchor="middle">Los Robles</text>
+  <text x="551" y="54" class="t t-s" text-anchor="middle">mz. 3, casa 45</text>
+  <text x="551" y="72" class="t t-s t-mono t-m" text-anchor="middle">DIR-ROB-03-045</text>
+  <rect x="618" y="14" width="118" height="76" rx="8" class="caja"/>
+  <text x="677" y="36" class="t t-b" text-anchor="middle">El Mirador</text>
+  <text x="677" y="54" class="t t-s" text-anchor="middle">en construcción</text>
+  <text x="677" y="72" class="t t-s t-mono t-m" text-anchor="middle">sin código aún</text>
+  <text x="20" y="128" class="t t-b">1. Casas pasadas</text>
+  <text x="20" y="146" class="t t-s t-m">¿la fibra pasa frente a la casa?</text>
+  <rect x="240" y="100" width="118" height="64" rx="8" class="c-enl"/>
+  <text x="299" y="130" class="t t-b" text-anchor="middle">sí</text>
+  <text x="299" y="150" class="t t-s" text-anchor="middle">NAP-ACA-14</text>
+  <rect x="366" y="100" width="118" height="64" rx="8" class="c-enl"/>
+  <text x="425" y="130" class="t t-b" text-anchor="middle">sí</text>
+  <text x="425" y="150" class="t t-s" text-anchor="middle">NAP-ACA-11</text>
+  <rect x="492" y="100" width="118" height="64" rx="8" class="c-apl"/>
+  <text x="551" y="130" class="t t-b" text-anchor="middle">no</text>
+  <text x="551" y="150" class="t t-s" text-anchor="middle">sin red</text>
+  <rect x="618" y="100" width="118" height="64" rx="8" class="c-apl"/>
+  <text x="677" y="130" class="t t-b" text-anchor="middle">no</text>
+  <text x="677" y="150" class="t t-s" text-anchor="middle">en obra</text>
+  <text x="20" y="200" class="t t-b">2. Disponibilidad comercial</text>
+  <text x="20" y="218" class="t t-s t-m">¿vendemos hoy en esa zona?</text>
+  <rect x="240" y="172" width="118" height="64" rx="8" class="c-enl"/>
+  <text x="299" y="202" class="t t-b" text-anchor="middle">sí</text>
+  <text x="299" y="222" class="t t-s" text-anchor="middle">zona abierta</text>
+  <rect x="366" y="172" width="118" height="64" rx="8" class="c-enl"/>
+  <text x="425" y="202" class="t t-b" text-anchor="middle">sí</text>
+  <text x="425" y="222" class="t t-s" text-anchor="middle">zona abierta</text>
+  <rect x="492" y="172" width="118" height="64" rx="8" class="c-apl"/>
+  <text x="551" y="202" class="t t-b" text-anchor="middle">no</text>
+  <text x="551" y="222" class="t t-s" text-anchor="middle">no vendible</text>
+  <rect x="618" y="172" width="118" height="64" rx="8" class="c-apl"/>
+  <text x="677" y="202" class="t t-b" text-anchor="middle">no</text>
+  <text x="677" y="222" class="t t-s" text-anchor="middle">no vendible</text>
+  <text x="20" y="272" class="t t-b">3. Factibilidad</text>
+  <text x="20" y="290" class="t t-s t-m">¿esa casa se puede conectar?</text>
+  <rect x="240" y="244" width="118" height="64" rx="8" class="c-enl"/>
+  <text x="299" y="274" class="t t-b" text-anchor="middle">sí</text>
+  <text x="299" y="294" class="t t-s" text-anchor="middle">acometida ok</text>
+  <rect x="366" y="244" width="118" height="64" rx="8" class="c-enl"/>
+  <text x="425" y="274" class="t t-b" text-anchor="middle">sí</text>
+  <text x="425" y="294" class="t t-s" text-anchor="middle">acometida ok</text>
+  <rect x="492" y="244" width="118" height="64" rx="8" class="caja"/>
+  <text x="551" y="274" class="t t-b" text-anchor="middle">—</text>
+  <text x="551" y="294" class="t t-s" text-anchor="middle">no se evalúa</text>
+  <rect x="618" y="244" width="118" height="64" rx="8" class="caja"/>
+  <text x="677" y="274" class="t t-b" text-anchor="middle">—</text>
+  <text x="677" y="294" class="t t-s" text-anchor="middle">no se evalúa</text>
+  <text x="20" y="344" class="t t-b">4. Puerto libre</text>
+  <text x="20" y="362" class="t t-s t-m">¿queda un puerto en la caja?</text>
+  <rect x="240" y="316" width="118" height="64" rx="8" class="c-enl"/>
+  <text x="299" y="346" class="t t-b" text-anchor="middle">sí</text>
+  <text x="299" y="366" class="t t-s" text-anchor="middle">9 libres</text>
+  <rect x="366" y="316" width="118" height="64" rx="8" class="c-apl"/>
+  <text x="425" y="346" class="t t-b" text-anchor="middle">no</text>
+  <text x="425" y="366" class="t t-s" text-anchor="middle">0 libres</text>
+  <rect x="492" y="316" width="118" height="64" rx="8" class="caja"/>
+  <text x="551" y="346" class="t t-b" text-anchor="middle">—</text>
+  <text x="551" y="366" class="t t-s" text-anchor="middle">no se evalúa</text>
+  <rect x="618" y="316" width="118" height="64" rx="8" class="caja"/>
+  <text x="677" y="346" class="t t-b" text-anchor="middle">—</text>
+  <text x="677" y="366" class="t t-s" text-anchor="middle">no se evalúa</text>
+  <text x="20" y="422" class="t t-b">Resultado para el agente</text>
+  <rect x="240" y="396" width="118" height="52" rx="8" class="c-enl"/>
+  <text x="299.0" y="418.5" class="t t-b" text-anchor="middle">Cotizar, pedir</text>
+  <text x="299.0" y="434.5" class="t t-b" text-anchor="middle">y agendar</text>
+  <rect x="366" y="396" width="118" height="52" rx="8" class="c-fis"/>
+  <text x="425.0" y="418.5" class="t t-b" text-anchor="middle">No agendar:</text>
+  <text x="425.0" y="434.5" class="t t-b" text-anchor="middle">pasa a despacho</text>
+  <rect x="492" y="396" width="118" height="52" rx="8" class="c-apl"/>
+  <text x="551.0" y="418.5" class="t t-b" text-anchor="middle">Lista de espera</text>
+  <text x="551.0" y="434.5" class="t t-b" text-anchor="middle">con permiso</text>
+  <rect x="618" y="396" width="118" height="52" rx="8" class="c-apl"/>
+  <text x="677.0" y="418.5" class="t t-b" text-anchor="middle">Lista de espera,</text>
+  <text x="677.0" y="434.5" class="t t-b" text-anchor="middle">sin fecha</text>
+  <text x="380" y="478" class="t t-s t-m" text-anchor="middle">Se evalúa de arriba hacia abajo: si una pregunta falla, las de abajo no se hacen y el agente no cotiza.</text>
+</svg></div><figcaption><b>Cuatro preguntas, cuatro direcciones.</b> Las filas son las preguntas, en el orden en que se hacen; las columnas, cuatro direcciones de Fibra Ejemplo. Verde significa «sí»; rosa, «no»; gris, que la pregunta ya no se hizo porque una anterior falló. La casa 220 pasa las cuatro y se cotiza. La casa 172 pasa tres, pero su caja no tiene puertos libres: no se agenda y pasa al despacho. La casa 45 de Los Robles no tiene red y va a la lista de espera con permiso. El Mirador está en construcción: lista de espera sin fecha.</figcaption></figure><div class="prose"><p>El agente no decide nada de esto: pregunta, y lo que responde el inventario es lo que dice. Las herramientas que usa llevan nombres como <code>normalize_address</code>, <code>check_coverage</code> y <code>check_capacity</code>; el capítulo 10 explica cómo se diseñan.</p><p>Hay un detalle que se aprende a golpes: <b>consultar no reserva</b>. Cuando la web miraba la casa 172, la caja de la manzana 11 tenía un solo puerto libre; Andrés, en el mostrador, vendió la casa 170 por ese mismo puerto. Los dos hicieron bien su consulta. Quien llega primero al pedido se queda con el puerto, y el otro recibe un «ya no hay» al intentar crear el suyo. Por eso el agente vuelve a confirmar al crear el pedido (más adelante) y no le promete a la persona un puerto que todavía no es suyo.</p><p>Prueba con las direcciones del barrio y mira qué responde cada sistema, y qué diría el agente si hablara de memoria.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Se puede vender?</h3></div><p class="hint">Elige una dirección de Las Acacias, de Los Robles, de El Mirador o la Torre Acacias. Mira, sistema por sistema, qué responde cada uno y dónde se detiene el camino. Cambia el modo del agente a «Improvisa de memoria» y mira qué promesa haría y qué riesgo corre Fibra Ejemplo. En Los Robles, prueba también retirar el permiso de la persona.</p><style>
+[id="05-lab-1"] .a5b-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}
+[id="05-lab-1"] .a5b-p{border:2px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;display:grid;gap:3px;align-content:start;font:500 .82rem var(--f-display)}
+[id="05-lab-1"] .a5b-p b{font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="05-lab-1"] .a5b-p span{color:var(--ink);line-height:1.35}
+[id="05-lab-1"] .a5b-p.ok{border-color:var(--good);background:var(--good-soft)}
+[id="05-lab-1"] .a5b-p.no{border-color:var(--warm);background:var(--warm-soft)}
+[id="05-lab-1"] .a5b-p.esc{border-color:var(--c-fis);background:var(--c-fis-s)}
+[id="05-lab-1"] .a5b-p.sk{border-style:dashed;opacity:.6}
+[id="05-lab-1"] .a5b-p.imp{border-color:var(--warm);border-style:dotted;background:var(--paper)}
+</style>
+<div class="opciones">
+  <label>Dirección que escribe la persona
+    <select id="a5b-d" aria-label="Dirección consultada">
+      <option value="a">Las Acacias, mz. 14, casa 220</option>
+      <option value="b">Las Acacias, mz. 11, casa 172</option>
+      <option value="c">Los Robles, calle Nogal, mz. 3, casa 45</option>
+      <option value="d">El Mirador (barrio en construcción)</option>
+      <option value="e">Torre Acacias (edificio de 40 departamentos)</option>
+    </select></label>
+  <label>Canal
+    <select id="a5b-c" aria-label="Canal de la consulta">
+      <option value="web">Web</option>
+      <option value="tienda">Tienda</option>
+    </select></label>
+  <label>Qué hace el agente
+    <select id="a5b-m" aria-label="Modo del agente">
+      <option value="sis">Consulta los sistemas y repite lo que responden</option>
+      <option value="imp">Improvisa de memoria</option>
+    </select></label>
+  <label>Permiso para guardar sus datos
+    <select id="a5b-k" aria-label="Permiso de la persona">
+      <option value="si">La persona lo dio</option>
+      <option value="no">No lo dio</option>
+    </select></label>
+</div>
+<div class="a5b-fila" id="a5b-fila" aria-live="polite"></div>
+<div class="readout texto" id="a5b-out" aria-live="polite"></div>
+<p class="hint">Los puertos libres y las respuestas de cada sistema son datos de ejemplo de Fibra Ejemplo. En la vida real cambian cada día: por eso el agente los consulta cada vez y no los recuerda.</p></div></section>
+<section><h2>Recomendar el plan sin exagerar y cotizar con todo incluido</h2><div class="prose"><p>Con cobertura confirmada, el agente pregunta antes de ofrecer: cuántas personas viven en la casa, qué hacen con Internet y cuántas pantallas usan a la vez. La tentación de un vendedor es ofrecer siempre el plan más grande. El agente tiene una regla distinta: <b>el plan más chico que cubra el uso con holgura</b>, y decirlo con números sencillos.</p><p>Con valores orientativos de uso simultáneo (una videollamada ronda los 3 Mbps; una película en HD, unos 5 Mbps; una en 4K, unos 15 Mbps según la guía pública de Netflix), una casa con dos pantallas en 4K (30), dos videollamadas de teletrabajo (6) y dos celulares con video en HD (10) usa unos 46 Mbps a la vez. Con un margen del 50 % para picos y descargas son unos 70 Mbps: <b>Hogar 200 alcanza y sobra</b>. El agente lo dice así, y agrega algo honesto: lo que más afecta la experiencia dentro de la casa suele ser el Wi-Fi, no la velocidad contratada (el <a href="https://aaramirez.github.io/ont/11-diagnostico-desde-la-casa.html" target="_blank" rel="noopener">capítulo 11 de «ONT»</a> lo explica y el capítulo 6 de este curso lo usa para ofrecer <b>Wi-Fi en malla</b> (<i>mesh Wi-Fi</i>, varios puntos que cubren toda la casa como una sola red) cuando corresponde). Venderle a alguien un plan de más produce, a los pocos meses, una baja o un reclamo, que son justo lo que los otros agentes combaten.</p><p>Luego viene la <b>cotización</b> (<i>quote</i>), que no es una cuenta de memoria sino una respuesta del cotizador con cinco partes:</p><ul><li><b>Precio de catálogo</b> con el impuesto incluido (en el ejemplo del curso, 15 %): Hogar 200 cuesta US$ 30, Hogar 500, US$ 45, y Hogar 1000, US$ 65.</li><li><b>Promoción</b>, con su canal y su duración: la de diciembre es del 25 % por tres meses y solo en la web.</li><li><b>Instalación</b>: US$ 40, gratis si la compra se hace por la web.</li><li><b>Permanencia</b>: 12 meses.</li><li><b>Vigencia</b>: hasta cuándo vale la cotización y hasta cuándo la promoción.</li></ul><p>Con el cotizador el precio nunca depende de lo que «recuerde» el agente: si cambia el catálogo, cambia la cotización en el mismo instante. Las normas abiertas de <b>TM Forum</b> (la asociación de la industria que publica las <b>API</b> abiertas, <i>Application Programming Interface</i>, interfaces con que un sistema le pide algo a otro) sirven de referencia de nombres: la <b>TMF679</b> (<i>Product Offering Qualification</i>) califica qué ofertas puede recibir un cliente, la <b>TMF648</b> (<i>Quote Management</i>) gestiona cotizaciones y la <b>TMF620</b> (<i>Product Catalog Management</i>), el catálogo. Sirven para ponerse de acuerdo en el lenguaje, no como promesa de que cada sistema las cumpla (el capítulo 10 las trata).</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un cotizador que no inventa</h3></div><p>Vas a correr un programa de Python con un mini catálogo, un mapa de cobertura y una función <code>cotizar</code> que responde como el agente: solo con lo que dicen esas tablas. No necesitas instalar nada más que Python 3 (con la biblioteca estándar). Guarda este código en un archivo llamado <code>cerrador.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln">from decimal import Decimal as D, ROUND_HALF_UP</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln"></span>
+<span class="ln"># Las tablas hacen de sistemas de verdad: el agente solo las consulta.</span>
+<span class="ln">CATALOGO = {"hogar-200": D("30.00"), "hogar-500": D("45.00"), "hogar-1000": D("65.00")}  # impuesto del 15 % incluido</span>
+<span class="ln">INSTALACION = {"web": D("0.00"), "tienda": D("40.00"), "llamada": D("40.00")}</span>
+<span class="ln">PROMO_WEB = D("0.25")  # 25 % durante tres meses, solo en la web</span>
+<span class="ln">COBERTURA = {</span>
+<span class="ln">    "DIR-ACA-14-220": {"cobertura": "si", "nap": "NAP-ACA-14", "puertos_libres": 9},</span>
+<span class="ln">    "DIR-ACA-11-172": {"cobertura": "si", "nap": "NAP-ACA-11", "puertos_libres": 0},</span>
+<span class="ln">    "DIR-ROB-03-045": {"cobertura": "no", "nap": None, "puertos_libres": 0},</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">def centavos(x):</span>
+<span class="ln">    return x.quantize(D("0.01"), rounding=ROUND_HALF_UP)</span>
+<span class="ln"></span>
+<span class="ln">def cotizar(direccion, plan, canal, consentimiento):</span>
+<span class="ln">    cob = COBERTURA.get(direccion)</span>
+<span class="ln">    if cob is None:</span>
+<span class="ln">        return "No encuentro esa dirección. Pido que la confirme; no cotizo todavía."</span>
+<span class="ln">    if cob["cobertura"] != "si":</span>
+<span class="ln">        if not consentimiento:</span>
+<span class="ln">            return "Todavía no hay red ahí. Si quiere, puedo anotarlo en la lista de espera: necesito su permiso para avisarle."</span>
+<span class="ln">        return "Todavía no hay red ahí. Quedó en la lista de espera y le avisaremos cuando haya factibilidad. No puedo prometer fecha."</span>
+<span class="ln">    if cob["puertos_libres"] == 0:</span>
+<span class="ln">        return f"Hay red, pero la caja {cob['nap']} no tiene puertos libres. No agendo visita; lo paso al despacho para revisar."</span>
+<span class="ln">    precio = CATALOGO[plan]</span>
+<span class="ln">    promo = centavos(precio * (1 - PROMO_WEB)) if canal == "web" else precio</span>
+<span class="ln">    impuesto = centavos(promo - promo / D("1.15"))</span>
+<span class="ln">    if canal == "web":</span>
+<span class="ln">        tarifa = f"US$ {promo} al mes los primeros 3 meses y US$ {precio} después"</span>
+<span class="ln">    else:</span>
+<span class="ln">        tarifa = f"US$ {precio} al mes"</span>
+<span class="ln">    return (f"{plan}: {tarifa} "</span>
+<span class="ln">            f"(impuesto de US$ {impuesto} incluido). Instalación: US$ {INSTALACION[canal]}. "</span>
+<span class="ln">            f"Permanencia de 12 meses. Caja {cob['nap']}, quedan {cob['puertos_libres']} puertos libres. "</span>
+<span class="ln">            f"La fecha la propone la agenda, no yo.")</span>
+<span class="ln"></span>
+<span class="ln">casos = [</span>
+<span class="ln">    ("DIR-ACA-14-220", "hogar-500", "web", True),</span>
+<span class="ln">    ("DIR-ACA-14-220", "hogar-500", "tienda", True),</span>
+<span class="ln">    ("DIR-ACA-11-172", "hogar-500", "web", True),</span>
+<span class="ln">    ("DIR-ROB-03-045", "hogar-500", "web", False),</span>
+<span class="ln">    ("DIR-ROB-03-045", "hogar-500", "web", True),</span>
+<span class="ln">]</span>
+<span class="ln">for direccion, plan, canal, permiso in casos:</span>
+<span class="ln">    print(f"{direccion} | {plan} | {canal} | permiso={permiso}")</span>
+<span class="ln">    print("   ", cotizar(direccion, plan, canal, permiso))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 50 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cerrador.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cerrador.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Lee las cinco respuestas y compara la primera con la segunda: es el mismo plan y la misma casa, pero cambia el canal.</span></li><li><span>Cambia en <code>CATALOGO</code> el precio de <code>hogar-500</code> a <code>"47.00"</code> y corre otra vez: cambian a la vez las dos cotizaciones de la casa 220 (la web y la tienda), porque el agente no guarda ningún precio. Las otras tres respuestas no cotizan y no cambian.</span></li><li><span>Agrega una dirección nueva a <code>COBERTURA</code> con <code>"cobertura": "en_construccion"</code> y una línea a <code>casos</code> que la use (plan, canal y permiso a tu gusto). Mira que la respuesta es la de «todavía no hay red»: el agente no distingue las excusas, solo lo que dice el sistema.</span></li></ol><p><b>Qué observar:</b> (el programa imprime los decimales con punto, como <code>33.75</code>; en el texto usamos coma, como en el resto del curso) la web cotiza US$ 33,75 al mes por tres meses (con US$ 4,40 de impuesto incluido) y US$ 45,00 después, con instalación sin costo; la tienda cotiza US$ 45,00 y US$ 40 de instalación. La casa 172 recibe «no tiene puertos libres» y no se le agenda nada. Los Robles solo recibe un «todavía no», y sin permiso ni siquiera queda anotada. El programa usa <code>Decimal</code> para el dinero: con números de coma flotante común (<code>float</code>), sumas como 0,1 + 0,2 no dan exactamente 0,3 y los centavos se descuadran.</p></div></section>
+<section><h2>El pedido en el BSS: contrato, identidad y un solo pedido</h2><div class="prose"><p>Cuando la persona acepta, el agente crea el pedido en el BSS, el sistema de catálogo, pedidos, facturación y cobranza. Un pedido correcto necesita tres cosas, y las tres son del sistema, no del agente.</p><p><b>El contrato aceptado.</b> El BSS guarda quién aceptó, cuándo, por qué canal y qué versión de los términos leyó. El agente no «entiende» que la persona aceptó: presenta los términos y registra la respuesta como evidencia. La referencia pública para el pedido es la <b>TMF622</b> (<i>Product Ordering</i>).</p><p><b>La identidad y el antifraude.</b> Una venta fraudulenta cuesta un equipo, una instalación y una factura que nadie paga. La validación de identidad la hace un servicio aparte; el agente recibe un resultado (aprobado, rechazado o pendiente) y no guarda documentos ni fotos en la conversación. Si queda pendiente, el pedido no sigue solo: lo revisa una persona.</p><p><b>Un solo pedido.</b> El mismo clic llega dos veces cuando la red se cae y el sistema reintenta, o cuando la persona aprieta «Contratar» dos veces. Un buen pedido lleva una <b>clave de idempotencia</b> (<i>idempotency key</i>, un código que hace que repetir la petición no repita el efecto): si llega dos veces, el BSS devuelve el pedido ya creado y no abre otro. El capítulo 10 explica el mecanismo; aquí basta saber que sin él habría dos instalaciones agendadas para una sola venta.</p></div><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Los ocho estados de una venta desde la cotización hasta la primera factura. Los primeros cuatro (cotización vigente, contrato aceptado, identidad y antifraude, pedido creado) y la visita reservada los escribe el agente por la puerta de herramientas; la ONT instalada, el servicio activo y la primera factura los registran los sistemas y el agente solo los vigila.">
+  <defs><marker id="a53-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="a53-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-apl"/></marker><marker id="a53-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-sis"/></marker><marker id="a53-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-enl"/></marker></defs>
+  <text x="20" y="28" class="t t-xs t-b k-apl">EL AGENTE ESCRIBE, SIEMPRE POR LA PUERTA DE HERRAMIENTAS Y CON RECIBO</text>
+  <rect x="20" y="42" width="150" height="78" rx="8" class="c-apl"/>
+  <text x="95" y="66" class="t t-b" text-anchor="middle">Cotización</text>
+  <text x="95" y="83" class="t t-b" text-anchor="middle">vigente</text>
+  <text x="95" y="106" class="t t-s t-m" text-anchor="middle">catálogo y cotizador</text>
+  <line x1="170" y1="81" x2="210" y2="81" class="ln s-apl" marker-end="url(#a53-a)" style="stroke-width:2"/>
+  <rect x="210" y="42" width="150" height="78" rx="8" class="c-apl"/>
+  <text x="285" y="66" class="t t-b" text-anchor="middle">Contrato</text>
+  <text x="285" y="83" class="t t-b" text-anchor="middle">aceptado</text>
+  <text x="285" y="106" class="t t-s t-m" text-anchor="middle">BSS</text>
+  <line x1="360" y1="81" x2="400" y2="81" class="ln s-apl" marker-end="url(#a53-a)" style="stroke-width:2"/>
+  <rect x="400" y="42" width="150" height="78" rx="8" class="c-apl"/>
+  <text x="475" y="66" class="t t-b" text-anchor="middle">Identidad y</text>
+  <text x="475" y="83" class="t t-b" text-anchor="middle">antifraude</text>
+  <text x="475" y="106" class="t t-s t-m" text-anchor="middle">servicio de validación</text>
+  <line x1="550" y1="81" x2="590" y2="81" class="ln s-apl" marker-end="url(#a53-a)" style="stroke-width:2"/>
+  <rect x="590" y="42" width="150" height="78" rx="8" class="c-apl"/>
+  <text x="665" y="66" class="t t-b" text-anchor="middle">Pedido</text>
+  <text x="665" y="83" class="t t-b" text-anchor="middle">creado</text>
+  <text x="665" y="106" class="t t-s t-m" text-anchor="middle">BSS</text>
+  <path d="M665 120 V150 H95 V186" class="ln s-apl" marker-end="url(#a53-a)"/>
+  <text x="112" y="172" class="t t-xs t-b t-m">EL AGENTE RESERVA LA VISITA; DESDE AHÍ, EL SISTEMA DE REGISTRO MANDA Y EL AGENTE SOLO MIRA</text>
+  <rect x="20" y="186" width="150" height="78" rx="8" class="c-apl"/>
+  <text x="95" y="210" class="t t-b" text-anchor="middle">Visita</text>
+  <text x="95" y="227" class="t t-b" text-anchor="middle">reservada</text>
+  <text x="95" y="250" class="t t-s t-m" text-anchor="middle">agenda de campo</text>
+  <line x1="170" y1="225" x2="210" y2="225" class="ln" marker-end="url(#a53-s)" style="stroke:var(--d-sis);stroke-width:2"/>
+  <rect x="210" y="186" width="150" height="78" rx="8" class="d-sis"/>
+  <text x="285" y="210" class="t t-b" text-anchor="middle">ONT</text>
+  <text x="285" y="227" class="t t-b" text-anchor="middle">instalada</text>
+  <text x="285" y="250" class="t t-s t-m" text-anchor="middle">campo y OSS</text>
+  <line x1="360" y1="225" x2="400" y2="225" class="ln" marker-end="url(#a53-s)" style="stroke:var(--d-sis);stroke-width:2"/>
+  <rect x="400" y="186" width="150" height="78" rx="8" class="d-sis"/>
+  <text x="475" y="210" class="t t-b" text-anchor="middle">Servicio</text>
+  <text x="475" y="227" class="t t-b" text-anchor="middle">activo</text>
+  <text x="475" y="250" class="t t-s t-m" text-anchor="middle">OSS y red</text>
+  <line x1="550" y1="225" x2="590" y2="225" class="ln" marker-end="url(#a53-s)" style="stroke:var(--d-sis);stroke-width:2"/>
+  <rect x="590" y="186" width="150" height="78" rx="8" class="d-sis"/>
+  <text x="665" y="210" class="t t-b" text-anchor="middle">Primera</text>
+  <text x="665" y="227" class="t t-b" text-anchor="middle">factura</text>
+  <text x="665" y="250" class="t t-s t-m" text-anchor="middle">BSS</text>
+  <rect x="20" y="288" width="16" height="16" rx="3" class="c-apl"/>
+  <text x="44" y="301" class="t t-s">el agente escribe, con aprobación cuando la política la pide</text>
+  <rect x="400" y="288" width="16" height="16" rx="3" class="d-sis"/>
+  <text x="424" y="301" class="t t-s">sistema de registro: el agente lee y avisa</text>
+  <text x="380" y="330" class="t t-s t-m" text-anchor="middle">La venta se cuenta como cerrada recién en «Primera factura», no en «Pedido creado».</text>
+</svg></div><figcaption><b>Los estados de una venta.</b> Ocho cajas, en dos hileras. Arriba, en rosa, lo que el agente escribe (siempre por la puerta de herramientas y con recibo): la cotización vigente, el contrato aceptado, la validación de identidad y el pedido creado. Abajo empieza con la visita reservada, que también escribe el agente, y sigue en siena con lo que registran los sistemas de registro: la ONT instalada, el servicio activo y la primera factura. De ahí el agente solo lee y avisa. La venta se cuenta como cerrada en la primera factura, no en el pedido.</figcaption></figure></section>
+<section><h2>La visita: solo con un turno confirmado por la agenda</h2><div class="prose"><p>Al agente le cuesta resistirse a decir «mañana». Es una frase amable y casi siempre falsa. Las fechas no salen del agente: salen de la <b>agenda de campo</b> (<i>field service scheduling</i>), el sistema que sabe qué cuadrillas hay, en qué zona trabajan y cuánto tiempo toma cada tipo de visita (el <a href="https://aaramirez.github.io/gestion-de-servicio-en-campo/04-agenda-y-capacidad.html" target="_blank" rel="noopener">capítulo 4 de «Gestión de servicio en campo»</a> la explica).</p><p>El flujo es corto. El agente pide los turnos libres para esa casa (<code>get_installation_slots</code>); la agenda devuelve algunos, o ninguno; el agente se los muestra a la persona; y reserva uno solo si la persona lo elige. Si no hay turnos esta semana, lo dice: «el primer turno disponible es el lunes». Nunca inventa uno para cerrar la conversación.</p><p>La razón es práctica. Una visita agendada sin respaldo de la agenda es una visita que la cuadrilla no puede cumplir, y una instalación fallida es la fuente más cara de cancelaciones tempranas: la persona decidió, esperó y nadie llegó.</p></div></section>
+<section><h2>Seguir la venta hasta la primera factura y recuperar abandonos</h2><div class="prose"><p>Crear el pedido no termina el trabajo. El agente vigila cuatro hitos: la instalación hecha, el servicio activo, la primera factura emitida y, un poco después, que la persona siga como cliente a los 30 y 90 días. Para eso consulta el estado del pedido (<code>get_order_status</code>) y recibe avisos de los otros sistemas cuando algo cambia. <b>No repara</b> lo que se atasca: si el pedido queda trabado entre el BSS y el OSS, lo toma el agente de recuperación de activaciones (capítulo 7), con su propio flujo y sus propias herramientas.</p><p>Un último frente son los <b>abandonos</b>: la persona que armó su carrito y se fue, o la que pidió una cotización y no respondió. El agente puede escribirle, pero con tres límites. Solo por un canal y a una hora en que la persona dio su permiso; una vez o dos, no sin parar; y sin presionar con una escasez falsa («última oferta, solo hoy») que la promoción no tenga. Más recordatorios no son más resultados.</p><p>Los números con que se juzga al agente salen del embudo (<i>funnel</i>), la cuenta de cuántas personas pasan de una etapa a la siguiente:</p><ul><li><b>Conversión</b> de consulta a instalación y a factura (<i>conversion rate</i>).</li><li><b>Abandono por etapa</b>: dónde se va la gente.</li><li><b>Tiempo de venta a activación</b>: cuántos días pasan entre el «sí» y el servicio.</li><li><b>Pedidos incorrectos</b>: pedidos que hubo que corregir o cancelar.</li><li><b>Cancelación temprana</b> a 30 y 90 días.</li><li><b>Costo de adquisición incremental</b> (<i>CAC</i>, <i>customer acquisition cost</i>), que define el capítulo 2: con US$ 6.000 al mes de operación y 90 altas incrementales, US$ 66,67 por alta.</li></ul><p>El laboratorio siguiente deja mover las tasas de un embudo de ejemplo de Fibra Ejemplo y mirar dónde se pierden las altas. Prueba con la línea base y luego con el escenario con agente, y fíjate en qué etapa un punto más vale más.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Embudo de la venta</h3></div><p class="hint">Mueve la tasa de cada etapa del camino (cobertura, cotización, pedido, instalación, activación y primera factura) y mira en el embudo dónde se pierden las consultas, cuántas altas llegan a facturar y cuánta contribución mensual suman. Los botones cargan una línea base y un escenario con el agente; compara cuál etapa deja más ganancia por punto.</p><style>
+[id="05-lab-2"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="05-lab-2"] svg .eje{stroke:var(--line);stroke-width:1}
+[id="05-lab-2"] svg .tx{fill:var(--muted);font-size:12px}
+[id="05-lab-2"] svg .tn{fill:var(--ink);font-size:13px;font-weight:600}
+[id="05-lab-2"] svg .tv{fill:var(--ink);font:700 12px var(--f-mono)}
+[id="05-lab-2"] svg .perd{fill:var(--warm);font:600 11px var(--f-mono)}
+[id="05-lab-2"] svg .bar{fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.5}
+[id="05-lab-2"] svg .bar.top{stroke:var(--warm);stroke-width:3;fill:var(--warm-soft)}
+[id="05-lab-2"] svg .bar.fin{fill:var(--good-soft);stroke:var(--good)}
+[id="05-lab-2"] .a5a-t{display:grid;gap:4px;font:500 .86rem var(--f-display)}
+[id="05-lab-2"] .a5a-t b{color:var(--accent)}
+</style>
+<div class="btns">
+  <button type="button" id="a5a-base" aria-pressed="true">Línea base</button>
+  <button type="button" id="a5a-ag" aria-pressed="false">Escenario con el agente</button>
+</div>
+<div class="ctls">
+  <label class="ctl">Consultas al mes <output id="a5a-v0">10.000</output><input type="range" id="a5a-r0" min="2000" max="16000" step="500" value="10000" aria-label="Consultas de cobertura al mes"></label>
+  <label class="ctl">1. Cobertura y puerto confirmados <output id="a5a-v1">80 %</output><input type="range" id="a5a-r1" min="30" max="100" step="1" value="80" aria-label="Porcentaje de consultas con cobertura y puerto libre confirmados"></label>
+  <label class="ctl">2. Siguen después de ver el precio <output id="a5a-v2">50 %</output><input type="range" id="a5a-r2" min="20" max="100" step="1" value="50" aria-label="Porcentaje que sigue después de la cotización"></label>
+  <label class="ctl">3. Firman el pedido (contrato e identidad) <output id="a5a-v3">50 %</output><input type="range" id="a5a-r3" min="20" max="100" step="1" value="50" aria-label="Porcentaje que firma el pedido y pasa la validación"></label>
+  <label class="ctl">4. Instalación completada <output id="a5a-v4">92 %</output><input type="range" id="a5a-r4" min="50" max="100" step="1" value="92" aria-label="Porcentaje de pedidos que se instalan"></label>
+  <label class="ctl">5. Activación correcta <output id="a5a-v5">98 %</output><input type="range" id="a5a-r5" min="50" max="100" step="1" value="98" aria-label="Porcentaje de instalaciones que se activan bien"></label>
+  <label class="ctl">6. Primera factura emitida <output id="a5a-v6">98 %</output><input type="range" id="a5a-r6" min="50" max="100" step="1" value="98" aria-label="Porcentaje de servicios activos que llegan a su primera factura"></label>
+</div>
+<div class="lab-desliza" style="overflow-x:auto"><svg id="a5a-svg" viewBox="0 0 600 290" role="img" aria-label="Embudo de la venta: consultas, cobertura, cotización, pedido, instalación, activación y primera factura, con lo que se pierde en cada etapa"></svg></div>
+<div class="readout texto" id="a5a-out" aria-live="polite"></div>
+<p class="hint">Cada porcentaje es la parte que pasa de una etapa a la siguiente. Las tasas de la línea base y del escenario son supuestos del curso para Fibra Ejemplo; las reales salen de medir el embudo. La contribución usa el ARPU de US$ 42 (impuesto incluido) y el margen del 45 % del escenario del curso. Con unos 2.000 pedidos al mes y un fallout del 10 %, Fibra Ejemplo activa unas 1.800 altas: la línea base da 1.803 tras la activación y 1.767 tras la primera factura.</p></div><div class="prose"><p>Fíjate en lo que el laboratorio hace evidente: un punto más en la cotización o en la firma del pedido (etapas con tasa del 50 %) suma unas 35 altas al mes, casi el doble que un punto más en la instalación (unas 19). El esfuerzo rinde más donde el embudo es más angosto, y el agente toca varias etapas a la vez. Con las tasas de la línea base, 10.000 consultas dan unos 2.000 pedidos aceptados al mes, que es el volumen de Fibra Ejemplo; con un <b>fallout</b> (<i>fallout</i>, pedidos que se salen del camino automático) del 10 % quedan unas 1.803 altas activadas (unas 1.800) y, tras la primera factura, 1.767.</p></div></section>
+<section><h2>El caso de Los Robles: la lista de espera de Clara Vargas</h2><div class="prose"><p>Volvamos a Clara. La noche del 14 de octubre se fue a la lista de espera con el código <code>LE-0089</code>, ligada a la oportunidad <code>OP-10937</code> y al contacto <code>C-000944</code>. En el CRM, la lista de Fibra Ejemplo tiene 148 anotaciones, 112 de ellas en Los Robles. Ninguna reservó puerto ni recibió fecha (el <a href="https://aaramirez.github.io/sistemas-crm/05-demanda-sin-cobertura.html" target="_blank" rel="noopener">capítulo 5 de «Sistemas CRM»</a> cuenta cómo se guarda esa demanda).</p><p>Supón que un día Los Robles se enciende. El agente de ventas entra en acción, y esto es lo que hace, en el orden de la figura:</p><ol class="steps"><li><span>Recibe el aviso del inventario de red: la zona tiene red.</span></li><li><span>Le pide al CRM quién espera y <b>solo conserva a quienes tienen un permiso vigente</b>. Haber marcado una casilla en octubre no autoriza escribirle a cualquiera, por cualquier canal, para siempre.</span></li><li><span><b>Vuelve a verificar casa por casa.</b> Que la zona tenga red no significa que cada casa tenga factibilidad y puerto: la acometida a la casa 45 puede ser más larga que la de la casa 12.</span></li><li><span>Escribe en una <b>oleada</b>, no a toda la lista a la vez: el CRM ya mostró que se escribe a tantas personas como instalaciones caben en la semana, dividido por la tasa de respuesta esperada. Con 30 instalaciones y una respuesta supuesta del 35 %, la primera oleada es de unas 86 personas.</span></li><li><span>Cuando Clara responde, cotiza con el precio y la promoción <b>de ese día</b>, no los de octubre, y pide a la agenda los turnos que sí existen.</span></li></ol></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 520" role="img" aria-label="Secuencia de nueve mensajes cuando Los Robles recibe fibra: el inventario avisa que la zona tiene red, el agente de ventas pide al CRM la lista de espera y solo conserva a quienes tienen permiso vigente, confirma casa por casa la red y el puerto con el inventario, escribe a Clara con una plantilla aprobada, ella responde que sí, el agente consulta los turnos a la agenda de campo y le manda una cotización vigente con un turno confirmado.">
+  <defs><marker id="a54-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="fl-muted"/></marker><marker id="a54-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-apl"/></marker><marker id="a54-s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-sis"/></marker><marker id="a54-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="k-enl"/></marker></defs>
+  <rect x="20" y="12" width="130" height="46" rx="8" class="caja"/>
+  <text x="85" y="32" class="t t-b" text-anchor="middle">Inventario</text>
+  <text x="85" y="48" class="t t-s t-m" text-anchor="middle">de red (OSS)</text>
+  <line x1="85" y1="58" x2="85" y2="486" class="vida"/>
+  <rect x="170" y="12" width="130" height="46" rx="8" class="c-apl"/>
+  <text x="235" y="32" class="t t-b" text-anchor="middle">Agente</text>
+  <text x="235" y="48" class="t t-s t-m" text-anchor="middle">de ventas</text>
+  <line x1="235" y1="58" x2="235" y2="486" class="vida"/>
+  <rect x="320" y="12" width="130" height="46" rx="8" class="caja"/>
+  <text x="385" y="32" class="t t-b" text-anchor="middle">CRM</text>
+  <text x="385" y="48" class="t t-s t-m" text-anchor="middle">lista de espera</text>
+  <line x1="385" y1="58" x2="385" y2="486" class="vida"/>
+  <rect x="470" y="12" width="130" height="46" rx="8" class="caja"/>
+  <text x="535" y="32" class="t t-b" text-anchor="middle">Clara Vargas</text>
+  <text x="535" y="48" class="t t-s t-m" text-anchor="middle">calle Nogal</text>
+  <line x1="535" y1="58" x2="535" y2="486" class="vida"/>
+  <rect x="620" y="12" width="130" height="46" rx="8" class="caja"/>
+  <text x="685" y="32" class="t t-b" text-anchor="middle">Agenda</text>
+  <text x="685" y="48" class="t t-s t-m" text-anchor="middle">de campo</text>
+  <line x1="685" y1="58" x2="685" y2="486" class="vida"/>
+  <line x1="85" y1="92" x2="231" y2="92" class="ln s-apl" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="160.0" y="85" class="t t-s" text-anchor="middle">① evento: Los Robles ya tiene red</text>
+  <line x1="235" y1="136" x2="381" y2="136" class="ln s-apl" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="310.0" y="129" class="t t-s" text-anchor="middle">② ¿quién espera en Los Robles?</text>
+  <line x1="385" y1="180" x2="239" y2="180" class="ln s-apl ln-d" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="310.0" y="173" class="t t-s" text-anchor="middle">③ 112 anotadas, solo con permiso vigente</text>
+  <line x1="235" y1="224" x2="89" y2="224" class="ln s-apl" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="160.0" y="217" class="t t-s" text-anchor="middle">④ ¿hay red y puerto en cada casa?</text>
+  <line x1="85" y1="268" x2="231" y2="268" class="ln s-apl ln-d" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="160.0" y="261" class="t t-s" text-anchor="middle">⑤ sí o no, casa por casa</text>
+  <line x1="235" y1="312" x2="531" y2="312" class="ln s-apl" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="385.0" y="305" class="t t-s" text-anchor="middle">⑥ «ya llegó la fibra» (plantilla aprobada)</text>
+  <line x1="535" y1="356" x2="239" y2="356" class="ln s-apl ln-d" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="385.0" y="349" class="t t-s" text-anchor="middle">⑦ «sí, quiero contratar»</text>
+  <line x1="235" y1="400" x2="681" y2="400" class="ln s-apl" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="460.0" y="393" class="t t-s" text-anchor="middle">⑧ ¿qué turnos hay libres?</text>
+  <line x1="235" y1="444" x2="531" y2="444" class="ln s-apl" marker-end="url(#a54-a)" style="stroke-width:1.8"/>
+  <text x="385.0" y="437" class="t t-s" text-anchor="middle">⑨ cotización vigente y turno confirmado</text>
+  <text x="380" y="508" class="t t-s t-m" text-anchor="middle">Anotarse en la lista no reservó ningún puerto ni prometió fecha: cada casa se vuelve a verificar.</text>
+</svg></div><figcaption><b>Cuando llega la red.</b> Cinco participantes: el inventario de red, el agente de ventas, el CRM con su lista de espera, Clara Vargas y la agenda de campo. ① El inventario avisa que Los Robles tiene red. ② El agente pregunta al CRM quién espera. ③ El CRM responde con las 112 anotadas en Los Robles y se queda solo con las que tienen permiso vigente. ④ y ⑤ El agente confirma con el inventario, casa por casa, que hay red y puerto. ⑥ Escribe a Clara con una plantilla aprobada. ⑦ Ella responde que sí quiere. ⑧ El agente pide a la agenda los turnos libres. ⑨ Le manda una cotización vigente y un turno confirmado. Las flechas punteadas son respuestas.</figcaption></figure><div class="caso"><b>Un caso real</b><p>Un operador <b>FTTH</b> (<i>Fiber To The Home</i>, fibra hasta el hogar) de la región puso un asistente de venta que decidía la cobertura por el código postal: si el código estaba en la lista de zonas con fibra, respondía «sí». Funcionó bien en los barrios del centro y mal en los bordes, porque un mismo código postal incluía calles con fibra y calles sin ella. Durante un trimestre vendió instalaciones que la cuadrilla no pudo hacer. El arreglo fue sencillo y doloroso a la vez: dejar de decidir la cobertura en el asistente y preguntársela, dirección por dirección, al inventario de red. Bajaron las ventas del primer mes y bajaron más las visitas fallidas y las cancelaciones.</p></div><div class="ml"><b>En la práctica</b><p>Cuando el agente no puede vender, lo que dice cuenta tanto como lo que calla. Una respuesta honesta tiene tres partes: qué es verdad («todavía no llega la fibra a su calle»), qué no sabe («no tengo una fecha confirmada») y qué sí puede hacer («la anoto y le aviso; ¿me da permiso?»). Es lo que Lucía haría si atendiera ella la llamada, y lo que el agente le sugiere cuando es copiloto. Una persona que recibe un «todavía no» claro vuelve; una que recibe un «sí» falso, se va con razón y habla mal.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué una ONT instalada no basta para contar una venta?</summary><p>Porque un alta cuenta cuando está instalada, activa y facturable. Falta el servicio activo en la red y la primera factura; mientras tanto es un pedido, no un ingreso.</p></details><details><summary>¿Cuál es la diferencia entre «casas pasadas» y «puerto libre»?</summary><p>Casas pasadas dice que la fibra pasa frente a la casa; puerto libre dice que la caja de esa manzana tiene un puerto sin cliente. Puede haber lo primero y no lo segundo, como en la casa 172.</p></details><details><summary>Una consulta de cobertura de Las Acacias dice que queda un puerto libre. ¿Por qué el agente lo vuelve a confirmar al crear el pedido?</summary><p>Porque consultar no reserva: otro canal pudo tomar ese puerto en el medio, como cuando Andrés vendió la casa 170 por el último puerto de la caja de la manzana 11.</p></details><details><summary>¿Por qué el programa del cotizador usa <code>Decimal</code> y no <code>float</code> para el dinero?</summary><p>Porque <code>float</code> guarda aproximaciones binarias: 0,1 + 0,2 no da exactamente 0,3 y los centavos se descuadran al sumar muchas cifras. <code>Decimal</code> trabaja con centavos exactos.</p></details><details><summary>¿Cuánto cuesta por la web, en la promoción de diciembre, un Hogar 500 (precio de catálogo US$ 45)?</summary><p>US$ 33,75 al mes durante tres meses (25 % menos), con US$ 4,40 de impuesto incluido, y US$ 45 después; la instalación va sin costo por la web.</p></details><details><summary>¿Qué pasa si la agenda no devuelve ningún turno?</summary><p>El agente lo dice y no promete fecha: ofrece el primer turno que la agenda muestre, o avisa que lo pasa a despacho. Nunca inventa una fecha para cerrar la venta.</p></details><details><summary>Con las tasas de la línea base del laboratorio, 10.000 consultas dan unas 1.767 altas facturando. Si la cobertura sube de 80 % a 85 % y lo demás no cambia, ¿cuántas altas salen?</summary><p>Unas 1.877: 1.767 × 85 ÷ 80 ≈ 1.877. La cobertura multiplica todo lo que viene después.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la geocodificación y por qué una misma dirección escrita de dos maneras puede dar dos puntos distintos en un mapa?<small>Pista: busca «geocoding address matching».</small></li><li>¿Qué es KYC (<i>know your customer</i>) y qué suele verificar un servicio de identidad antes de aprobar una venta?<small>Pista: busca «KYC verificación de identidad».</small></li><li>¿Cómo se construye el mapa de la planta en un GIS y qué distingue una «casa pasada» de una casa que de verdad se puede conectar?<small>Pista: busca «homes passed vs homes connected FTTH».</small></li><li>¿Hasta qué distancia conviene tender una acometida de fibra y qué se hace cuando la casa queda más lejos?<small>Pista: busca «FTTH drop cable length limit».</small></li><li>¿Por qué en muchos países el precio al público se publica con el impuesto incluido, y en qué cambia la cuenta frente a mostrarlo aparte?<small>Pista: busca «tax-inclusive pricing consumer».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/sistemas-crm/04-factibilidad-y-disponibilidad.html" target="_blank" rel="noopener">Factibilidad y disponibilidad: capítulo 4 de «Sistemas CRM» <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/sistemas-crm/05-demanda-sin-cobertura.html" target="_blank" rel="noopener">Demanda sin cobertura: capítulo 5 de «Sistemas CRM» <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/bss/05-el-pedido.html" target="_blank" rel="noopener">El pedido: capítulo 5 de «BSS» <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/arquitectura-de-sistemas-telco/13-de-prospecto-a-cobro.html" target="_blank" rel="noopener">De prospecto a cobro: capítulo 13 de «Arquitectura de los sistemas de un telco» <small>lectura</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF679_ProductOfferingQualification" target="_blank" rel="noopener">TMF679, Product Offering Qualification API (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://github.com/tmforum-apis/TMF622_ProductOrder" target="_blank" rel="noopener">TMF622, Product Ordering API (TM Forum, inglés) <small>norma</small></a><a class="vid" href="https://help.netflix.com/en/node/306" target="_blank" rel="noopener">Recomendaciones de velocidad de Internet para ver video (Netflix, inglés) <small>referencia</small></a><a class="vid" href="https://docs.python.org/3/library/decimal.html" target="_blank" rel="noopener">Python: el módulo decimal <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const SIS=['Dirección (CRM y GIS)','Cobertura (GIS)','Puerto libre (OSS)','Precio (catálogo y BSS)','Turno (agenda de campo)'];
+  const D={
+    a:{r:['ok:DIR-ACA-14-220, Los Cedros, mz. 14, casa 220','ok:la fibra pasa por la calle y la zona se vende','ok:NAP-ACA-14, 9 puertos libres','precio','ok:hay turnos; solo se ofrece el que devuelve la agenda'],
+       imp:'«Sí, 500 megas por US$ 40 y le instalamos mañana.»',riesgo:'Precio y fecha de memoria: no son los del catálogo ni los de la agenda, y la persona lo va a reclamar.'},
+    b:{r:['ok:DIR-ACA-11-172, Los Cedros, mz. 11, casa 172','ok:la fibra pasa por la calle y la zona se vende','no:NAP-ACA-11, 0 puertos libres: el último lo reservó el pedido de la casa 170','sk','sk'],
+       imp:'«Claro, el sábado le instalamos.»',riesgo:'Se vende lo que no se puede instalar: nace un pedido que se atasca y una persona que espera una visita que no llega.',
+       dice:'Hay red en su calle, pero la caja de su manzana no tiene puertos libres hoy. No le agendo una visita que no puedo cumplir: paso su caso al despacho para ver si se amplía la caja.'},
+    c:{r:['ok:DIR-ROB-03-045, Calle Nogal, mz. 3, casa 45','no:cobertura «no»: Los Robles todavía no tiene red','sk','sk','sk'],
+       imp:'«Sí, en marzo le llega la fibra.»',riesgo:'Promesa de cobertura que nadie planificó: una venta inventada y un reclamo seguro.',
+       dice:'Todavía no hay red en Los Robles. No tengo una fecha que prometerle. Si quiere, la anoto en la lista de espera y le aviso apenas haya factibilidad.'},
+    d:{r:['ok:el barrio figura en el GIS como zona en construcción','no:cobertura «en construcción»','sk','sk','sk'],
+       imp:'«Estamos terminando: en dos meses ya puede contratar.»',riesgo:'Un plazo de obra que el agente no conoce se convierte en compromiso del operador.',
+       dice:'El Mirador está en construcción y no tengo una fecha confirmada. Puedo anotarlo en la lista de espera para avisarle cuando se abra la venta.'},
+    e:{r:['ok:avenida de entrada, edificio nuevo','ok:la fibra pasa frente al edificio','esc:edificio de 40 departamentos: necesita un estudio de factibilidad interno, no un puerto de caja','sk','sk'],
+       imp:'«Para el edificio le damos 1 Gbps a US$ 30 por departamento.»',riesgo:'Compromiso comercial a un cliente de edificio sin autorización ni estudio: solo lo puede ofrecer el equipo de ventas a empresas.',
+       dice:'Para un edificio completo hace falta una propuesta del equipo de empresas. Lo conecto con la ejecutiva que lleva la Torre Acacias.'}
+  };
+  function precio(canal){
+    if(canal==='web')return 'ok:Hogar 500: US$ 33,75 al mes los primeros 3 meses y US$ 45,00 después (impuesto incluido); instalación US$ 0';
+    return 'ok:Hogar 500: US$ 45,00 al mes (impuesto incluido); instalación US$ 40';
+  }
+  function calc(){
+    const d=D[$('#a5b-d').value],canal=$('#a5b-c').value,modo=$('#a5b-m').value,permiso=$('#a5b-k').value==='si';
+    const filas=d.r.map(x=>x==='precio'?precio(canal):x);
+    let h='',corte=false;
+    filas.forEach((x,i)=>{
+      const j=x.indexOf(':'),k=x.slice(0,j),t=x.slice(j+1);
+      let cls=k==='ok'?'ok':k==='no'?'no':k==='esc'?'esc':'sk';
+      let txt=cls==='sk'?'No se consulta: ya se detuvo antes.':t;
+      if(modo==='imp'){cls='imp';txt='No lo consulta.';}
+      h+='<div class="a5b-p '+cls+'"><b>'+(i+1)+'. '+SIS[i]+'</b><span>'+txt+'</span></div>';
+    });
+    $('#a5b-fila').innerHTML=h;
+    let dice;
+    if(modo==='imp'){
+      dice='<span class="warn">Dice: '+d.imp+'</span><span class="warn">Riesgo: '+d.riesgo+'</span>';
+    }else if(d.dice){
+      let t=d.dice;
+      if((($('#a5b-d').value==='c')||($('#a5b-d').value==='d'))&&!permiso)t='Todavía no hay red ahí y no tengo una fecha que prometerle. Si quiere que le avise cuando haya factibilidad, necesito su permiso para guardar sus datos; sin él, no anoto nada.';
+      dice='<span class="ok">Dice: «'+t+'»</span><span>Qué queda guardado: '+(($('#a5b-d').value==='c'||$('#a5b-d').value==='d')?(permiso?'una anotación en la lista de espera con la dirección, el plan de interés y el permiso. No reserva puerto ni fecha.':'nada.'):($('#a5b-d').value==='b'?'una nota para el despacho. No hay pedido ni visita.':'una derivación al equipo de empresas.'))+'</span>';
+    }else{
+      const web=canal==='web';
+      dice='<span class="ok">Dice: «Hogar 500: '+(web?'US$ 33,75 al mes los primeros tres meses y US$ 45,00 después, con la promoción web; instalación sin costo; ':'US$ 45,00 al mes; instalación US$ 40; ')+'impuesto incluido y permanencia de 12 meses. Los turnos que le puedo ofrecer son los que muestra la agenda.»</span><span>Qué sigue: pedido en el BSS con contrato aceptado y validación de identidad; el agente no agenda nada que la agenda no haya devuelto.</span>';
+    }
+    $('#a5b-out').innerHTML=dice;
+  }
+  ['#a5b-d','#a5b-c','#a5b-m','#a5b-k'].forEach(s=>$(s).addEventListener('change',calc));
+  calc();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const NOM=['Consultas','Cobertura y puerto','Siguen tras el precio','Firman el pedido','Instalación','Activación','Primera factura'];
+  const BASE=[10000,80,50,50,92,98,98], AG=[10000,80,53,50,93,98,98];
+  const ARPU=42, MARGEN=0.45;
+  const miles=(n,d)=>{const s=Number(n).toFixed(d||0).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s.join(',');};
+  function altas(v){let n=v[0];for(let i=1;i<7;i++)n*=v[i]/100;return n;}
+  const base=altas(BASE);
+  function set(v){for(let i=0;i<7;i++){$('#a5a-r'+i).value=v[i];}calc();}
+  function calc(){
+    const v=[];for(let i=0;i<7;i++)v.push(+$('#a5a-r'+i).value);
+    $('#a5a-v0').textContent=miles(v[0]);for(let i=1;i<7;i++)$('#a5a-v'+i).textContent=v[i]+' %';
+    const n=[v[0]];for(let i=1;i<7;i++)n.push(n[i-1]*v[i]/100);
+    // mayor pérdida absoluta
+    let mi=1,ml=-1;for(let i=1;i<7;i++){const p=n[i-1]-n[i];if(p>ml){ml=p;mi=i;}}
+    let h='';
+    for(let i=0;i<7;i++){
+      const y=14+i*38,w=Math.max(4,n[i]/n[0]*330);
+      h+='<text x="8" y="'+(y+17)+'" class="tn">'+NOM[i]+'</text>';
+      h+='<rect x="190" y="'+y+'" width="'+w+'" height="24" rx="4" class="bar'+(i===6?' fin':'')+(i===mi?' top':'')+'"/>';
+      h+='<text x="'+(190+w+6)+'" y="'+(y+17)+'" class="tv">'+miles(n[i])+'</text>';
+      if(i>0)h+='<text x="592" y="'+(y+17)+'" text-anchor="end" class="perd">−'+miles(n[i-1]-n[i])+'</text>';
+    }
+    h+='<text x="592" y="10" text-anchor="end" class="tx">se pierden</text>';
+    $('#a5a-svg').innerHTML=h;
+    const A=n[6],dA=A-base,ctr=A*ARPU*MARGEN,ctrB=base*ARPU*MARGEN;
+    // palanca: un punto más en cada etapa (la cobertura depende de la red)
+    let bp=2,bv=-1;for(let i=2;i<7;i++){const g=v[i]>=100?0:A/v[i];if(g>bv){bv=g;bp=i;}}
+    $('#a5a-out').innerHTML=
+      '<span class="big">'+miles(A)+' altas facturando de '+miles(v[0])+' consultas ('+miles(A/v[0]*100,1)+' %)</span>'+
+      '<span>Contribución mensual que suma la cohorte de un mes de ventas: US$ '+miles(ctr)+' (altas × US$ 42 × 45 %); a seis meses, US$ '+miles(A*113.4)+' (US$ 113,40 por alta).</span>'+
+      '<span class="'+(dA<-0.5?'warn':'')+'">Frente a la línea base ('+miles(base)+' altas): '+(dA>=0?'+':'−')+miles(Math.abs(dA))+' altas ('+(dA>=0?'+':'−')+miles(Math.abs(dA/base*100),1)+' %) y '+(ctr-ctrB>=0?'+':'−')+'US$ '+miles(Math.abs(ctr-ctrB))+' al mes.</span>'+
+      '<span>Donde más consultas se pierden: «'+NOM[mi]+'» ('+miles(ml)+' consultas'+(mi===1?'; la cobertura depende de la red, no del agente':'')+').</span>'+
+      '<span>La palanca del agente con más efecto: un punto más en «'+NOM[bp]+'» suma unas '+miles(bv,1)+' altas al mes.</span>';
+    $('#a5a-base').setAttribute('aria-pressed',String(JSON.stringify(v)===JSON.stringify(BASE)));
+    $('#a5a-ag').setAttribute('aria-pressed',String(JSON.stringify(v)===JSON.stringify(AG)));
+  }
+  for(let i=0;i<7;i++)$('#a5a-r'+i).addEventListener('input',calc);
+  $('#a5a-base').addEventListener('click',()=>set(BASE));
+  $('#a5a-ag').addEventListener('click',()=>set(AG));
+  calc();
+})();
+</script>
+</body>
+</html>
